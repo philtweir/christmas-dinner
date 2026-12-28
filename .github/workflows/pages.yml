@@ -36,13 +36,13 @@ jobs:
       - run: npm ci
       - name: The corpus holds to its sources
         run: npm run check:corpus
-      - name: The book under every combination of layers
-        run: npm test
-      - name: Build the bundle and the one-file page
+      - name: Build the bundle and the one-file page (the tests read what it builds)
         run: |
           BUNDLE=dist/site node build.mjs
           node build.mjs
           cp dist/recipe-book.html dist/site/recipe-book.html
+      - name: The book under every combination of layers
+        run: npm test
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
