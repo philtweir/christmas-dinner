@@ -1,0 +1,1220 @@
+{
+  "_about": "P-Plan: each step’s actions (sub-steps) quoting its own words, and any order the words give beyond who makes what.",
+  "steps": {
+    "soak-ham": {
+      "actions": [
+        {
+          "phrase": "soak it from the night before",
+          "technique": "soak",
+          "takes": [
+            "ham"
+          ],
+          "makes": [
+            "soaked ham"
+          ]
+        }
+      ]
+    },
+    "slow-cook-ham": {
+      "actions": [
+        {
+          "phrase": "Peel a carrot and an onion",
+          "technique": "peel",
+          "takes": [
+            "carrot",
+            "onion"
+          ],
+          "makes": [
+            "peeled carrot and onion"
+          ]
+        },
+        {
+          "phrase": "quarter them",
+          "technique": "quarter",
+          "takes": [
+            "peeled carrot and onion"
+          ],
+          "makes": [
+            "quartered carrot and onion"
+          ]
+        },
+        {
+          "phrase": "put the Ham in the Slow cooker",
+          "technique": "put in",
+          "takes": [
+            "ham"
+          ],
+          "makes": [
+            "ham in the pot"
+          ]
+        },
+        {
+          "phrase": "put them in",
+          "technique": "put in",
+          "takes": [
+            "ham in the pot",
+            "quartered carrot and onion"
+          ],
+          "makes": [
+            "ham with vegetables"
+          ]
+        },
+        {
+          "phrase": "a spoonful of marmalade on top of the exposed ham",
+          "technique": "spread",
+          "takes": [
+            "ham with vegetables",
+            "marmalade"
+          ],
+          "makes": [
+            "topped ham"
+          ]
+        },
+        {
+          "phrase": "a couple of cloves in the fat",
+          "technique": "stud",
+          "takes": [
+            "topped ham",
+            "cloves"
+          ],
+          "makes": [
+            "studded ham"
+          ]
+        },
+        {
+          "phrase": "Add 200ml of water",
+          "technique": "add",
+          "takes": [
+            "studded ham",
+            "water"
+          ],
+          "makes": [
+            "ham in water"
+          ]
+        },
+        {
+          "phrase": "cook on {{#.setting}} until soft",
+          "technique": "slow-cook",
+          "takes": [
+            "ham in water"
+          ],
+          "makes": [
+            "cooked ham",
+            "cooking liquor",
+            "cooked carrot and onion"
+          ]
+        },
+        {
+          "phrase": "a fork should go in with some give",
+          "technique": "test with a fork",
+          "takes": [
+            "cooked ham"
+          ]
+        },
+        {
+          "phrase": "Keep the juices",
+          "technique": "keep",
+          "takes": [
+            "cooking liquor"
+          ],
+          "makes": [
+            "ham juices"
+          ]
+        },
+        {
+          "phrase": "the carrot and onion if making soup",
+          "technique": "keep",
+          "takes": [
+            "cooked carrot and onion"
+          ],
+          "makes": [
+            "ham vegetables"
+          ]
+        }
+      ]
+    },
+    "glaze-ham": {
+      "actions": [
+        {
+          "phrase": "take the rind off the Ham, leaving a layer of fat on top",
+          "technique": "trim",
+          "takes": [
+            "cooked ham"
+          ],
+          "makes": [
+            "trimmed ham"
+          ]
+        },
+        {
+          "phrase": "Score the fat",
+          "technique": "score",
+          "takes": [
+            "trimmed ham"
+          ],
+          "makes": [
+            "scored ham"
+          ]
+        },
+        {
+          "phrase": "a mixture of brown sugar, marmalade and cloves",
+          "technique": "mix",
+          "takes": [
+            "brown sugar",
+            "marmalade",
+            "cloves"
+          ],
+          "makes": [
+            "glaze"
+          ]
+        },
+        {
+          "phrase": "smear",
+          "technique": "smear",
+          "takes": [
+            "scored ham",
+            "glaze"
+          ],
+          "makes": [
+            "glazed ham"
+          ]
+        },
+        {
+          "phrase": "Put it in a hot Oven",
+          "technique": "bake",
+          "takes": [
+            "glazed ham"
+          ],
+          "makes": [
+            "baked ham"
+          ]
+        }
+      ]
+    },
+    "cook-turkey": {
+      "actions": [
+        {
+          "phrase": "cook it in the bag",
+          "technique": "roast",
+          "takes": [
+            "turkey"
+          ],
+          "makes": [
+            "cooked turkey"
+          ]
+        },
+        {
+          "phrase": "watch for juices coming into the bag",
+          "technique": "watch",
+          "takes": [
+            "cooked turkey"
+          ],
+          "meanwhile": true
+        },
+        {
+          "phrase": "Keep the juices",
+          "technique": "keep",
+          "takes": [
+            "cooked turkey"
+          ],
+          "makes": [
+            "turkey juices"
+          ]
+        }
+      ],
+      "figures": [
+        "20 minutes to the pound and 20 minutes over",
+        "6lb",
+        "1.5 hours"
+      ],
+      "@from": {
+        "figures": [
+          "g06|20min to the pound, and 20min over",
+          "g06|was 6lb for 1.5h before done this year",
+          "t-turkey"
+        ]
+      }
+    },
+    "cook-stuffing": {
+      "actions": [
+        {
+          "phrase": "Cook the Stuffing in the tray",
+          "technique": "cook",
+          "takes": [
+            "stuffing"
+          ],
+          "makes": [
+            "cooked stuffing"
+          ]
+        }
+      ]
+    },
+    "peel-potatoes": {
+      "actions": [
+        {
+          "phrase": "Peel the potatoes",
+          "technique": "peel",
+          "takes": [
+            "potatoes"
+          ],
+          "makes": [
+            "peeled potatoes"
+          ]
+        },
+        {
+          "phrase": "leave them in water",
+          "technique": "soak",
+          "takes": [
+            "peeled potatoes",
+            "water"
+          ]
+        }
+      ]
+    },
+    "peel-sprouts": {
+      "actions": [
+        {
+          "phrase": "Peel the sprouts",
+          "technique": "peel",
+          "takes": [
+            "sprouts"
+          ],
+          "makes": [
+            "peeled sprouts"
+          ]
+        },
+        {
+          "phrase": "leave them in water",
+          "technique": "soak",
+          "takes": [
+            "peeled sprouts",
+            "water"
+          ],
+          "makes": [
+            "sprout water"
+          ]
+        }
+      ]
+    },
+    "peel-carrots": {
+      "actions": [
+        {
+          "phrase": "Peel the Carrots",
+          "technique": "peel",
+          "takes": [
+            "carrots"
+          ],
+          "makes": [
+            "peeled carrots"
+          ]
+        },
+        {
+          "phrase": "put them in the sprout water",
+          "technique": "soak",
+          "takes": [
+            "peeled carrots",
+            "sprout water"
+          ]
+        }
+      ],
+      "after": [
+        "peel-sprouts"
+      ],
+      "shares": "same water",
+      "@from": {
+        "after": [
+          "g12|in sprout water also"
+        ],
+        "shares": [
+          "g12|in sprout water also"
+        ]
+      }
+    },
+    "halve-chestnuts": {
+      "actions": [
+        {
+          "phrase": "Cut the precooked chestnuts in half",
+          "technique": "cut",
+          "takes": [
+            "chestnuts"
+          ],
+          "makes": [
+            "halved chestnuts"
+          ]
+        },
+        {
+          "phrase": "leave them somewhere conspicuous",
+          "technique": "set aside",
+          "takes": [
+            "halved chestnuts"
+          ]
+        }
+      ]
+    },
+    "boil-celery": {
+      "actions": [
+        {
+          "phrase": "Boil the Celery in the juices of the Ham",
+          "technique": "boil",
+          "takes": [
+            "celery",
+            "ham juices"
+          ],
+          "makes": [
+            "boiled celery"
+          ]
+        }
+      ]
+    },
+    "make-white-sauce": {
+      "actions": [
+        {
+          "phrase": "make a roux of half an ounce of butter and half an ounce of flour",
+          "technique": "make a roux",
+          "takes": [
+            "butter",
+            "flour"
+          ],
+          "makes": [
+            "roux"
+          ]
+        },
+        {
+          "phrase": "gradually add half a pint of milk",
+          "technique": "add gradually",
+          "takes": [
+            "roux",
+            "milk"
+          ],
+          "makes": [
+            "plain sauce"
+          ]
+        },
+        {
+          "phrase": "Keep stirring after every minute",
+          "technique": "stir",
+          "takes": [
+            "plain sauce"
+          ],
+          "meanwhile": true
+        },
+        {
+          "phrase": "Add salt and pepper and a little wholegrain mustard",
+          "technique": "season",
+          "takes": [
+            "plain sauce",
+            "salt",
+            "pepper",
+            "wholegrain mustard"
+          ],
+          "makes": [
+            "white sauce"
+          ]
+        }
+      ]
+    },
+    "infuse-bread-sauce-milk": {
+      "actions": [
+        {
+          "phrase": "half an onion, peeled and with 6 cloves stuck in it",
+          "technique": "stud",
+          "takes": [
+            "onion",
+            "cloves"
+          ],
+          "makes": [
+            "studded onion"
+          ]
+        },
+        {
+          "phrase": "in 150ml milk",
+          "technique": "steep",
+          "takes": [
+            "studded onion",
+            "milk"
+          ],
+          "makes": [
+            "onion in milk"
+          ]
+        },
+        {
+          "phrase": "Microwave for a short time, or heat on the cooker, until the onion is soft",
+          "technique": "heat",
+          "takes": [
+            "onion in milk"
+          ],
+          "makes": [
+            "infused milk"
+          ]
+        },
+        {
+          "phrase": "Remove the onion with the cloves, and discard it",
+          "technique": "discard",
+          "takes": [
+            "studded onion"
+          ]
+        },
+        {
+          "phrase": "keep the milk",
+          "technique": "keep",
+          "takes": [
+            "infused milk"
+          ]
+        }
+      ]
+    },
+    "make-gravy": {
+      "actions": [
+        {
+          "phrase": "Make the Gravy with the juices of the Turkey and the Ham",
+          "technique": "combine",
+          "takes": [
+            "turkey juices",
+            "ham juices"
+          ],
+          "makes": [
+            "gravy"
+          ]
+        }
+      ]
+    },
+    "build-trifle": {
+      "actions": [
+        {
+          "phrase": "Halve the sponges",
+          "technique": "cut",
+          "takes": [
+            "sponges"
+          ],
+          "makes": [
+            "halved sponges"
+          ]
+        },
+        {
+          "phrase": "spread them with raspberry jam",
+          "technique": "spread",
+          "takes": [
+            "halved sponges",
+            "raspberry jam"
+          ],
+          "makes": [
+            "jam sponges"
+          ]
+        },
+        {
+          "phrase": "layer them at the bottom of the bowl",
+          "technique": "layer",
+          "takes": [
+            "jam sponges"
+          ],
+          "makes": [
+            "sponge base"
+          ]
+        },
+        {
+          "phrase": "with sherry",
+          "technique": "soak",
+          "takes": [
+            "sponge base",
+            "sherry"
+          ],
+          "makes": [
+            "soaked base"
+          ]
+        },
+        {
+          "phrase": "drain the juice into a container",
+          "technique": "drain",
+          "takes": [
+            "fruit cocktail"
+          ],
+          "makes": [
+            "drained fruit",
+            "tin juice"
+          ]
+        },
+        {
+          "phrase": "put all the fruit on top of the sponges",
+          "technique": "add",
+          "takes": [
+            "soaked base",
+            "drained fruit"
+          ],
+          "makes": [
+            "fruit base"
+          ]
+        },
+        {
+          "phrase": "After the sherry has soaked into the sponges, pour on as much of the juice as needed",
+          "technique": "moisten",
+          "takes": [
+            "fruit base",
+            "tin juice"
+          ],
+          "makes": [
+            "moist base"
+          ]
+        },
+        {
+          "phrase": "layer it on top",
+          "technique": "top",
+          "takes": [
+            "moist base",
+            "thick custard"
+          ],
+          "makes": [
+            "custard trifle"
+          ]
+        }
+      ]
+    },
+    "chill-trifle": {
+      "actions": [
+        {
+          "phrase": "Put the Sherry trifle in the Fridge",
+          "technique": "chill",
+          "takes": [
+            "custard trifle"
+          ]
+        }
+      ]
+    },
+    "make-syrup": {
+      "actions": [
+        {
+          "phrase": "Make a syrup of 300ml water, about 2 tbsp granulated sugar and about 2 large tbsp lemon juice",
+          "technique": "mix",
+          "takes": [
+            "water",
+            "granulated sugar",
+            "lemon juice"
+          ],
+          "makes": [
+            "syrup"
+          ]
+        },
+        {
+          "phrase": "Boil until reduced a little",
+          "technique": "boil and reduce",
+          "takes": [
+            "syrup"
+          ],
+          "makes": [
+            "hot syrup"
+          ]
+        },
+        {
+          "phrase": "add brandy to taste (1 tbsp or so) before it comes off the boil",
+          "technique": "add",
+          "takes": [
+            "hot syrup",
+            "brandy"
+          ],
+          "makes": [
+            "brandy syrup"
+          ]
+        },
+        {
+          "phrase": "Let it cool",
+          "technique": "cool",
+          "takes": [
+            "brandy syrup"
+          ],
+          "makes": [
+            "cooled syrup"
+          ]
+        }
+      ]
+    },
+    "add-firm-fruit": {
+      "actions": [
+        {
+          "phrase": "Cut up the orange, apple and grapes",
+          "technique": "cut",
+          "takes": [
+            "orange",
+            "apple",
+            "grapes"
+          ],
+          "makes": [
+            "cut fruit"
+          ]
+        },
+        {
+          "phrase": "add them when the syrup is cool, with the syrup covering the fruit",
+          "technique": "steep",
+          "takes": [
+            "cut fruit",
+            "cooled syrup"
+          ],
+          "makes": [
+            "fruit in syrup"
+          ]
+        }
+      ]
+    },
+    "soak-soup-mix": {
+      "actions": [
+        {
+          "phrase": "decant the juices into a jug",
+          "technique": "decant",
+          "takes": [
+            "ham juices"
+          ]
+        },
+        {
+          "phrase": "Put the barley soup mix in the slow cooker, cover it with water",
+          "technique": "cover",
+          "takes": [
+            "barley soup mix",
+            "water"
+          ],
+          "makes": [
+            "soup mix in water"
+          ]
+        },
+        {
+          "phrase": "leave it for several hours with the slow cooker off",
+          "technique": "soak",
+          "takes": [
+            "soup mix in water"
+          ],
+          "makes": [
+            "soaked soup mix"
+          ]
+        }
+      ],
+      "after": [
+        "slow-cook-ham"
+      ],
+      "@from": {
+        "after": [
+          "g08|Whenever ham is taken out of the slow cooker"
+        ]
+      }
+    },
+    "blend-soup-vegetables": {
+      "actions": [
+        {
+          "phrase": "Put the fresh vegetables",
+          "technique": "blend",
+          "takes": [
+            "soup vegetable mix",
+            "cooked carrot and onion"
+          ],
+          "makes": [
+            "blended vegetables"
+          ]
+        },
+        {
+          "phrase": "add them to the soup mix",
+          "technique": "add",
+          "takes": [
+            "soaked soup mix",
+            "blended vegetables"
+          ],
+          "makes": [
+            "soup base"
+          ]
+        }
+      ]
+    },
+    "cook-soup": {
+      "actions": [
+        {
+          "phrase": "Add some of the juices of the Ham and two stock cubes to the Soup",
+          "technique": "add",
+          "takes": [
+            "soup base",
+            "ham juices",
+            "stock cubes"
+          ],
+          "makes": [
+            "soup"
+          ]
+        },
+        {
+          "phrase": "top up with water to the consistency wanted",
+          "technique": "top up",
+          "takes": [
+            "soup",
+            "water"
+          ],
+          "makes": [
+            "thinned soup"
+          ]
+        },
+        {
+          "phrase": "Put the Slow cooker back on to {{#.setting}} for {{#.duration}}",
+          "technique": "slow-cook",
+          "takes": [
+            "thinned soup"
+          ],
+          "makes": [
+            "cooked soup"
+          ]
+        },
+        {
+          "phrase": "leave the soup in the slow cooker overnight",
+          "technique": "rest",
+          "takes": [
+            "cooked soup"
+          ]
+        }
+      ]
+    },
+    "heat-soup": {
+      "actions": [
+        {
+          "phrase": "turn the Slow cooker with the Soup on",
+          "technique": "reheat",
+          "takes": [
+            "cooked soup"
+          ]
+        }
+      ]
+    },
+    "boil-potatoes": {
+      "actions": [
+        {
+          "phrase": "boil them whole, except the roasties",
+          "technique": "boil",
+          "takes": [
+            "peeled potatoes"
+          ],
+          "makes": [
+            "part-boiled potatoes"
+          ]
+        },
+        {
+          "phrase": "Turn the heat off before the Roast potatoes get too soft",
+          "technique": "turn off the heat",
+          "takes": [
+            "part-boiled potatoes"
+          ]
+        },
+        {
+          "phrase": "take them out",
+          "technique": "take out",
+          "takes": [
+            "part-boiled potatoes"
+          ],
+          "makes": [
+            "part-boiled roasties"
+          ]
+        },
+        {
+          "phrase": "Leave the rest in the pot",
+          "technique": "set aside",
+          "takes": [
+            "part-boiled potatoes"
+          ],
+          "makes": [
+            "potatoes for mash"
+          ]
+        }
+      ],
+      "shares": "one pot",
+      "@from": {
+        "shares": [
+          "c-pot"
+        ]
+      }
+    },
+    "first-roasting": {
+      "actions": [
+        {
+          "phrase": "Give the Roast potatoes their first roasting",
+          "technique": "roast",
+          "takes": [
+            "part-boiled roasties"
+          ],
+          "makes": [
+            "once-roasted potatoes"
+          ]
+        }
+      ],
+      "@from": {
+        "actions": [
+          "g28|see below"
+        ]
+      }
+    },
+    "cook-carrots": {
+      "actions": [
+        {
+          "phrase": "Cook the Carrots",
+          "technique": "cook",
+          "takes": [
+            "peeled carrots"
+          ],
+          "makes": [
+            "cooked carrots"
+          ]
+        },
+        {
+          "phrase": "toss them in butter and honey",
+          "technique": "toss",
+          "takes": [
+            "cooked carrots",
+            "butter",
+            "honey"
+          ],
+          "makes": [
+            "glazed carrots"
+          ]
+        }
+      ]
+    },
+    "cook-sprouts": {
+      "actions": [
+        {
+          "phrase": "Cook the Brussels sprouts",
+          "technique": "cook",
+          "takes": [
+            "peeled sprouts"
+          ],
+          "makes": [
+            "cooked sprouts"
+          ]
+        }
+      ]
+    },
+    "finish-bread-sauce": {
+      "actions": [
+        {
+          "phrase": "Make one slice of bread into breadcrumbs",
+          "technique": "crumb",
+          "takes": [
+            "bread"
+          ],
+          "makes": [
+            "breadcrumbs"
+          ]
+        },
+        {
+          "phrase": "Add the bread to the Bread sauce, with a small knob of butter and nutmeg to taste",
+          "technique": "combine",
+          "takes": [
+            "infused milk",
+            "breadcrumbs",
+            "butter",
+            "nutmeg"
+          ],
+          "makes": [
+            "bread sauce"
+          ]
+        }
+      ]
+    },
+    "assemble-meat-tray": {
+      "actions": [
+        {
+          "phrase": "Slice the Turkey, Ham and Stuffing",
+          "technique": "slice",
+          "takes": [
+            "cooked turkey",
+            "baked ham",
+            "cooked stuffing"
+          ],
+          "makes": [
+            "sliced meats"
+          ]
+        },
+        {
+          "phrase": "layer them (ham, then stuffing, then turkey on top) on a baking tray",
+          "technique": "layer",
+          "takes": [
+            "sliced meats"
+          ],
+          "makes": [
+            "layered tray"
+          ]
+        },
+        {
+          "phrase": "with plenty of juice from the turkey and ham",
+          "technique": "moisten",
+          "takes": [
+            "layered tray",
+            "turkey juices",
+            "ham juices"
+          ],
+          "makes": [
+            "juicy tray"
+          ]
+        },
+        {
+          "phrase": "close it really well",
+          "technique": "seal",
+          "takes": [
+            "juicy tray"
+          ],
+          "makes": [
+            "sealed tray"
+          ]
+        }
+      ]
+    },
+    "slice-melon": {
+      "actions": [
+        {
+          "phrase": "Slice the Melon",
+          "technique": "slice",
+          "takes": [
+            "melon"
+          ],
+          "makes": [
+            "sliced melon"
+          ]
+        }
+      ]
+    },
+    "pate-out": {
+      "actions": [
+        {
+          "phrase": "Put the Paté out",
+          "technique": "set out",
+          "takes": [
+            "paté"
+          ]
+        }
+      ]
+    },
+    "top-trifle": {
+      "actions": [
+        {
+          "phrase": "Whip the whipping cream",
+          "technique": "whip",
+          "takes": [
+            "whipping cream"
+          ],
+          "makes": [
+            "whipped cream"
+          ]
+        },
+        {
+          "phrase": "put it on top of the Sherry trifle",
+          "technique": "spread",
+          "takes": [
+            "custard trifle",
+            "whipped cream"
+          ],
+          "makes": [
+            "cream trifle"
+          ]
+        },
+        {
+          "phrase": "with colourful fruit on top",
+          "technique": "top",
+          "takes": [
+            "cream trifle",
+            "colourful fruit"
+          ],
+          "makes": [
+            "finished trifle"
+          ]
+        }
+      ]
+    },
+    "add-soft-fruit": {
+      "actions": [
+        {
+          "phrase": "Add the soft fruits to the Fruit salad",
+          "technique": "add",
+          "takes": [
+            "fruit in syrup",
+            "banana",
+            "kiwi",
+            "sharon fruit",
+            "blueberries",
+            "raspberries",
+            "strawberries"
+          ],
+          "makes": [
+            "fruit salad"
+          ]
+        }
+      ]
+    },
+    "finish-mash": {
+      "actions": [
+        {
+          "phrase": "turn them back on to boil to finish for mash",
+          "technique": "boil",
+          "takes": [
+            "potatoes for mash"
+          ],
+          "makes": [
+            "soft potatoes"
+          ]
+        },
+        {
+          "phrase": "Drain when soft",
+          "technique": "drain",
+          "takes": [
+            "soft potatoes"
+          ],
+          "makes": [
+            "drained potatoes"
+          ]
+        },
+        {
+          "phrase": "put them back on the cooker with a few tablespoons of milk (50-100ml), let it bubble up and turn the heat off",
+          "technique": "heat",
+          "takes": [
+            "drained potatoes",
+            "milk"
+          ],
+          "makes": [
+            "potatoes in milk"
+          ]
+        },
+        {
+          "phrase": "Add a knob of butter",
+          "technique": "add",
+          "takes": [
+            "potatoes in milk",
+            "butter"
+          ],
+          "makes": [
+            "buttered potatoes"
+          ]
+        },
+        {
+          "phrase": "mash",
+          "technique": "mash",
+          "takes": [
+            "buttered potatoes"
+          ],
+          "makes": [
+            "plain mash"
+          ]
+        },
+        {
+          "phrase": "Season with salt and pepper",
+          "technique": "season",
+          "takes": [
+            "plain mash",
+            "salt",
+            "pepper"
+          ],
+          "makes": [
+            "mash"
+          ]
+        }
+      ]
+    },
+    "heat-meat-tray": {
+      "actions": [
+        {
+          "phrase": "Put the Meat tray in the Oven",
+          "technique": "reheat",
+          "takes": [
+            "sealed tray"
+          ]
+        }
+      ]
+    },
+    "second-roasting": {
+      "actions": [
+        {
+          "phrase": "Second roasting for the Roast potatoes",
+          "technique": "roast",
+          "takes": [
+            "once-roasted potatoes"
+          ],
+          "makes": [
+            "roast potatoes"
+          ]
+        }
+      ]
+    },
+    "cook-pigs-in-blankets": {
+      "actions": [
+        {
+          "phrase": "Pigs in blankets into the other Airfryer compartment",
+          "technique": "air-fry",
+          "takes": [
+            "pigs in blankets"
+          ]
+        }
+      ]
+    },
+    "oven-sprouts-chestnuts": {
+      "actions": [
+        {
+          "phrase": "Sprouts and chestnuts into the Oven",
+          "technique": "bake",
+          "takes": [
+            "cooked sprouts",
+            "halved chestnuts"
+          ]
+        }
+      ]
+    },
+    "oven-carrots": {
+      "actions": [
+        {
+          "phrase": "Carrots into the Oven",
+          "technique": "bake",
+          "takes": [
+            "glazed carrots"
+          ]
+        }
+      ]
+    },
+    "oven-celery-white-sauce": {
+      "actions": [
+        {
+          "phrase": "heat the White sauce and the Celery",
+          "technique": "reheat",
+          "takes": [
+            "white sauce",
+            "boiled celery"
+          ],
+          "makes": [
+            "hot sauce and celery"
+          ]
+        },
+        {
+          "phrase": "combine them",
+          "technique": "combine",
+          "takes": [
+            "hot sauce and celery"
+          ],
+          "makes": [
+            "celery in white sauce"
+          ]
+        },
+        {
+          "phrase": "put them in the Oven",
+          "technique": "bake",
+          "takes": [
+            "celery in white sauce"
+          ]
+        }
+      ]
+    },
+    "heat-bread-sauce": {
+      "actions": [
+        {
+          "phrase": "heat the Bread sauce briefly in the Microwave",
+          "technique": "reheat",
+          "takes": [
+            "bread sauce"
+          ]
+        }
+      ]
+    },
+    "heat-gravy": {
+      "actions": [
+        {
+          "phrase": "Heat the Gravy briefly in the Microwave",
+          "technique": "reheat",
+          "takes": [
+            "gravy"
+          ]
+        }
+      ]
+    }
+  }
+}

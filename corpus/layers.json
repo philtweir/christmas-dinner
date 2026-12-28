@@ -1,0 +1,23 @@
+{
+  "_about": "The layers themselves: one Layer record each, held in its own layer. `name` and `knows` are what the page's tabs say; `vocabularies` are the upper ontologies and vocabularies its nodes use; `stack` is its place in the stack, from the bottom (the recipe layer goes on top, so its terms win); `tab` is its place among the tabs.",
+  "layers": [
+    { "key": "original", "name": "what the family wrote", "knows": "their own lines, sorted by dish", "stack": 1, "tab": 1,
+      "vocabularies": ["http://www.w3.org/ns/prov#", "https://example.org/recipe-book#"] },
+    { "key": "plan", "name": "what the planner knows", "knows": "the step numbers, each step’s dish and its actions", "stack": 2, "tab": 3,
+      "vocabularies": ["http://purl.org/net/p-plan#", "https://example.org/recipe-book#"] },
+    { "key": "flow", "name": "what the cook knows", "knows": "what goes into what", "stack": 3, "tab": 4,
+      "vocabularies": ["http://www.w3.org/ns/prov#", "http://purl.org/net/p-plan#"] },
+    { "key": "time", "name": "what the clock knows", "knows": "how long, and when", "stack": 4, "tab": 5,
+      "vocabularies": ["http://www.w3.org/2006/time#", "https://example.org/recipe-book#"] },
+    { "key": "kit", "name": "what the kitchen knows", "knows": "settings and vessels", "stack": 5, "tab": 6,
+      "vocabularies": ["https://example.org/kit#", "https://www.wikidata.org/"] },
+    { "key": "food", "name": "what a dietitian knows", "knows": "what each ingredient is", "stack": 6, "tab": 8,
+      "vocabularies": ["http://purl.obolibrary.org/obo/", "https://fdc.nal.usda.gov/", "http://www.w3.org/2000/01/rdf-schema#"] },
+    { "key": "qty", "name": "what the scales know", "knows": "the amounts", "stack": 7, "tab": 7,
+      "vocabularies": ["http://qudt.org/schema/qudt/", "http://www.w3.org/ns/prov#"] },
+    { "key": "ogs", "name": "what a menu knows", "knows": "the course, the diet marks, the wheel", "stack": 8, "tab": 9,
+      "vocabularies": ["https://opengastronomy.org/schema/v0.6/", "https://fdc.nal.usda.gov/"] },
+    { "key": "recipe", "name": "what a recipe site knows", "knows": "the steps written out, and what to use", "stack": 9, "tab": 2,
+      "vocabularies": ["https://schema.org/", "https://example.org/recipe-book#"] }
+  ]
+}

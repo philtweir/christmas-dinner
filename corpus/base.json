@@ -1,0 +1,1432 @@
+{
+  "_about": "The base records, no ontology: stages, places, dishes, ingredients by name, and steps in the family’s words. `lines` quotes exactly what in the original a step renders; `@from` gives each other field its source. See sources.json for the codes.",
+  "stages": [
+    {
+      "key": "two-days-before",
+      "label": "Two days before",
+      "order": 0,
+      "day": "two days before Christmas",
+      "note": "Only if the ham needs soaking; depends where it was bought.",
+      "@from": {
+        "label": [
+          "g04|two days before Christmas"
+        ],
+        "day": [
+          "g04|two days before Christmas"
+        ],
+        "note": [
+          "g04|Depending on where it’s got from, it might need soaked"
+        ]
+      }
+    },
+    {
+      "key": "day-before",
+      "label": "Day before",
+      "order": 1,
+      "day": "Christmas Eve",
+      "@from": {
+        "label": [
+          "g01|Day before"
+        ],
+        "day": [
+          "g04|on Christmas Eve"
+        ]
+      }
+    },
+    {
+      "key": "day-before-later",
+      "label": "Day before, later",
+      "order": 2,
+      "day": "Christmas Eve",
+      "@from": {
+        "label": [
+          "r-after-juices",
+          "r-after-made"
+        ],
+        "day": [
+          "g04|on Christmas Eve"
+        ]
+      }
+    },
+    {
+      "key": "first-thing",
+      "label": "First thing",
+      "order": 3,
+      "day": "Christmas Day",
+      "@from": {
+        "label": [
+          "g21|First thing",
+          "g28|on first thing"
+        ],
+        "day": [
+          "g20|Day of",
+          "r-day-of"
+        ]
+      }
+    },
+    {
+      "key": "morning",
+      "label": "Morning",
+      "order": 4,
+      "day": "Christmas Day",
+      "@from": {
+        "label": [
+          "g31|in morning"
+        ],
+        "day": [
+          "g20|Day of",
+          "r-day-of"
+        ]
+      }
+    },
+    {
+      "key": "any-time",
+      "label": "Day of, no stated time",
+      "order": 5,
+      "day": "Christmas Day",
+      "@from": {
+        "label": [
+          "g20|Day of",
+          "r-any-time"
+        ],
+        "day": [
+          "g20|Day of",
+          "r-day-of"
+        ]
+      }
+    },
+    {
+      "key": "t-45",
+      "label": "45 min before",
+      "order": 6,
+      "day": "Christmas Day",
+      "@from": {
+        "label": [
+          "g28|¾ hour before"
+        ],
+        "day": [
+          "g20|Day of",
+          "r-day-of"
+        ]
+      }
+    },
+    {
+      "key": "t-30-20",
+      "label": "20 to 30 min before",
+      "order": 7,
+      "day": "Christmas Day",
+      "@from": {
+        "label": [
+          "g27|(20-30 min before needed)"
+        ],
+        "day": [
+          "g20|Day of",
+          "r-day-of"
+        ]
+      }
+    },
+    {
+      "key": "t-20",
+      "label": "20 min before",
+      "order": 8,
+      "day": "Christmas Day",
+      "@from": {
+        "label": [
+          "g29|20min before serving",
+          "g30|20 min beforehand",
+          "g31|20min before"
+        ],
+        "day": [
+          "g20|Day of",
+          "r-day-of"
+        ]
+      }
+    },
+    {
+      "key": "t-5",
+      "label": "5 min before",
+      "order": 9,
+      "day": "Christmas Day",
+      "@from": {
+        "label": [
+          "g33|five mins before"
+        ],
+        "day": [
+          "g20|Day of",
+          "r-day-of"
+        ]
+      }
+    },
+    {
+      "key": "serve",
+      "label": "Serve",
+      "order": 10,
+      "day": "Christmas Day",
+      "@from": {
+        "label": [
+          "g29|before serving"
+        ],
+        "day": [
+          "g20|Day of",
+          "r-day-of"
+        ]
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "key": "fridge",
+      "label": "Fridge",
+      "@from": {
+        "label": [
+          "g16|then fridge"
+        ]
+      }
+    },
+    {
+      "key": "worktop",
+      "label": "Worktop",
+      "@from": {
+        "label": [
+          "r-worktop"
+        ]
+      }
+    },
+    {
+      "key": "hob",
+      "label": "Hob",
+      "called": "the cooker",
+      "@from": {
+        "label": [
+          "r-cooker-hob"
+        ],
+        "called": [
+          "g18|on cooker",
+          "g28|back on the cooker"
+        ]
+      }
+    },
+    {
+      "key": "slow-cooker",
+      "label": "Slow cooker",
+      "@from": {
+        "label": [
+          "g08|slow cooker"
+        ]
+      }
+    },
+    {
+      "key": "oven",
+      "label": "Oven",
+      "@from": {
+        "label": [
+          "g02|Oven"
+        ]
+      }
+    },
+    {
+      "key": "airfryer",
+      "label": "Airfryer",
+      "@from": {
+        "label": [
+          "c-airfryer-200"
+        ]
+      }
+    },
+    {
+      "key": "microwave",
+      "label": "Microwave",
+      "@from": {
+        "label": [
+          "g18|microwave"
+        ]
+      }
+    },
+    {
+      "key": "blender",
+      "label": "Blender",
+      "@from": {
+        "label": [
+          "g08|into the blender"
+        ]
+      }
+    }
+  ],
+  "dishes": [
+    {
+      "key": "turkey",
+      "label": "Turkey",
+      "family": "meat",
+      "@from": {
+        "label": [
+          "g05|Turkey cooked"
+        ],
+        "family": [
+          "r-labels"
+        ]
+      }
+    },
+    {
+      "key": "ham",
+      "label": "Ham",
+      "family": "meat",
+      "@from": {
+        "label": [
+          "g03|Ham cooked"
+        ],
+        "family": [
+          "r-labels"
+        ]
+      }
+    },
+    {
+      "key": "stuffing",
+      "label": "Stuffing",
+      "family": "meat",
+      "@from": {
+        "label": [
+          "g09|Cook stuffing in the tray"
+        ],
+        "family": [
+          "r-labels"
+        ]
+      }
+    },
+    {
+      "key": "meat-tray",
+      "label": "Meat tray",
+      "family": "meat",
+      "note": "Ham, then stuffing, then turkey on top, with plenty of juice from the turkey and ham; closed really well.",
+      "@from": {
+        "label": [
+          "g27|put on baking tray",
+          "r-labels"
+        ],
+        "family": [
+          "r-labels"
+        ],
+        "note": [
+          "c-tray-order",
+          "c-tray-ham-juice",
+          "g27|close it really well"
+        ]
+      }
+    },
+    {
+      "key": "roast-potatoes",
+      "label": "Roast potatoes",
+      "family": "potatoes",
+      "@from": {
+        "label": [
+          "g29|Roast potatoes"
+        ],
+        "family": [
+          "r-labels"
+        ]
+      }
+    },
+    {
+      "key": "mash",
+      "label": "Mash",
+      "family": "potatoes",
+      "@from": {
+        "label": [
+          "g28|to finish for mash"
+        ],
+        "family": [
+          "r-labels"
+        ]
+      }
+    },
+    {
+      "key": "carrots",
+      "label": "Carrots",
+      "family": "veg",
+      "@from": {
+        "label": [
+          "g22|Cook carrots"
+        ],
+        "family": [
+          "r-labels"
+        ]
+      }
+    },
+    {
+      "key": "sprouts-chestnuts",
+      "label": "Sprouts and chestnuts",
+      "family": "veg",
+      "@from": {
+        "label": [
+          "g31|sprouts+chestnuts"
+        ],
+        "family": [
+          "r-labels"
+        ]
+      }
+    },
+    {
+      "key": "celery",
+      "label": "Celery",
+      "family": "veg",
+      "@from": {
+        "label": [
+          "g13|Celery - cook"
+        ],
+        "family": [
+          "r-labels"
+        ]
+      }
+    },
+    {
+      "key": "white-sauce",
+      "label": "White sauce",
+      "family": "sauce",
+      "note": "No cheese, but with mustard. It goes with the celery.",
+      "@from": {
+        "label": [
+          "g19|White sauce"
+        ],
+        "family": [
+          "r-labels"
+        ],
+        "note": [
+          "c-no-cheese",
+          "g30|heat white sauce and celery and combine"
+        ]
+      }
+    },
+    {
+      "key": "bread-sauce",
+      "label": "Bread sauce",
+      "family": "sauce",
+      "@from": {
+        "label": [
+          "g18|Bread sauce"
+        ],
+        "family": [
+          "r-labels"
+        ]
+      }
+    },
+    {
+      "key": "gravy",
+      "label": "Gravy",
+      "family": "sauce",
+      "@from": {
+        "label": [
+          "g15|Gravy"
+        ],
+        "family": [
+          "r-labels"
+        ]
+      }
+    },
+    {
+      "key": "pigs-in-blankets",
+      "label": "Pigs in blankets",
+      "family": "sides",
+      "@from": {
+        "label": [
+          "g23|Pigs in blankets"
+        ],
+        "family": [
+          "r-labels"
+        ]
+      }
+    },
+    {
+      "key": "trifle",
+      "label": "Sherry trifle",
+      "family": "dessert",
+      "note": "Two bottom layers made the day before; whipped cream and colourful fruit on the day.",
+      "@from": {
+        "label": [
+          "g16|Sherry trifle"
+        ],
+        "family": [
+          "r-labels"
+        ],
+        "note": [
+          "g16|two bottom layers",
+          "g34|Whipping cream whipped and on top of trifle, colourful fruit on top"
+        ]
+      }
+    },
+    {
+      "key": "fruit-salad",
+      "label": "Fruit salad",
+      "family": "dessert",
+      "@from": {
+        "label": [
+          "g17|Fruit salad"
+        ],
+        "family": [
+          "r-labels"
+        ]
+      }
+    },
+    {
+      "key": "melon",
+      "label": "Melon",
+      "family": "starter",
+      "@from": {
+        "label": [
+          "g24|Melon sliced"
+        ],
+        "family": [
+          "r-labels"
+        ]
+      }
+    },
+    {
+      "key": "pate",
+      "label": "Paté",
+      "family": "starter",
+      "@from": {
+        "label": [
+          "g26|Paté out"
+        ],
+        "family": [
+          "r-labels"
+        ]
+      }
+    },
+    {
+      "key": "soup",
+      "label": "Soup",
+      "family": "starter",
+      "optional": true,
+      "alternative_to": "melon",
+      "note": "An alternative starter to the melon, made in the slow cooker once the ham is out, left in it overnight, and served straight from it.",
+      "@from": {
+        "label": [
+          "g07|Soup"
+        ],
+        "family": [
+          "r-labels"
+        ],
+        "optional": [
+          "g07|if needed"
+        ],
+        "alternative_to": [
+          "c-soup-starter"
+        ],
+        "note": [
+          "c-soup-starter",
+          "g08|leave in slow cooker overnight"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "key": "soak-ham",
+      "dishes": [
+        "ham"
+      ],
+      "stage": "two-days-before",
+      "equipment": "worktop",
+      "optional": true,
+      "text": "If the [[dish/ham]] needs it (it depends where it was bought), soak it from the night before: two days before Christmas.",
+      "lines": [
+        "g03|Ham cooked",
+        "g04|Depending on where it’s got from, it might need soaked from the night before (two days before Christmas)"
+      ],
+      "@from": {
+        "equipment": [
+          "t-places"
+        ],
+        "optional": [
+          "g04|it might need soaked"
+        ]
+      }
+    },
+    {
+      "key": "slow-cook-ham",
+      "dishes": [
+        "ham"
+      ],
+      "stage": "day-before",
+      "equipment": "slow-cooker",
+      "text": "On Christmas Eve, put the [[dish/ham]] in the [[equipment/slow-cooker]]. Peel a carrot and an onion, quarter them and put them in, with a spoonful of marmalade on top of the exposed ham and a couple of cloves in the fat. Add 200ml of water and cook on {{#.setting}} until soft, around {{#.duration}}: a fork should go in with some give, but the ham should not be falling apart. Keep the juices, and the carrot and onion if making soup.",
+      "lines": [
+        "g03|Ham cooked",
+        "g04|then, on Christmas Eve, put ham in the slowcooker, peel and cut carrot and onion and quarter it and put it in, with spoonful of marmalade onto the top of the exposed ham, and couple of cloves into the fat - then cook with 200ml of water at High Temperature until it’s soft (around 2h). When done, should have some give, so a fork goes in, but not falling apart. (Onion and carrot can be used as soup vegetables, if making soup)."
+      ],
+      "@from": {
+        "stage": [
+          "g01|Day before",
+          "g04|on Christmas Eve"
+        ]
+      }
+    },
+    {
+      "key": "glaze-ham",
+      "dishes": [
+        "ham"
+      ],
+      "stage": "day-before-later",
+      "equipment": "oven",
+      "text": "Once done, take the rind off the [[dish/ham]], leaving a layer of fat on top. Score the fat and smear a mixture of brown sugar, marmalade and cloves over the top. Put it in a hot [[equipment/oven]] at {{#.setting}} until caramelised on top.",
+      "lines": [
+        "g03|Ham cooked",
+        "g04|Once done, take the rind off, but leave a layer of fat on the top. Score the fat and use a mixture of brown sugar, marmalade and cloves and smear over the top of the ham. Then put in a hot oven at 180C until caramelized on top."
+      ],
+      "@from": {
+        "stage": [
+          "g01|Day before",
+          "g04|Once done"
+        ]
+      }
+    },
+    {
+      "key": "cook-turkey",
+      "dishes": [
+        "turkey"
+      ],
+      "stage": "day-before",
+      "equipment": "oven",
+      "text": "The [[dish/turkey]] comes in a turkey bag with a timer on it: cook it in the bag. Foil instead of the roasting bag won’t be done again. The bag says 20 minutes to the pound and 20 minutes over, but this may not be accurate (this year a 6lb turkey was done in 1.5 hours): watch for juices coming into the bag. Keep the juices.",
+      "note": "The butcher can sell the turkey already prepared, with streaky bacon on top.",
+      "lines": [
+        "g05|Turkey cooked",
+        "g06|Comes in turkey bag with a timer thing on it. It says 20min to the pound, and 20min over. But this may not be accurate (e.g. was 6lb for 1.5h before done this year) - have to watch for juices coming into the bag. Wouldn’t do foil again instead of roasting bag."
+      ],
+      "@from": {
+        "stage": [
+          "g01|Day before"
+        ],
+        "equipment": [
+          "t-places"
+        ],
+        "note": [
+          "g06|Butcher can sell turkey already-prepared, with streaky bacon on top already."
+        ]
+      }
+    },
+    {
+      "key": "cook-stuffing",
+      "dishes": [
+        "stuffing"
+      ],
+      "stage": "day-before",
+      "equipment": "oven",
+      "text": "Cook the [[dish/stuffing]] in the tray.",
+      "lines": [
+        "g09|Cook stuffing in the tray"
+      ],
+      "@from": {
+        "stage": [
+          "g01|Day before"
+        ],
+        "equipment": [
+          "t-places"
+        ]
+      }
+    },
+    {
+      "key": "peel-potatoes",
+      "dishes": [
+        "roast-potatoes",
+        "mash"
+      ],
+      "stage": "day-before",
+      "equipment": "worktop",
+      "text": "Peel the potatoes and leave them in water.",
+      "lines": [
+        "g10|Potatoes - peel and leave in water"
+      ],
+      "@from": {
+        "stage": [
+          "g01|Day before"
+        ],
+        "equipment": [
+          "r-worktop"
+        ],
+        "dishes": [
+          "g28|boil whole (except roasties)",
+          "r-potatoes-both"
+        ]
+      }
+    },
+    {
+      "key": "peel-sprouts",
+      "dishes": [
+        "sprouts-chestnuts"
+      ],
+      "stage": "day-before",
+      "equipment": "worktop",
+      "text": "Peel the sprouts and leave them in water.",
+      "lines": [
+        "g11|Sprouts - peel in water"
+      ],
+      "@from": {
+        "stage": [
+          "g01|Day before"
+        ],
+        "equipment": [
+          "r-worktop"
+        ],
+        "dishes": [
+          "g31|sprouts+chestnuts"
+        ]
+      }
+    },
+    {
+      "key": "peel-carrots",
+      "dishes": [
+        "carrots"
+      ],
+      "stage": "day-before",
+      "equipment": "worktop",
+      "text": "Peel the [[dish/carrots]] and put them in the sprout water too.",
+      "lines": [
+        "g12|Carrot - peel and in sprout water also"
+      ],
+      "@from": {
+        "stage": [
+          "g01|Day before"
+        ],
+        "equipment": [
+          "r-worktop"
+        ]
+      }
+    },
+    {
+      "key": "halve-chestnuts",
+      "dishes": [
+        "sprouts-chestnuts"
+      ],
+      "stage": "day-before",
+      "equipment": "worktop",
+      "text": "Cut the precooked chestnuts in half and leave them somewhere conspicuous.",
+      "lines": [
+        "g14|Precooked chestnuts - cut them in half and leave somewhere conspicuous"
+      ],
+      "@from": {
+        "stage": [
+          "g01|Day before"
+        ],
+        "equipment": [
+          "r-worktop"
+        ],
+        "dishes": [
+          "g31|sprouts+chestnuts"
+        ]
+      }
+    },
+    {
+      "key": "boil-celery",
+      "dishes": [
+        "celery"
+      ],
+      "stage": "day-before-later",
+      "equipment": "hob",
+      "uses": [
+        "ham-juices"
+      ],
+      "text": "Boil the [[dish/celery]] in the juices of the [[dish/ham]].",
+      "lines": [
+        "g13|Celery - cook - Celery boil in juices of the ham"
+      ],
+      "@from": {
+        "stage": [
+          "g01|Day before",
+          "r-after-juices"
+        ],
+        "equipment": [
+          "r-boil-hob"
+        ],
+        "uses": [
+          "g13|Celery - cook - Celery boil in juices of the ham"
+        ]
+      }
+    },
+    {
+      "key": "make-white-sauce",
+      "dishes": [
+        "white-sauce"
+      ],
+      "stage": "day-before",
+      "equipment": "hob",
+      "text": "Make the [[dish/white-sauce]]: make a roux of half an ounce of butter and half an ounce of flour, and gradually add half a pint of milk. Keep stirring after every minute. Add salt and pepper and a little wholegrain mustard.",
+      "lines": [
+        "g19|White sauce - half an ounce of butter, half ounce of flour, make a roux, gradually add half pint milk. Keep stirring after every minute. Add salt and pepper and a little wholegrain mustard."
+      ],
+      "@from": {
+        "stage": [
+          "g01|Day before"
+        ],
+        "equipment": [
+          "t-places"
+        ]
+      }
+    },
+    {
+      "key": "infuse-bread-sauce-milk",
+      "dishes": [
+        "bread-sauce"
+      ],
+      "stage": "day-before",
+      "equipment": "microwave",
+      "equipment_alt": "hob",
+      "text": "Put half an onion, peeled and with 6 cloves stuck in it, in 150ml milk. Microwave for a short time, or heat on the cooker, until the onion is soft. Remove the onion with the cloves, and discard it; keep the milk.",
+      "lines": [
+        "g18|Bread sauce - 150ml milk. Half an onion peeled, 6 cloves stuck in the onion, in the milk, microwave for short time or on cooker, until the onion is soft. Remove onion with the cloves, and discard."
+      ],
+      "@from": {
+        "stage": [
+          "g01|Day before"
+        ],
+        "equipment_alt": [
+          "g18|or on cooker",
+          "r-cooker-hob"
+        ]
+      }
+    },
+    {
+      "key": "make-gravy",
+      "dishes": [
+        "gravy"
+      ],
+      "stage": "day-before-later",
+      "equipment": "hob",
+      "uses": [
+        "turkey-juices",
+        "ham-juices"
+      ],
+      "text": "Make the [[dish/gravy]] with the juices of the [[dish/turkey]] and the [[dish/ham]].",
+      "lines": [
+        "g15|Gravy day before with turkey/ham juices"
+      ],
+      "@from": {
+        "stage": [
+          "g15|day before",
+          "r-after-juices"
+        ],
+        "equipment": [
+          "t-places"
+        ],
+        "uses": [
+          "g15|Gravy day before with turkey/ham juices"
+        ]
+      }
+    },
+    {
+      "key": "build-trifle",
+      "dishes": [
+        "trifle"
+      ],
+      "stage": "day-before",
+      "equipment": "worktop",
+      "text": "Make the two bottom layers. Halve the sponges (sponges, not fingers), spread them with raspberry jam and layer them at the bottom of the bowl, with sherry. Open a tin of Del Monte fruit cocktail, drain the juice into a container and put all the fruit on top of the sponges. After the sherry has soaked into the sponges, pour on as much of the juice as needed to soak them. Open the carton of thick custard and layer it on top.",
+      "emphasis": [
+        "After"
+      ],
+      "lines": [
+        "g16|Sherry trifle made - two bottom layers: (halved sponges w raspberry jam, not fingers) layered at bottom of bowl, with sherry, open a tin of del monte fruit cocktail, drain juices and put all fruit on top of the sponges. Pour as much juice as needed from the container to soak the sponges, after the sherry is already soaked into the sponges. Open thick custard carton and layer it on top"
+      ],
+      "@from": {
+        "stage": [
+          "g01|Day before"
+        ],
+        "equipment": [
+          "r-worktop"
+        ],
+        "emphasis": [
+          "g16|after"
+        ]
+      }
+    },
+    {
+      "key": "chill-trifle",
+      "dishes": [
+        "trifle"
+      ],
+      "stage": "day-before-later",
+      "equipment": "fridge",
+      "text": "Put the [[dish/trifle]] in the [[equipment/fridge]].",
+      "lines": [
+        "g16|then fridge"
+      ],
+      "@from": {
+        "stage": [
+          "g01|Day before",
+          "r-after-made"
+        ],
+        "dishes": [
+          "g16|Sherry trifle"
+        ]
+      }
+    },
+    {
+      "key": "make-syrup",
+      "dishes": [
+        "fruit-salad"
+      ],
+      "stage": "day-before",
+      "equipment": "hob",
+      "text": "Make a syrup of 300ml water, about 2 tbsp granulated sugar and about 2 large tbsp lemon juice. Boil until reduced a little, then add brandy to taste (1 tbsp or so) before it comes off the boil. Let it cool.",
+      "lines": [
+        "g17|Fruit salad - water 300ml, granulated sugar ~2tbsp, lemon juice ~2 lg tbsp syrup made. Boil until reduced a little, then add brandy to taste (1 tbsp or so) before off the boil."
+      ],
+      "@from": {
+        "stage": [
+          "g01|Day before"
+        ],
+        "equipment": [
+          "t-places"
+        ]
+      }
+    },
+    {
+      "key": "add-firm-fruit",
+      "dishes": [
+        "fruit-salad"
+      ],
+      "stage": "day-before-later",
+      "equipment": "worktop",
+      "text": "Cut up the orange, apple and grapes, and add them when the syrup is cool, with the syrup covering the fruit.",
+      "lines": [
+        "g17|Cut up orange, apple, grapes and add when syrup cool, covering fruit"
+      ],
+      "@from": {
+        "stage": [
+          "g01|Day before",
+          "r-after-made"
+        ],
+        "equipment": [
+          "r-worktop"
+        ],
+        "dishes": [
+          "g17|Fruit salad"
+        ]
+      }
+    },
+    {
+      "key": "soak-soup-mix",
+      "dishes": [
+        "soup"
+      ],
+      "stage": "day-before-later",
+      "equipment": "slow-cooker",
+      "optional": true,
+      "text": "When the [[dish/ham]] comes out of the [[equipment/slow-cooker]], decant the juices into a jug, say. Put the barley soup mix in the slow cooker, cover it with water and leave it for several hours with the slow cooker off, so it soaks up all the water.",
+      "lines": [
+        "g07|Soup, if needed",
+        "g08|Whenever ham is taken out of the slow cooker, then will decant juices into a jug, say. Then put barley soup mix and",
+        "g08|and cover with water so that it soaks up all the water, for several hours in the slow cooker off.",
+        "g08|The soup mix should have in water for several hours"
+      ],
+      "@from": {
+        "stage": [
+          "g01|Day before",
+          "g08|Whenever ham is taken out of the slow cooker"
+        ],
+        "optional": [
+          "g07|if needed"
+        ],
+        "note": []
+      }
+    },
+    {
+      "key": "blend-soup-vegetables",
+      "dishes": [
+        "soup"
+      ],
+      "stage": "day-before-later",
+      "equipment": "blender",
+      "optional": true,
+      "uses": [
+        "ham-vegetables"
+      ],
+      "text": "Put the fresh vegetables (carrot, leeks, celery, a small amount of potato to thicken, chopped kale) into the [[equipment/blender]], along with the carrot and onion from the ham cooking, and add them to the soup mix.",
+      "lines": [
+        "g08|vegetables (carrot, leeks, celery, small amount of potato to thicken, chopped kale)",
+        "g08|Then put the fresh veg into the blender, along with the vegetables from the ham cooking."
+      ],
+      "@from": {
+        "stage": [
+          "g01|Day before",
+          "r-veg-soak"
+        ],
+        "optional": [
+          "g07|if needed"
+        ],
+        "dishes": [
+          "g07|Soup"
+        ],
+        "text": [
+          "r-soup-add"
+        ],
+        "uses": [
+          "g08|Then put the fresh veg into the blender, along with the vegetables from the ham cooking."
+        ]
+      }
+    },
+    {
+      "key": "cook-soup",
+      "dishes": [
+        "soup"
+      ],
+      "stage": "day-before-later",
+      "equipment": "slow-cooker",
+      "optional": true,
+      "uses": [
+        "ham-juices"
+      ],
+      "text": "Add some of the juices of the [[dish/ham]] and two stock cubes to the [[dish/soup]], and top up with water to the consistency wanted. Put the [[equipment/slow-cooker]] back on to {{#.setting}} for {{#.duration}}. Turn it off and leave the soup in the slow cooker overnight.",
+      "emphasis": [
+        "some"
+      ],
+      "lines": [
+        "g08|add some of the ham juices, two stock cubes and top up with water to consistency you want. Put the slow cooker back on to high for an hour. Turn off and leave in slow cooker overnight."
+      ],
+      "@from": {
+        "stage": [
+          "g01|Day before"
+        ],
+        "optional": [
+          "g07|if needed"
+        ],
+        "emphasis": [
+          "g08|some"
+        ],
+        "dishes": [
+          "g07|Soup, if needed"
+        ],
+        "uses": [
+          "g08|add some of the ham juices, two stock cubes and top up with water to consistency you want. Put the slow cooker back on to high for an hour. Turn off and leave in slow cooker overnight."
+        ]
+      }
+    },
+    {
+      "key": "heat-soup",
+      "dishes": [
+        "soup"
+      ],
+      "stage": "first-thing",
+      "equipment": "slow-cooker",
+      "optional": true,
+      "text": "First thing, turn the [[equipment/slow-cooker]] with the [[dish/soup]] on to {{#.setting}}.",
+      "lines": [
+        "g21|First thing, turn slow cooker with soup on to medium."
+      ],
+      "@from": {
+        "optional": [
+          "g07|if needed"
+        ]
+      }
+    },
+    {
+      "key": "boil-potatoes",
+      "dishes": [
+        "roast-potatoes",
+        "mash"
+      ],
+      "stage": "first-thing",
+      "equipment": "hob",
+      "text": "Put the potatoes on first thing: boil them whole, except the roasties. Turn the heat off before the [[dish/roast-potatoes]] get too soft, and take them out (see below). Leave the rest in the pot.",
+      "lines": [
+        "g28|Potatoes on first thing - boil whole (except roasties), turn off before roast too soft. Remove roast and see below. Leave remainder"
+      ],
+      "@from": {
+        "equipment": [
+          "g28|back on the cooker",
+          "r-cooker-hob"
+        ],
+        "dishes": [
+          "g28|to finish for mash"
+        ]
+      }
+    },
+    {
+      "key": "first-roasting",
+      "dishes": [
+        "roast-potatoes"
+      ],
+      "stage": "morning",
+      "equipment": "airfryer",
+      "text": "Give the [[dish/roast-potatoes]] their first roasting: {{#.duration}} in the [[equipment/airfryer]] at {{#.setting}}.",
+      "lines": [
+        "g29|Roast potatoes - do a first roasting (11min)",
+        "c-airfryer-200"
+      ],
+      "@from": {
+        "stage": [
+          "r-first-roasting-morning"
+        ],
+        "equipment": [
+          "c-airfryer-200"
+        ]
+      }
+    },
+    {
+      "key": "cook-carrots",
+      "dishes": [
+        "carrots"
+      ],
+      "stage": "morning",
+      "equipment": "hob",
+      "text": "Cook the [[dish/carrots]], then toss them in butter and honey.",
+      "lines": [
+        "g22|Cook carrots, then toss in butter and honey",
+        "g31|when carrots being done"
+      ],
+      "@from": {
+        "stage": [
+          "g31|in morning when carrots being done"
+        ],
+        "equipment": [
+          "t-places"
+        ]
+      }
+    },
+    {
+      "key": "cook-sprouts",
+      "dishes": [
+        "sprouts-chestnuts"
+      ],
+      "stage": "morning",
+      "equipment": "hob",
+      "text": "Cook the Brussels sprouts in the morning, when the carrots are being done, with a little bite.",
+      "lines": [
+        "g31|Brussels sprouts done in morning when carrots being done, with a little bite"
+      ],
+      "@from": {
+        "equipment": [
+          "t-places"
+        ],
+        "dishes": [
+          "g31|sprouts+chestnuts"
+        ]
+      }
+    },
+    {
+      "key": "finish-bread-sauce",
+      "dishes": [
+        "bread-sauce"
+      ],
+      "stage": "morning",
+      "equipment": "worktop",
+      "text": "Make one slice of bread into breadcrumbs (include the crust, but it’s optional): this can be done by wetting the bread and then crumbling it. Add the bread to the [[dish/bread-sauce]], with a small knob of butter and nutmeg to taste.",
+      "lines": [
+        "g25|One slice of bread into breadcrumbs (include crust, but optional) - can do this by wetting bread and then crumbling. Add bread to the bread sauce, small knob of butter and nutmeg to taste"
+      ],
+      "@from": {
+        "stage": [
+          "g20|Day of",
+          "r-morning"
+        ],
+        "equipment": [
+          "r-worktop"
+        ]
+      }
+    },
+    {
+      "key": "assemble-meat-tray",
+      "dishes": [
+        "meat-tray",
+        "ham",
+        "stuffing",
+        "turkey"
+      ],
+      "stage": "morning",
+      "equipment": "worktop",
+      "uses": [
+        "turkey-juices",
+        "ham-juices"
+      ],
+      "text": "Slice the [[dish/turkey]], [[dish/ham]] and [[dish/stuffing]] and layer them (ham, then stuffing, then turkey on top) on a baking tray, with plenty of juice from the turkey and ham, and close it really well.",
+      "lines": [
+        "g27|Slice the turkey, ham, stuffing and layer and put on baking tray with juice with plenty of juice from the turkey, and close it really well",
+        "c-tray-order",
+        "c-tray-ham-juice"
+      ],
+      "@from": {
+        "stage": [
+          "g20|Day of",
+          "r-tray-when"
+        ],
+        "equipment": [
+          "r-worktop"
+        ],
+        "dishes": [
+          "g27|put on baking tray"
+        ],
+        "uses": [
+          "g27|Slice the turkey, ham, stuffing and layer and put on baking tray with juice with plenty of juice from the turkey, and close it really well",
+          "c-tray-ham-juice"
+        ]
+      }
+    },
+    {
+      "key": "slice-melon",
+      "dishes": [
+        "melon"
+      ],
+      "stage": "any-time",
+      "equipment": "worktop",
+      "text": "Slice the [[dish/melon]].",
+      "lines": [
+        "g24|Melon sliced"
+      ],
+      "@from": {
+        "stage": [
+          "g20|Day of",
+          "r-any-time"
+        ],
+        "equipment": [
+          "r-worktop"
+        ]
+      }
+    },
+    {
+      "key": "pate-out",
+      "dishes": [
+        "pate"
+      ],
+      "stage": "any-time",
+      "equipment": "worktop",
+      "text": "Put the [[dish/pate]] out.",
+      "lines": [
+        "g26|Paté out"
+      ],
+      "@from": {
+        "stage": [
+          "g20|Day of",
+          "r-any-time"
+        ],
+        "equipment": [
+          "r-worktop"
+        ]
+      }
+    },
+    {
+      "key": "top-trifle",
+      "dishes": [
+        "trifle"
+      ],
+      "stage": "any-time",
+      "equipment": "worktop",
+      "text": "Whip the whipping cream and put it on top of the [[dish/trifle]], with colourful fruit on top.",
+      "lines": [
+        "g34|Whipping cream whipped and on top of trifle, colourful fruit on top"
+      ],
+      "@from": {
+        "stage": [
+          "g20|Day of",
+          "r-any-time"
+        ],
+        "equipment": [
+          "r-worktop"
+        ]
+      }
+    },
+    {
+      "key": "add-soft-fruit",
+      "dishes": [
+        "fruit-salad"
+      ],
+      "stage": "any-time",
+      "equipment": "worktop",
+      "text": "Add the soft fruits to the [[dish/fruit-salad]]: banana, kiwi, sharon fruit, blueberries, raspberries, and strawberries if possible.",
+      "lines": [
+        "g35|Add soft fruits to fruit salad (banana, kiwi, sharon fruit, blueberries, raspberries, strawberries if poss)"
+      ],
+      "@from": {
+        "stage": [
+          "g20|Day of",
+          "r-any-time"
+        ],
+        "equipment": [
+          "r-worktop"
+        ]
+      }
+    },
+    {
+      "key": "finish-mash",
+      "dishes": [
+        "mash"
+      ],
+      "stage": "t-45",
+      "equipment": "hob",
+      "text": "Leave the rest until ¾ hour before, then turn them back on to boil to finish for mash. Drain when soft, put them back on the cooker with a few tablespoons of milk (50-100ml), let it bubble up and turn the heat off. Add a knob of butter and mash. Season with salt and pepper.",
+      "lines": [
+        "g28|to ¾ hour before then turn back on to boil to finish for mash, then drain when soft, back on the cooker with few tablespoons of milk (50-100ml) and let it bubble up and turn heat off, add a knob of butter and mash up.",
+        "c-mash-season"
+      ],
+      "@from": {
+        "equipment": [
+          "g28|back on the cooker",
+          "r-cooker-hob"
+        ],
+        "stage": [
+          "g28|¾ hour before"
+        ]
+      }
+    },
+    {
+      "key": "heat-meat-tray",
+      "dishes": [
+        "meat-tray"
+      ],
+      "stage": "t-30-20",
+      "equipment": "oven",
+      "text": "Put the [[dish/meat-tray]] in the [[equipment/oven]].",
+      "lines": [
+        "g27|(20-30 min before needed)",
+        "c-tray-oven"
+      ],
+      "@from": {
+        "equipment": [
+          "c-tray-oven",
+          "r-tray-oven"
+        ],
+        "dishes": [
+          "g27|put on baking tray"
+        ],
+        "text": [
+          "r-tray-when"
+        ],
+        "stage": [
+          "g27|20-30 min before needed",
+          "r-tray-when"
+        ]
+      }
+    },
+    {
+      "key": "second-roasting",
+      "dishes": [
+        "roast-potatoes"
+      ],
+      "stage": "t-20",
+      "equipment": "airfryer",
+      "text": "Second roasting for the [[dish/roast-potatoes]], in the [[equipment/airfryer]] at {{#.setting}}, at the same time as the pigs in blankets go in.",
+      "lines": [
+        "g29|second roasting should be 20min before serving (at the same time as pigs in blankets go in)",
+        "c-airfryer-180"
+      ],
+      "@from": {
+        "equipment": [
+          "c-airfryer-180"
+        ],
+        "stage": [
+          "g29|20min before serving"
+        ]
+      }
+    },
+    {
+      "key": "cook-pigs-in-blankets",
+      "dishes": [
+        "pigs-in-blankets"
+      ],
+      "stage": "t-20",
+      "equipment": "airfryer",
+      "text": "[[dish/pigs-in-blankets]] into the other [[equipment/airfryer]] compartment at {{#.setting}}, at the same time as the potatoes.",
+      "lines": [
+        "g23|Pigs in blankets",
+        "g29|(at the same time as pigs in blankets go in)",
+        "c-other-compartment"
+      ],
+      "@from": {
+        "equipment": [
+          "c-other-compartment"
+        ],
+        "stage": [
+          "g29|20min before serving"
+        ]
+      }
+    },
+    {
+      "key": "oven-sprouts-chestnuts",
+      "dishes": [
+        "sprouts-chestnuts"
+      ],
+      "stage": "t-20",
+      "equipment": "oven",
+      "text": "[[dish/sprouts-chestnuts]] into the [[equipment/oven]].",
+      "lines": [
+        "g31|20min before, sprouts+chestnuts in oven"
+      ],
+      "@from": {
+        "stage": [
+          "g31|20min before"
+        ]
+      }
+    },
+    {
+      "key": "oven-carrots",
+      "dishes": [
+        "carrots"
+      ],
+      "stage": "t-20",
+      "equipment": "oven",
+      "text": "[[dish/carrots]] into the [[equipment/oven]].",
+      "lines": [
+        "g31|carrots in oven"
+      ],
+      "@from": {
+        "stage": [
+          "g31|20min before"
+        ]
+      }
+    },
+    {
+      "key": "oven-celery-white-sauce",
+      "dishes": [
+        "celery",
+        "white-sauce"
+      ],
+      "stage": "t-20",
+      "equipment": "oven",
+      "text": "20 minutes before, heat the [[dish/white-sauce]] and the [[dish/celery]], combine them, and put them in the [[equipment/oven]].",
+      "lines": [
+        "g30|20 min beforehand, heat white sauce and celery and combine",
+        "g31|celery+white sauce in oven"
+      ],
+      "@from": {
+        "stage": [
+          "g30|20 min beforehand"
+        ]
+      }
+    },
+    {
+      "key": "heat-bread-sauce",
+      "dishes": [
+        "bread-sauce"
+      ],
+      "stage": "t-5",
+      "equipment": "microwave",
+      "text": "Before serving, heat the [[dish/bread-sauce]] briefly in the [[equipment/microwave]].",
+      "lines": [
+        "g32|Before serving, heat bread sauce and gravy in microwave briefly"
+      ],
+      "@from": {
+        "stage": [
+          "g32|Before serving",
+          "r-bread-sauce-5",
+          "c-bread-sauce-5"
+        ]
+      }
+    },
+    {
+      "key": "heat-gravy",
+      "dishes": [
+        "gravy"
+      ],
+      "stage": "t-5",
+      "equipment": "microwave",
+      "text": "Heat the [[dish/gravy]] briefly in the [[equipment/microwave]], five minutes before.",
+      "lines": [
+        "g32|heat bread sauce and gravy in microwave briefly",
+        "g33|Gravy heat five mins before"
+      ],
+      "@from": {
+        "stage": [
+          "g33|five mins before"
+        ]
+      }
+    }
+  ]
+}

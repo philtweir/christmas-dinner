@@ -1,0 +1,928 @@
+{
+ "source": "FoodOn, read through https://www.ebi.ac.uk/ols4",
+ "read": "2026-12-26",
+ "classes": {
+  "CHEBI:24866": {
+   "label": "salt",
+   "under": {
+    "BFO:0000040": "material entity",
+    "CDNO:0000001": "dietary chemical component",
+    "CHEBI:23367": "molecular entity",
+    "CHEBI:24431": "chemical entity",
+    "CHEBI:36357": "polyatomic entity",
+    "CHEBI:37577": "heteroatomic molecular entity"
+   }
+  },
+  "ENVO:00003064": {
+   "label": "drinking water",
+   "under": {
+    "BFO:0000024": "fiat object part",
+    "BFO:0000040": "material entity",
+    "ENVO:00002006": "liquid water",
+    "ENVO:00002011": "fresh water",
+    "ENVO:00010483": "environmental material",
+    "ENVO:01000815": "liquid environmental material",
+    "ENVO:02000140": "fluid environmental material"
+   }
+  },
+  "FOODON:00001038": {
+   "label": "pork meat food product",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001006": "mammalian meat food product",
+    "FOODON:00001092": "vertebrate food product",
+    "FOODON:00001132": "swine food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00002663": "pig food product",
+    "FOODON:00004242": "animal food product",
+    "FOODON:00005501": "mammal material",
+    "FOODON:00005502": "vertebrate material",
+    "FOODON:00005689": "swine material",
+    "FOODON:02021649": "pig material",
+    "FOODON:03420116": "organism material",
+    "FOODON:03420164": "animal material"
+   }
+  },
+  "FOODON:00001210": {
+   "label": "wheat flour food product",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001056": "flour food product",
+    "FOODON:00001093": "cereal grain food product",
+    "FOODON:00001141": "wheat food product",
+    "FOODON:00001173": "plant seed food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00004331": "plant material",
+    "FOODON:00004509": "milled food product",
+    "FOODON:03420116": "organism material",
+    "FOODON:03460177": "plant seed or nut food product"
+   }
+  },
+  "FOODON:00001286": {
+   "label": "turkey meat food product",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001092": "vertebrate food product",
+    "FOODON:00001131": "poultry meat food product",
+    "FOODON:00001251": "avian food product",
+    "FOODON:00001283": "poultry food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00004242": "animal food product",
+    "FOODON:00005502": "vertebrate material",
+    "FOODON:02020050": "avian material",
+    "FOODON:02020686": "poultry material",
+    "FOODON:03420116": "organism material",
+    "FOODON:03420164": "animal material"
+   }
+  },
+  "FOODON:00002061": {
+   "label": "nutmeg food product",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001242": "spice or herb",
+    "FOODON:00002403": "food material",
+    "FOODON:00004331": "plant material",
+    "FOODON:03303380": "spice food product",
+    "FOODON:03420116": "organism material"
+   }
+  },
+  "FOODON:00002479": {
+   "label": "orange (whole or pieces)",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001057": "plant fruit food product",
+    "FOODON:00001151": "citrus fruit food product",
+    "FOODON:00001261": "vegetable food product",
+    "FOODON:00002071": "orange food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00004331": "plant material",
+    "FOODON:03420116": "organism material"
+   }
+  },
+  "FOODON:00002683": {
+   "label": "mixed vegetables",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00002501": "multi-component food",
+    "FOODON:03316579": "multi-component plant food product"
+   }
+  },
+  "FOODON:00003408": {
+   "label": "carrot root",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001147": "plant root food product",
+    "FOODON:00001261": "vegetable food product",
+    "FOODON:00001687": "carrot food product",
+    "FOODON:00002150": "plant root vegetable food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00004331": "plant material",
+    "FOODON:03420116": "organism material",
+    "PO:0009005": "root",
+    "PO:0009008": "plant organ",
+    "PO:0009011": "plant structure",
+    "PO:0020127": "primary root",
+    "PO:0025004": "plant axis",
+    "PO:0025131": "plant anatomical entity",
+    "PO:0025496": "multi-tissue plant structure",
+    "UBERON:0001062": "anatomical entity"
+   }
+  },
+  "FOODON:00003417": {
+   "label": "grape",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001057": "plant fruit food product",
+    "FOODON:00001170": "grape berry food product",
+    "FOODON:00001261": "vegetable food product",
+    "FOODON:00001640": "berry food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00003521": "culinary berry",
+    "FOODON:00004331": "plant material",
+    "FOODON:03315614": "berry product",
+    "FOODON:03420116": "organism material",
+    "PO:0009001": "fruit",
+    "PO:0009011": "plant structure",
+    "PO:0025131": "plant anatomical entity",
+    "PO:0025496": "multi-tissue plant structure",
+    "PO:0030108": "berry fruit",
+    "UBERON:0001062": "anatomical entity"
+   }
+  },
+  "FOODON:00003433": {
+   "label": "raspberry",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001057": "plant fruit food product",
+    "FOODON:00001261": "vegetable food product",
+    "FOODON:00001640": "berry food product",
+    "FOODON:00002190": "raspberry food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00003026": "drupelet berry food product",
+    "FOODON:00003028": "bramble berry food product",
+    "FOODON:00003477": "drupelet berry",
+    "FOODON:00003521": "culinary berry",
+    "FOODON:00004331": "plant material",
+    "FOODON:03315614": "berry product",
+    "FOODON:03420116": "organism material",
+    "PO:0009001": "fruit",
+    "PO:0009011": "plant structure",
+    "PO:0025131": "plant anatomical entity",
+    "PO:0025496": "multi-tissue plant structure",
+    "PO:0025628": "aggregate fruit",
+    "UBERON:0001062": "anatomical entity"
+   }
+  },
+  "FOODON:00003443": {
+   "label": "strawberry",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001057": "plant fruit food product",
+    "FOODON:00001261": "vegetable food product",
+    "FOODON:00001640": "berry food product",
+    "FOODON:00002282": "strawberry food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00004331": "plant material",
+    "FOODON:03420116": "organism material",
+    "PO:0009001": "fruit",
+    "PO:0009011": "plant structure",
+    "PO:0025131": "plant anatomical entity",
+    "PO:0025496": "multi-tissue plant structure",
+    "PO:0025628": "aggregate fruit",
+    "UBERON:0001062": "anatomical entity"
+   }
+  },
+  "FOODON:00003541": {
+   "label": "blueberry",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001057": "plant fruit food product",
+    "FOODON:00001261": "vegetable food product",
+    "FOODON:00001640": "berry food product",
+    "FOODON:00001656": "blueberry food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00003521": "culinary berry",
+    "FOODON:00004331": "plant material",
+    "FOODON:03315614": "berry product",
+    "FOODON:03420116": "organism material",
+    "PO:0009001": "fruit",
+    "PO:0009011": "plant structure",
+    "PO:0025131": "plant anatomical entity",
+    "PO:0025496": "multi-tissue plant structure",
+    "PO:0030108": "berry fruit",
+    "UBERON:0001062": "anatomical entity"
+   }
+  },
+  "FOODON:00003563": {
+   "label": "chestnut",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001172": "nut food product",
+    "FOODON:00001262": "botanical fruit food product",
+    "FOODON:00001722": "chestnut food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00004331": "plant material",
+    "FOODON:03420116": "organism material",
+    "FOODON:03460177": "plant seed or nut food product"
+   }
+  },
+  "FOODON:00003597": {
+   "label": "melon",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001057": "plant fruit food product",
+    "FOODON:00001150": "cucurbit fruit food product",
+    "FOODON:00001152": "melon fruit food product",
+    "FOODON:00001261": "vegetable food product",
+    "FOODON:00002029": "melon food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00004331": "plant material",
+    "FOODON:03420116": "organism material",
+    "PO:0009001": "fruit",
+    "PO:0009011": "plant structure",
+    "PO:0025131": "plant anatomical entity",
+    "PO:0025496": "multi-tissue plant structure",
+    "PO:0030108": "berry fruit",
+    "PO:0030111": "pepo fruit",
+    "UBERON:0001062": "anatomical entity"
+   }
+  },
+  "FOODON:00003723": {
+   "label": "persimmon",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001057": "plant fruit food product",
+    "FOODON:00001261": "vegetable food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00002497": "persimmon food product",
+    "FOODON:00004331": "plant material",
+    "FOODON:03420116": "organism material",
+    "PO:0009001": "fruit",
+    "PO:0009011": "plant structure",
+    "PO:0025131": "plant anatomical entity",
+    "PO:0025496": "multi-tissue plant structure",
+    "PO:0030108": "berry fruit",
+    "UBERON:0001062": "anatomical entity"
+   }
+  },
+  "FOODON:00003793": {
+   "label": "clove (spice)",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001242": "spice or herb",
+    "FOODON:00001745": "clove food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00004331": "plant material",
+    "FOODON:03303380": "spice food product",
+    "FOODON:03420116": "organism material",
+    "PO:0000055": "bud",
+    "PO:0000056": "flower bud",
+    "PO:0009006": "shoot system",
+    "PO:0009011": "plant structure",
+    "PO:0025007": "collective plant organ structure",
+    "PO:0025082": "reproductive shoot system",
+    "PO:0025084": "reproductive bud",
+    "PO:0025131": "plant anatomical entity",
+    "PO:0025497": "collective plant structure"
+   }
+  },
+  "FOODON:00004183": {
+   "label": "banana",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001057": "plant fruit food product",
+    "FOODON:00001261": "vegetable food product",
+    "FOODON:00001628": "banana food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00004331": "plant material",
+    "FOODON:03420116": "organism material",
+    "PO:0009001": "fruit",
+    "PO:0009011": "plant structure",
+    "PO:0025131": "plant anatomical entity",
+    "PO:0025496": "multi-tissue plant structure",
+    "PO:0030108": "berry fruit",
+    "UBERON:0001062": "anatomical entity"
+   }
+  },
+  "FOODON:00005591": {
+   "label": "ham",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001006": "mammalian meat food product",
+    "FOODON:00001038": "pork meat food product",
+    "FOODON:00001092": "vertebrate food product",
+    "FOODON:00001132": "swine food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00002502": "ham food product",
+    "FOODON:00002663": "pig food product",
+    "FOODON:00004242": "animal food product",
+    "FOODON:00005501": "mammal material",
+    "FOODON:00005502": "vertebrate material",
+    "FOODON:00005689": "swine material",
+    "FOODON:02021649": "pig material",
+    "FOODON:03420116": "organism material",
+    "FOODON:03420164": "animal material"
+   }
+  },
+  "FOODON:03301055": {
+   "label": "white bread",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001181": "food (cooked)",
+    "FOODON:00001183": "bread food product",
+    "FOODON:00002351": "wheat bread food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00002454": "food material by characteristic",
+    "FOODON:00002456": "food (baked)",
+    "FOODON:00002501": "multi-component food",
+    "FOODON:00002645": "food material by process",
+    "FOODON:00003395": "multi-component wheat food product",
+    "FOODON:03000555": "food (dry heat cooked)",
+    "FOODON:03301054": "bread loaf containing wheat",
+    "FOODON:03316579": "multi-component plant food product"
+   }
+  },
+  "FOODON:03301073": {
+   "label": "sugar (granulated)",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001133": "condiment",
+    "FOODON:00001714": "food material component",
+    "FOODON:00001857": "food flavoring or seasoning",
+    "FOODON:00002157": "plant sweetener",
+    "FOODON:00002300": "sweetener",
+    "FOODON:00002403": "food material",
+    "FOODON:03307345": "sugar (refined)",
+    "FOODON:03316271": "sugar product"
+   }
+  },
+  "FOODON:03301186": {
+   "label": "mustard (prepared)",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00002052": "mustard condiment food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00002501": "multi-component food",
+    "FOODON:03316579": "multi-component plant food product"
+   }
+  },
+  "FOODON:03301469": {
+   "label": "bouillon cube",
+   "under": {
+    "BFO:0000030": "object",
+    "BFO:0000040": "material entity",
+    "ENVO:01001686": "mass of environmental material",
+    "ENVO:01001688": "mass of fluid",
+    "ENVO:01001690": "mass of liquid",
+    "FOODON:00001002": "food product",
+    "FOODON:00002257": "soup food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00002454": "food material by characteristic",
+    "FOODON:00002501": "multi-component food",
+    "FOODON:03430130": "food (liquid)"
+   }
+  },
+  "FOODON:03301526": {
+   "label": "pepper (ground)",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001242": "spice or herb",
+    "FOODON:00001649": "black or white pepper product",
+    "FOODON:00002403": "food material",
+    "FOODON:00003287": "peppercorn food product",
+    "FOODON:00004331": "plant material",
+    "FOODON:03303380": "spice food product",
+    "FOODON:03420116": "organism material"
+   }
+  },
+  "FOODON:03301632": {
+   "label": "brandy",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001094": "fermented beverage",
+    "FOODON:00001258": "food (fermented)",
+    "FOODON:00001579": "alcoholic beverage",
+    "FOODON:00001882": "fruit based alcoholic beverage",
+    "FOODON:00001883": "fruit based distilled spirit",
+    "FOODON:00002373": "food by meal type",
+    "FOODON:00002403": "food material",
+    "FOODON:00002501": "multi-component food",
+    "FOODON:00002645": "food material by process",
+    "FOODON:03301977": "beverage food product"
+   }
+  },
+  "FOODON:03301727": {
+   "label": "celery stalk (raw)",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001175": "plant stem food product",
+    "FOODON:00001261": "vegetable food product",
+    "FOODON:00001704": "celery food product",
+    "FOODON:00002156": "plant stem or spear food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00003411": "celery stalk",
+    "FOODON:00004123": "celery (Dulce Group) food product",
+    "FOODON:00004331": "plant material",
+    "FOODON:03420116": "organism material",
+    "PO:0009011": "plant structure",
+    "PO:0020038": "petiole",
+    "PO:0025001": "cardinal organ part",
+    "PO:0025066": "stalk",
+    "PO:0025131": "plant anatomical entity",
+    "PO:0025498": "cardinal part of multi-tissue plant structure"
+   }
+  },
+  "FOODON:03302333": {
+   "label": "potato (peeled, boiled, mashed)",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001146": "solanaceous root food product",
+    "FOODON:00001147": "plant root food product",
+    "FOODON:00001148": "potato food product",
+    "FOODON:00001165": "solanaceous food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00004331": "plant material",
+    "FOODON:03420116": "organism material"
+   }
+  },
+  "FOODON:03302899": {
+   "label": "fruit cocktail (canned)",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001057": "plant fruit food product",
+    "FOODON:00001261": "vegetable food product",
+    "FOODON:00002095": "peach food product",
+    "FOODON:00002277": "stone fruit food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00004331": "plant material",
+    "FOODON:03315597": "fruit cocktail",
+    "FOODON:03315615": "fruit food product",
+    "FOODON:03420116": "organism material"
+   }
+  },
+  "FOODON:03302946": {
+   "label": "custard",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001092": "vertebrate food product",
+    "FOODON:00001107": "bovine dairy food product",
+    "FOODON:00001118": "cattle dairy food product",
+    "FOODON:00001181": "food (cooked)",
+    "FOODON:00001256": "dairy food product",
+    "FOODON:00001257": "milk or milk based food product",
+    "FOODON:00001281": "custard dessert food product",
+    "FOODON:00001771": "cow milk based food product",
+    "FOODON:00001777": "cow milk dessert",
+    "FOODON:00001800": "dairy dessert food product",
+    "FOODON:00002035": "milk dessert food product",
+    "FOODON:00002373": "food by meal type",
+    "FOODON:00002403": "food material",
+    "FOODON:00002645": "food material by process",
+    "FOODON:00004242": "animal food product",
+    "FOODON:00005501": "mammal material",
+    "FOODON:00005502": "vertebrate material",
+    "FOODON:03303220": "dessert food",
+    "FOODON:03420116": "organism material",
+    "FOODON:03420164": "animal material"
+   }
+  },
+  "FOODON:03305148": {
+   "label": "fruit salad",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001057": "plant fruit food product",
+    "FOODON:00001180": "prepared food product",
+    "FOODON:00001261": "vegetable food product",
+    "FOODON:00001891": "fruit salad food product",
+    "FOODON:00002132": "plant based salad food product",
+    "FOODON:00002219": "salad food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00002501": "multi-component food",
+    "FOODON:00004331": "plant material",
+    "FOODON:03316579": "multi-component plant food product",
+    "FOODON:03420116": "organism material"
+   }
+  },
+  "FOODON:03305428": {
+   "label": "lemon juice",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001057": "plant fruit food product",
+    "FOODON:00001140": "fruit juice food product",
+    "FOODON:00001151": "citrus fruit food product",
+    "FOODON:00001156": "citrus fruit juice",
+    "FOODON:00001253": "plant derived beverage",
+    "FOODON:00001255": "nonfermented plant derived beverage product",
+    "FOODON:00001261": "vegetable food product",
+    "FOODON:00001995": "lemon food product",
+    "FOODON:00002373": "food by meal type",
+    "FOODON:00002403": "food material",
+    "FOODON:00004331": "plant material",
+    "FOODON:03301444": "vegetable juice food product",
+    "FOODON:03301977": "beverage food product",
+    "FOODON:03302386": "lemon beverage",
+    "FOODON:03420116": "organism material"
+   }
+  },
+  "FOODON:03305865": {
+   "label": "raspberry jam",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001057": "plant fruit food product",
+    "FOODON:00001226": "fruit preserve or jam food product",
+    "FOODON:00001261": "vegetable food product",
+    "FOODON:00001640": "berry food product",
+    "FOODON:00002189": "raspberry preserve or jam",
+    "FOODON:00002190": "raspberry food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00003028": "bramble berry food product",
+    "FOODON:00004331": "plant material",
+    "FOODON:03420116": "organism material"
+   }
+  },
+  "FOODON:03306377": {
+   "label": "marmalade",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001057": "plant fruit food product",
+    "FOODON:00001226": "fruit preserve or jam food product",
+    "FOODON:00001261": "vegetable food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00004331": "plant material",
+    "FOODON:03420116": "organism material"
+   }
+  },
+  "FOODON:03307686": {
+   "label": "white sauce",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001714": "food material component",
+    "FOODON:00001931": "gravy or sauce",
+    "FOODON:00002031": "milk based gravy or sauce food product",
+    "FOODON:00002403": "food material"
+   }
+  },
+  "FOODON:03310351": {
+   "label": "butter",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001092": "vertebrate food product",
+    "FOODON:00001107": "bovine dairy food product",
+    "FOODON:00001118": "cattle dairy food product",
+    "FOODON:00001256": "dairy food product",
+    "FOODON:00001257": "milk or milk based food product",
+    "FOODON:00001771": "cow milk based food product",
+    "FOODON:00001772": "cow milk butter food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00004242": "animal food product",
+    "FOODON:00005501": "mammal material",
+    "FOODON:00005502": "vertebrate material",
+    "FOODON:03420116": "organism material",
+    "FOODON:03420164": "animal material"
+   }
+  },
+  "FOODON:03310760": {
+   "label": "sherry",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001094": "fermented beverage",
+    "FOODON:00001258": "food (fermented)",
+    "FOODON:00001579": "alcoholic beverage",
+    "FOODON:00001882": "fruit based alcoholic beverage",
+    "FOODON:00001922": "grape based alcoholic beverage",
+    "FOODON:00001925": "grape based wine or wine-like food product",
+    "FOODON:00001948": "heavy wine, 14-24% alcohol, food product",
+    "FOODON:00002364": "wine or wine-like food product",
+    "FOODON:00002365": "wine, 7-24% alcohol, food product",
+    "FOODON:00002373": "food by meal type",
+    "FOODON:00002403": "food material",
+    "FOODON:00002501": "multi-component food",
+    "FOODON:00002645": "food material by process",
+    "FOODON:03301977": "beverage food product"
+   }
+  },
+  "FOODON:03310788": {
+   "label": "apple (whole or pieces)",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001057": "plant fruit food product",
+    "FOODON:00001158": "pomaceous fruit food product",
+    "FOODON:00001261": "vegetable food product",
+    "FOODON:00001611": "apple food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00004331": "plant material",
+    "FOODON:03420116": "organism material"
+   }
+  },
+  "FOODON:03310820": {
+   "label": "gravy",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001668": "broth or stock food product",
+    "FOODON:00001714": "food material component",
+    "FOODON:00001931": "gravy or sauce",
+    "FOODON:00002403": "food material"
+   }
+  },
+  "FOODON:03311146": {
+   "label": "sauce",
+   "under": {
+    "BFO:0000030": "object",
+    "BFO:0000040": "material entity",
+    "ENVO:01001686": "mass of environmental material",
+    "ENVO:01001688": "mass of fluid",
+    "ENVO:01001690": "mass of liquid",
+    "FOODON:00001714": "food material component",
+    "FOODON:00001931": "gravy or sauce",
+    "FOODON:00002403": "food material",
+    "FOODON:00002454": "food material by characteristic",
+    "FOODON:03430130": "food (liquid)"
+   }
+  },
+  "FOODON:03311885": {
+   "label": "brussels sprout",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001169": "cruciferous food product",
+    "FOODON:00001261": "vegetable food product",
+    "FOODON:00001670": "brussels sprout food product",
+    "FOODON:00002142": "plant head vegetable food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00003341": "brassica food product",
+    "FOODON:00004331": "plant material",
+    "FOODON:03420116": "organism material",
+    "PO:0000055": "bud",
+    "PO:0004709": "axillary bud",
+    "PO:0009006": "shoot system",
+    "PO:0009011": "plant structure",
+    "PO:0025007": "collective plant organ structure",
+    "PO:0025131": "plant anatomical entity",
+    "PO:0025497": "collective plant structure"
+   }
+  },
+  "FOODON:03315342": {
+   "label": "cake (sponge)",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001278": "cake food product",
+    "FOODON:00001626": "bakery food product",
+    "FOODON:00002403": "food material"
+   }
+  },
+  "FOODON:03315354": {
+   "label": "potato",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001146": "solanaceous root food product",
+    "FOODON:00001147": "plant root food product",
+    "FOODON:00001148": "potato food product",
+    "FOODON:00001165": "solanaceous food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00004331": "plant material",
+    "FOODON:03420116": "organism material",
+    "PO:0004543": "shoot axis tuber",
+    "PO:0009008": "plant organ",
+    "PO:0009011": "plant structure",
+    "PO:0025004": "plant axis",
+    "PO:0025029": "shoot axis",
+    "PO:0025131": "plant anatomical entity",
+    "PO:0025496": "multi-tissue plant structure",
+    "PO:0025522": "tuber",
+    "UBERON:0001062": "anatomical entity"
+   }
+  },
+  "FOODON:03315571": {
+   "label": "soup mix",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001714": "food material component",
+    "FOODON:00001870": "food mix product",
+    "FOODON:00002258": "soup mix product",
+    "FOODON:00002403": "food material"
+   }
+  },
+  "FOODON:03315925": {
+   "label": "pate",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001006": "mammalian meat food product",
+    "FOODON:00001010": "processed meat food product",
+    "FOODON:00001092": "vertebrate food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00004242": "animal food product",
+    "FOODON:00005501": "mammal material",
+    "FOODON:00005502": "vertebrate material",
+    "FOODON:03302001": "animal-derived food",
+    "FOODON:03420116": "organism material",
+    "FOODON:03420164": "animal material"
+   }
+  },
+  "FOODON:03316347": {
+   "label": "onion",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001015": "plant food product",
+    "FOODON:00001147": "plant root food product",
+    "FOODON:00001261": "vegetable food product",
+    "FOODON:00002069": "onion food product",
+    "FOODON:00002150": "plant root vegetable food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00004331": "plant material",
+    "FOODON:03420116": "organism material",
+    "PO:0009006": "shoot system",
+    "PO:0009011": "plant structure",
+    "PO:0025007": "collective plant organ structure",
+    "PO:0025131": "plant anatomical entity",
+    "PO:0025356": "bulb",
+    "PO:0025497": "collective plant structure"
+   }
+  },
+  "FOODON:03400865": {
+   "label": "soup (eurofir)",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00002403": "food material",
+    "FOODON:03400356": "European Union agency food product type",
+    "FOODON:03400361": "agency food product type",
+    "FOODON:03400777": "eurofir food classification",
+    "FOODON:03400852": "miscellaneous food product (eurofir)",
+    "FOODON:03400861": "prepared food product (eurofir)"
+   }
+  },
+  "FOODON:03420154": {
+   "label": "mammalian light whipping cream (30%-36%)",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001092": "vertebrate food product",
+    "FOODON:00001256": "dairy food product",
+    "FOODON:00001257": "milk or milk based food product",
+    "FOODON:00002399": "mammalian milk cream (18%+)",
+    "FOODON:00002403": "food material",
+    "FOODON:00004242": "animal food product",
+    "FOODON:00005501": "mammal material",
+    "FOODON:00005502": "vertebrate material",
+    "FOODON:03315150": "mammalian milk product",
+    "FOODON:03420116": "organism material",
+    "FOODON:03420164": "animal material"
+   }
+  },
+  "FOODON:03420156": {
+   "label": "brown sugar",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001083": "sugar condiment",
+    "FOODON:00001133": "condiment",
+    "FOODON:00001714": "food material component",
+    "FOODON:00001857": "food flavoring or seasoning",
+    "FOODON:00002157": "plant sweetener",
+    "FOODON:00002300": "sweetener",
+    "FOODON:00002403": "food material",
+    "FOODON:03301073": "sugar (granulated)",
+    "FOODON:03307345": "sugar (refined)",
+    "FOODON:03316271": "sugar product"
+   }
+  },
+  "FOODON:03541701": {
+   "label": "17010 - kiwi fruits (green, red, yellow) (efsa foodex2)",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00002403": "food material",
+    "FOODON:03400356": "European Union agency food product type",
+    "FOODON:03400361": "agency food product type",
+    "FOODON:03401895": "efsa food classification and description system for exposure assessment (efsa foodex2)",
+    "FOODON:03541421": "14210 - fruit and fruit products (efsa foodex2)",
+    "FOODON:03541422": "14220 - fruit used as fruit (efsa foodex2)",
+    "FOODON:03541699": "16990 - miscellaneous fruits with inedible peel, small (efsa foodex2)",
+    "FOODON:03541700": "17000 - kiwi fruits and similar- (efsa foodex2)"
+   }
+  },
+  "PO:0009001": {
+   "label": "fruit",
+   "under": {
+    "BFO:0000040": "material entity",
+    "PO:0009011": "plant structure",
+    "PO:0025131": "plant anatomical entity",
+    "PO:0025496": "multi-tissue plant structure",
+    "UBERON:0001062": "anatomical entity"
+   }
+  },
+  "UBERON:0001913": {
+   "label": "milk",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001092": "vertebrate food product",
+    "FOODON:00001256": "dairy food product",
+    "FOODON:00001257": "milk or milk based food product",
+    "FOODON:00002403": "food material",
+    "FOODON:00004242": "animal food product",
+    "FOODON:00005501": "mammal material",
+    "FOODON:00005502": "vertebrate material",
+    "FOODON:03315150": "mammalian milk product",
+    "FOODON:03420116": "organism material",
+    "FOODON:03420164": "animal material",
+    "UBERON:0000001": "gross anatomical part",
+    "UBERON:0000456": "secretion of exocrine gland",
+    "UBERON:0000463": "organism substance",
+    "UBERON:0000465": "material anatomical entity",
+    "UBERON:0001062": "anatomical entity",
+    "UBERON:0006314": "bodily fluid",
+    "UBERON:0006539": "mammary gland fluid/secretion"
+   }
+  },
+  "UBERON:0036016": {
+   "label": "honey",
+   "under": {
+    "BFO:0000040": "material entity",
+    "FOODON:00001002": "food product",
+    "FOODON:00001133": "condiment",
+    "FOODON:00001176": "invertebrate food product",
+    "FOODON:00001177": "insect food product",
+    "FOODON:00001178": "honey food product",
+    "FOODON:00001218": "bee food product",
+    "FOODON:00001714": "food material component",
+    "FOODON:00001857": "food flavoring or seasoning",
+    "FOODON:00002300": "sweetener",
+    "FOODON:00002403": "food material",
+    "FOODON:00004242": "animal food product",
+    "FOODON:00005522": "invertebrate material",
+    "FOODON:03420108": "sugar",
+    "FOODON:03420116": "organism material",
+    "FOODON:03420152": "carbohydrate extract, concentrate, or isolate",
+    "FOODON:03420164": "animal material",
+    "FOODON:03420228": "extract, concentrate or isolate of plant or animal",
+    "FOODON:03420271": "sugar syrup or syrup solids",
+    "UBERON:0000001": "gross anatomical part",
+    "UBERON:0000463": "organism substance",
+    "UBERON:0000465": "material anatomical entity",
+    "UBERON:0001062": "anatomical entity",
+    "UBERON:0036017": "regurgitated substance"
+   }
+  }
+ }
+}

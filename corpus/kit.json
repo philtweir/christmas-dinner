@@ -1,0 +1,240 @@
+{
+  "_about": "Equipment: each appliance’s Wikidata item, compartments and usual setting; each step’s setting, vessel and how long it holds its place.",
+  "equipment": {
+    "fridge": {
+      "wikidata": "wd:Q37828",
+      "@from": {
+        "wikidata": [
+          "vocab:wikidata",
+          "r-wikidata"
+        ]
+      }
+    },
+    "worktop": {
+      "wikidata": "wd:Q599007",
+      "@from": {
+        "wikidata": [
+          "vocab:wikidata",
+          "r-wikidata"
+        ]
+      }
+    },
+    "hob": {
+      "wikidata": "wd:Q3748418",
+      "@from": {
+        "wikidata": [
+          "vocab:wikidata",
+          "r-wikidata"
+        ]
+      }
+    },
+    "slow-cooker": {
+      "wikidata": "wd:Q642345",
+      "@from": {
+        "wikidata": [
+          "vocab:wikidata",
+          "r-wikidata"
+        ]
+      }
+    },
+    "oven": {
+      "wikidata": "wd:Q36539",
+      "usual_setting": "fan, 180",
+      "@from": {
+        "wikidata": [
+          "vocab:wikidata",
+          "r-wikidata"
+        ],
+        "usual_setting": [
+          "g02|Fanassised Oven 180"
+        ]
+      }
+    },
+    "airfryer": {
+      "wikidata": "wd:Q17232663",
+      "compartments": 2,
+      "@from": {
+        "wikidata": [
+          "vocab:wikidata",
+          "r-wikidata"
+        ],
+        "compartments": [
+          "c-other-compartment",
+          "r-compartments"
+        ]
+      }
+    },
+    "microwave": {
+      "wikidata": "wd:Q127956",
+      "@from": {
+        "wikidata": [
+          "vocab:wikidata",
+          "r-wikidata"
+        ]
+      }
+    },
+    "blender": {
+      "@from": {}
+    }
+  },
+  "steps": {
+    "slow-cook-ham": {
+      "setting": "High"
+    },
+    "glaze-ham": {
+      "setting": "180",
+      "@from": {
+        "setting": [
+          "g04|at 180C"
+        ]
+      }
+    },
+    "cook-turkey": {
+      "setting": "fan, 180",
+      "vessel": "turkey bag with a timer",
+      "@from": {
+        "setting": [
+          "g02|Fanassised Oven 180"
+        ],
+        "vessel": [
+          "g06|Comes in turkey bag with a timer thing on it"
+        ]
+      }
+    },
+    "cook-stuffing": {
+      "vessel": "tray"
+    },
+    "build-trifle": {
+      "vessel": "bowl; a container for the juice",
+      "@from": {
+        "vessel": [
+          "g16|bottom of bowl",
+          "g16|from the container"
+        ]
+      }
+    },
+    "make-syrup": {
+      "vessel": "pan",
+      "@from": {
+        "vessel": [
+          "c-pan"
+        ]
+      }
+    },
+    "soak-soup-mix": {
+      "vessel": "a jug, say, for the ham juices",
+      "@from": {
+        "vessel": [
+          "g08|into a jug, say"
+        ]
+      }
+    },
+    "cook-soup": {
+      "setting": "High",
+      "@from": {
+        "setting": [
+          "g08|on to high"
+        ]
+      }
+    },
+    "heat-soup": {
+      "setting": "medium",
+      "holds_until": "serve",
+      "@from": {
+        "holds_until": [
+          "c-soup-starter",
+          "r-holds"
+        ]
+      }
+    },
+    "boil-potatoes": {
+      "vessel": "pot",
+      "@from": {
+        "vessel": [
+          "c-pot"
+        ]
+      }
+    },
+    "first-roasting": {
+      "setting": "200",
+      "@from": {
+        "setting": [
+          "c-airfryer-200"
+        ]
+      }
+    },
+    "assemble-meat-tray": {
+      "vessel": "baking tray",
+      "@from": {
+        "vessel": [
+          "g27|baking tray"
+        ]
+      }
+    },
+    "heat-meat-tray": {
+      "setting": "fan, 180",
+      "holds_until": "serve",
+      "@from": {
+        "setting": [
+          "g02|Fanassised Oven 180",
+          "r-tray-oven"
+        ],
+        "holds_until": [
+          "r-holds"
+        ]
+      }
+    },
+    "second-roasting": {
+      "setting": "180",
+      "holds_until": "serve",
+      "@from": {
+        "setting": [
+          "c-airfryer-180"
+        ],
+        "holds_until": [
+          "r-holds"
+        ]
+      }
+    },
+    "cook-pigs-in-blankets": {
+      "setting": "180",
+      "compartment": "other",
+      "holds_until": "serve",
+      "@from": {
+        "setting": [
+          "c-other-compartment"
+        ],
+        "compartment": [
+          "c-other-compartment"
+        ],
+        "holds_until": [
+          "r-holds"
+        ]
+      }
+    },
+    "oven-sprouts-chestnuts": {
+      "holds_until": "serve",
+      "@from": {
+        "holds_until": [
+          "r-holds"
+        ]
+      }
+    },
+    "oven-carrots": {
+      "holds_until": "serve",
+      "@from": {
+        "holds_until": [
+          "r-holds"
+        ]
+      }
+    },
+    "oven-celery-white-sauce": {
+      "holds_until": "serve",
+      "@from": {
+        "holds_until": [
+          "r-holds"
+        ]
+      }
+    }
+  }
+}

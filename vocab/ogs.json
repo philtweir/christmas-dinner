@@ -1,0 +1,369 @@
+{
+ "source": "Open Gastronomy Standard v0.6.0, Apache-2.0, https://opengastronomy.org/standard/vocab/",
+ "read": "2026-12-26",
+ "classes": {
+  "ogs-category:meat": {
+   "label": "meat",
+   "definition": "Meat of mammals, including game: beef, pork, lamb, goat, venison."
+  },
+  "ogs-category:poultry": {
+   "label": "poultry",
+   "definition": "Chicken, duck, turkey, goose and game birds."
+  },
+  "ogs-category:fish": {
+   "label": "fish",
+   "definition": "Fish, fresh, cured or preserved."
+  },
+  "ogs-category:seafood": {
+   "label": "seafood",
+   "definition": "Crustaceans, mollusks and other seafood that is not fish, such as sea urchin."
+  },
+  "ogs-category:egg": {
+   "label": "egg",
+   "definition": "Eggs, usually hen's eggs."
+  },
+  "ogs-category:protein": {
+   "label": "other protein",
+   "definition": "Other protein foods, such as tofu, tempeh and seitan."
+  },
+  "ogs-category:dairy": {
+   "label": "dairy",
+   "definition": "Milk and milk products other than butter: cream, cheese, yogurt."
+  },
+  "ogs-category:fat": {
+   "label": "fat",
+   "definition": "Fats and oils: butter, olive oil, lard, rendered fat."
+  },
+  "ogs-category:vegetable": {
+   "label": "vegetable",
+   "definition": "Vegetables, including leaves, roots, alliums and squashes."
+  },
+  "ogs-category:fruit": {
+   "label": "fruit",
+   "definition": "Fruit, fresh or dried."
+  },
+  "ogs-category:fungus": {
+   "label": "fungus",
+   "definition": "Mushrooms, truffles and other fungi."
+  },
+  "ogs-category:legume": {
+   "label": "legume",
+   "definition": "Beans, lentils, chickpeas, peas, soybeans and peanuts."
+  },
+  "ogs-category:grain": {
+   "label": "grain",
+   "definition": "Cereals and their products: rice, wheat, corn, oats, flour, pasta, bread."
+  },
+  "ogs-category:nut": {
+   "label": "nut",
+   "definition": "Tree nuts: almond, hazelnut, walnut, pistachio, cashew."
+  },
+  "ogs-category:seed": {
+   "label": "seed",
+   "definition": "Edible seeds: sesame, sunflower, pumpkin, chia, flax."
+  },
+  "ogs-category:herb": {
+   "label": "herb",
+   "definition": "Leafy herbs, fresh or dried."
+  },
+  "ogs-category:spice": {
+   "label": "spice",
+   "definition": "Dried seeds, barks, roots, fruits and stigmas used for flavor: pepper, cumin, cinnamon, saffron."
+  },
+  "ogs-category:salt": {
+   "label": "salt",
+   "definition": "Salt in its forms: sea salt, rock salt, flavored salts."
+  },
+  "ogs-category:sweetener": {
+   "label": "sweetener",
+   "definition": "Sugar, honey, syrups and other sweeteners."
+  },
+  "ogs-category:acid": {
+   "label": "acid",
+   "definition": "Ingredients used mainly for acidity: vinegar, citrus juice, verjuice."
+  },
+  "ogs-category:condiment": {
+   "label": "condiment",
+   "definition": "Prepared seasonings used as ingredients: soy sauce, fish sauce, miso, mustard, ketchup."
+  },
+  "ogs-category:alcohol": {
+   "label": "alcohol",
+   "definition": "Wine, spirits, beer and other alcoholic drinks used as ingredients."
+  },
+  "ogs-category:other": {
+   "label": "other",
+   "definition": "Anything else, such as stocks and prepared bases."
+  },
+  "ogs-method:raw": {
+   "label": "raw",
+   "definition": "Served without being heated."
+  },
+  "ogs-method:seared": {
+   "label": "seared",
+   "definition": "Cooked briefly over very high heat to brown the surface, leaving the inside less cooked."
+  },
+  "ogs-method:grilled": {
+   "label": "grilled",
+   "definition": "Cooked by direct radiant heat from below (charcoal, gas or wood) or above (a broiler or salamander)."
+  },
+  "ogs-method:barbecued": {
+   "label": "barbecued",
+   "definition": "Cooked slowly with indirect heat and wood smoke, as in American barbecue. Cooking over direct heat is grilled."
+  },
+  "ogs-method:roasted": {
+   "label": "roasted",
+   "definition": "Cooked by dry heat in an oven or on a spit, usually uncovered, so the surface browns."
+  },
+  "ogs-method:baked": {
+   "label": "baked",
+   "definition": "Cooked by dry heat in an oven; used mostly for bread, pastry, cakes and casseroles."
+  },
+  "ogs-method:gratinated": {
+   "label": "gratinated",
+   "definition": "Topped with cheese, breadcrumbs or sauce and browned under high heat."
+  },
+  "ogs-method:braised": {
+   "label": "braised",
+   "definition": "Browned, then cooked slowly, covered, in a small amount of liquid."
+  },
+  "ogs-method:stewed": {
+   "label": "stewed",
+   "definition": "Cut into pieces, cooked slowly covered in liquid, and served in it."
+  },
+  "ogs-method:poached": {
+   "label": "poached",
+   "definition": "Cooked gently in liquid well below the boil, at about 70–85 °C."
+  },
+  "ogs-method:simmered": {
+   "label": "simmered",
+   "definition": "Cooked gently in liquid just below the boil, with small bubbles."
+  },
+  "ogs-method:boiled": {
+   "label": "boiled",
+   "definition": "Cooked in liquid at a full, rolling boil."
+  },
+  "ogs-method:blanched": {
+   "label": "blanched",
+   "definition": "Plunged briefly into boiling water, usually then cooled at once in iced water to stop the cooking."
+  },
+  "ogs-method:steamed": {
+   "label": "steamed",
+   "definition": "Cooked in steam above, not in, boiling liquid."
+  },
+  "ogs-method:pressure_cooked": {
+   "label": "pressure-cooked",
+   "definition": "Cooked in a sealed pot under pressure, at about 115–120 °C."
+  },
+  "ogs-method:slow_cooked": {
+   "label": "slow-cooked",
+   "definition": "Cooked at low temperature, below a simmer, for many hours."
+  },
+  "ogs-method:sous_vide": {
+   "label": "sous vide",
+   "definition": "Vacuum-sealed and cooked in a water bath held at a precise temperature, often for a long time."
+  },
+  "ogs-method:fried": {
+   "label": "deep-fried",
+   "definition": "Cooked submerged in hot fat, usually at 160–190 °C. Cooking in a shallow layer of fat is pan-fried or stir-fried."
+  },
+  "ogs-method:pan_fried": {
+   "label": "pan-fried",
+   "definition": "Cooked in a shallow layer of fat in a pan, turned once or twice."
+  },
+  "ogs-method:sauteed": {
+   "label": "sautéed",
+   "definition": "Cooked quickly in a little fat over high heat while being tossed or turned."
+  },
+  "ogs-method:stir_fried": {
+   "label": "stir-fried",
+   "definition": "Cooked quickly over very high heat in a little fat, stirred and tossed constantly, as in a wok."
+  },
+  "ogs-method:confit": {
+   "label": "confit",
+   "definition": "Cooked slowly submerged in fat at low temperature, and often stored in it."
+  },
+  "ogs-method:smoked": {
+   "label": "smoked",
+   "definition": "Flavored, and sometimes cooked, by smoke: hot-smoked food is cooked, cold-smoked food is not."
+  },
+  "ogs-method:charred": {
+   "label": "charred",
+   "definition": "Surface deliberately blackened by intense heat, for bitter, smoky notes."
+  },
+  "ogs-method:toasted": {
+   "label": "toasted",
+   "definition": "Browned by dry heat without fat, as nuts, seeds, spices or bread."
+  },
+  "ogs-method:caramelized": {
+   "label": "caramelized",
+   "definition": "Browned until sugars caramelize, giving sweet, nutty and slightly bitter notes, as caramel or the top of a crème brûlée."
+  },
+  "ogs-method:glazed": {
+   "label": "glazed",
+   "definition": "Coated with a shiny layer of reduced stock, sugar, honey or sauce, often in the last minutes of cooking."
+  },
+  "ogs-method:flambeed": {
+   "label": "flambéed",
+   "definition": "Doused with spirit that is set alight. This adds caramelized notes, but much of the alcohol remains."
+  },
+  "ogs-method:reduced": {
+   "label": "reduced",
+   "definition": "Liquid simmered down to concentrate its flavor and thicken it."
+  },
+  "ogs-method:emulsified": {
+   "label": "emulsified",
+   "definition": "Fat and water blended into an emulsion, stable as in mayonnaise or temporary as in hollandaise and beurre blanc."
+  },
+  "ogs-method:marinated": {
+   "label": "marinated",
+   "definition": "Soaked in a seasoned, often acidic liquid before cooking or serving, including raw fish firmed by acid, as in ceviche."
+  },
+  "ogs-method:cured": {
+   "label": "cured",
+   "definition": "Preserved with salt, often with sugar, nitrite or nitrate, which draws out moisture, as ham, bacon or gravlax."
+  },
+  "ogs-method:pickled": {
+   "label": "pickled",
+   "definition": "Preserved in vinegar, or in brine in which it lacto-ferments."
+  },
+  "ogs-method:fermented": {
+   "label": "fermented",
+   "definition": "Transformed by yeasts, bacteria or molds, as kimchi, miso or sourdough."
+  },
+  "ogs-method:dehydrated": {
+   "label": "dried",
+   "definition": "Moisture removed by air, low heat, sun or freeze-drying."
+  },
+  "ogs-method:dry_aged": {
+   "label": "dry-aged",
+   "definition": "Meat matured uncovered for weeks in controlled cold and humidity, which concentrates its flavor and tenderizes it."
+  },
+  "ogs-course:amuse": {
+   "label": "amuse-bouche",
+   "definition": "A single complimentary bite served before the first course."
+  },
+  "ogs-course:appetizer": {
+   "label": "appetizer",
+   "definition": "A first course or starter, lighter than the main course."
+  },
+  "ogs-course:soup": {
+   "label": "soup",
+   "definition": "A course in which soup is the dish, served hot or cold."
+  },
+  "ogs-course:salad": {
+   "label": "salad",
+   "definition": "A course in which a salad is the dish, served as a first course or after the main course."
+  },
+  "ogs-course:fish": {
+   "label": "fish course",
+   "definition": "A fish or seafood course between the first course and the main, as in a classical menu."
+  },
+  "ogs-course:main": {
+   "label": "main course",
+   "definition": "The principal and usually most substantial course."
+  },
+  "ogs-course:side": {
+   "label": "side dish",
+   "definition": "A dish served alongside a main rather than as a course of its own."
+  },
+  "ogs-course:cheese": {
+   "label": "cheese course",
+   "definition": "Cheese served as a course of its own, before or after dessert."
+  },
+  "ogs-course:pre_dessert": {
+   "label": "pre-dessert",
+   "definition": "A small, light course before dessert that refreshes the palate, such as a sorbet."
+  },
+  "ogs-course:dessert": {
+   "label": "dessert",
+   "definition": "The sweet course at the end of a meal."
+  },
+  "ogs-course:petit_four": {
+   "label": "petit four",
+   "definition": "Small sweets and pastries served with coffee or tea after dessert."
+  },
+  "ogs-course:snack": {
+   "label": "snack",
+   "definition": "A small dish eaten between meals or with drinks."
+  },
+  "ogs-course:breakfast": {
+   "label": "breakfast",
+   "definition": "A dish served at breakfast."
+  },
+  "ogs-diet:vegan": {
+   "label": "vegan",
+   "definition": "Contains no animal products: no meat, poultry, fish, seafood, dairy, eggs or honey.",
+   "excludes": [
+    "meat",
+    "poultry",
+    "fish",
+    "seafood",
+    "egg",
+    "dairy"
+   ],
+   "allergens": [
+    "milk",
+    "eggs",
+    "fish",
+    "crustaceans",
+    "molluscs"
+   ]
+  },
+  "ogs-diet:vegetarian": {
+   "label": "vegetarian",
+   "definition": "Contains no meat, poultry, fish or seafood, nor products made from them such as gelatin or animal rennet; may contain dairy and eggs.",
+   "excludes": [
+    "meat",
+    "poultry",
+    "fish",
+    "seafood"
+   ],
+   "allergens": [
+    "fish",
+    "crustaceans",
+    "molluscs"
+   ]
+  },
+  "ogs-diet:pescatarian": {
+   "label": "pescatarian",
+   "definition": "Contains no meat or poultry; may contain fish, seafood, dairy and eggs.",
+   "excludes": [
+    "meat",
+    "poultry"
+   ],
+   "allergens": []
+  },
+  "ogs-diet:gluten_free": {
+   "label": "gluten-free",
+   "definition": "Contains no cereals containing gluten, or only gluten-free versions of them. In the EU a food labeled gluten-free has at most 20 mg/kg of gluten.",
+   "excludes": [],
+   "allergens": [
+    "cereals_gluten"
+   ]
+  },
+  "ogs-diet:dairy_free": {
+   "label": "dairy-free",
+   "definition": "Contains no milk or milk products from any animal.",
+   "excludes": [
+    "dairy"
+   ],
+   "allergens": [
+    "milk"
+   ]
+  },
+  "ogs-diet:alcohol_free": {
+   "label": "alcohol-free",
+   "definition": "Contains no more than 0.5% alcohol by volume. Some markets set a lower limit for the label, such as 0.05% in the UK.",
+   "excludes": [
+    "alcohol"
+   ],
+   "allergens": []
+  },
+  "ogs-diet:lactose_free": {
+   "label": "lactose-free",
+   "definition": "Contains no lactose, or less than the limit a market sets for lactose-free labeling. Lactose-free dairy still contains milk proteins, so it is not dairy-free.",
+   "excludes": [],
+   "allergens": []
+  }
+ }
+}

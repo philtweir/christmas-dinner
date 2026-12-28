@@ -1,0 +1,1203 @@
+{
+  "_about": "FoodOn: each ingredient’s class, and each step’s ingredients; each dish’s own class, and its USDA survey food.",
+  "ingredients": {
+    "ham": {
+      "food_class": "FOODON:00005591",
+      "food_label": "ham",
+      "kind": "pork",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ],
+        "kind": [
+          "vocab:foodon",
+          "r-foodon"
+        ]
+      }
+    },
+    "carrot": {
+      "food_class": "FOODON:00003408",
+      "food_label": "carrot root",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "onion": {
+      "food_class": "FOODON:03316347",
+      "food_label": "onion",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "marmalade": {
+      "food_class": "FOODON:03306377",
+      "food_label": "marmalade",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "cloves": {
+      "food_class": "FOODON:00003793",
+      "food_label": "clove (spice)",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "water": {
+      "food_class": "ENVO:00003064",
+      "food_label": "drinking water",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "brown sugar": {
+      "food_class": "FOODON:03420156",
+      "food_label": "brown sugar",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "turkey": {
+      "food_class": "FOODON:00001286",
+      "food_label": "turkey meat food product",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "stuffing": {
+      "@from": {}
+    },
+    "potatoes": {
+      "food_class": "FOODON:03315354",
+      "food_label": "potato",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "sprouts": {
+      "food_class": "FOODON:03311885",
+      "food_label": "brussels sprout",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "carrots": {
+      "food_class": "FOODON:00003408",
+      "food_label": "carrot root",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "chestnuts": {
+      "food_class": "FOODON:00003563",
+      "food_label": "chestnut",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ],
+        "state": [
+          "g14|Precooked"
+        ]
+      },
+      "state": "precooked"
+    },
+    "celery": {
+      "food_class": "FOODON:03301727",
+      "food_label": "celery stalk (raw)",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "butter": {
+      "food_class": "FOODON:03310351",
+      "food_label": "butter",
+      "kind": "dairy",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ],
+        "kind": [
+          "vocab:foodon",
+          "r-foodon"
+        ]
+      }
+    },
+    "flour": {
+      "food_class": "FOODON:00001210",
+      "food_label": "wheat flour food product",
+      "kind": "wheat",
+      "read": "plain wheat flour",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon",
+          "t-food"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ],
+        "kind": [
+          "vocab:foodon",
+          "r-foodon",
+          "t-food"
+        ],
+        "read": [
+          "t-food"
+        ]
+      }
+    },
+    "milk": {
+      "food_class": "UBERON:0001913",
+      "food_label": "milk",
+      "kind": "dairy",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ],
+        "kind": [
+          "vocab:foodon",
+          "r-foodon"
+        ]
+      }
+    },
+    "salt": {
+      "food_class": "CHEBI:24866",
+      "food_label": "salt",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "pepper": {
+      "food_class": "FOODON:03301526",
+      "food_label": "pepper (ground)",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "wholegrain mustard": {
+      "food_class": "FOODON:03301186",
+      "food_label": "mustard (prepared)",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "sponges": {
+      "food_class": "FOODON:03315342",
+      "food_label": "cake (sponge)",
+      "kind": "wheat",
+      "read": "made with wheat flour, which FoodOn doesn’t say",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon",
+          "t-food"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ],
+        "kind": [
+          "vocab:foodon",
+          "r-foodon",
+          "t-food"
+        ],
+        "read": [
+          "t-food"
+        ]
+      }
+    },
+    "raspberry jam": {
+      "food_class": "FOODON:03305865",
+      "food_label": "raspberry jam",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "sherry": {
+      "food_class": "FOODON:03310760",
+      "food_label": "sherry",
+      "kind": "alcohol",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ],
+        "kind": [
+          "vocab:foodon",
+          "r-foodon"
+        ]
+      }
+    },
+    "fruit cocktail": {
+      "food_class": "FOODON:03302899",
+      "food_label": "fruit cocktail (canned)",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ],
+        "brand": [
+          "g16|del monte"
+        ]
+      },
+      "brand": "Del Monte"
+    },
+    "thick custard": {
+      "food_class": "FOODON:03302946",
+      "food_label": "custard",
+      "kind": "dairy",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ],
+        "kind": [
+          "vocab:foodon",
+          "r-foodon"
+        ]
+      }
+    },
+    "granulated sugar": {
+      "food_class": "FOODON:03301073",
+      "food_label": "sugar (granulated)",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "lemon juice": {
+      "food_class": "FOODON:03305428",
+      "food_label": "lemon juice",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "brandy": {
+      "food_class": "FOODON:03301632",
+      "food_label": "brandy",
+      "kind": "alcohol",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ],
+        "kind": [
+          "vocab:foodon",
+          "r-foodon"
+        ]
+      }
+    },
+    "orange": {
+      "food_class": "FOODON:00002479",
+      "food_label": "orange (whole or pieces)",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "apple": {
+      "food_class": "FOODON:03310788",
+      "food_label": "apple (whole or pieces)",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "grapes": {
+      "food_class": "FOODON:00003417",
+      "food_label": "grape",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "barley soup mix": {
+      "food_class": "FOODON:03315571",
+      "food_label": "soup mix",
+      "kind": "wheat",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ],
+        "kind": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "parts": [
+          "c-soup-mix"
+        ]
+      },
+      "parts": "barley, wheat, lentils, etc."
+    },
+    "soup vegetable mix": {
+      "food_class": "FOODON:00002683",
+      "food_label": "mixed vegetables",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ],
+        "parts": [
+          "g08|carrot, leeks, celery, small amount of potato to thicken, chopped kale"
+        ],
+        "name": [
+          "r-soup-veg-mix"
+        ]
+      },
+      "parts": "carrot, leeks, celery, a small amount of potato to thicken, chopped kale"
+    },
+    "stock cubes": {
+      "food_class": "FOODON:03301469",
+      "food_label": "bouillon cube",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "honey": {
+      "food_class": "UBERON:0036016",
+      "food_label": "honey",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "bread": {
+      "food_class": "FOODON:03301055",
+      "food_label": "white bread",
+      "kind": "wheat",
+      "read": "white wheat bread",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon",
+          "t-food"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ],
+        "kind": [
+          "vocab:foodon",
+          "r-foodon",
+          "t-food"
+        ],
+        "read": [
+          "t-food"
+        ]
+      }
+    },
+    "nutmeg": {
+      "food_class": "FOODON:00002061",
+      "food_label": "nutmeg food product",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "melon": {
+      "food_class": "FOODON:00003597",
+      "food_label": "melon",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "paté": {
+      "food_class": "FOODON:03315925",
+      "food_label": "pate",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "whipping cream": {
+      "food_class": "FOODON:03420154",
+      "food_label": "mammalian light whipping cream",
+      "kind": "dairy",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ],
+        "kind": [
+          "vocab:foodon",
+          "r-foodon"
+        ]
+      }
+    },
+    "colourful fruit": {
+      "food_class": "PO:0009001",
+      "food_label": "fruit",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "banana": {
+      "food_class": "FOODON:00004183",
+      "food_label": "banana",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "kiwi": {
+      "food_class": "FOODON:03541701",
+      "food_label": "kiwi fruits",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "sharon fruit": {
+      "food_class": "FOODON:00003723",
+      "food_label": "persimmon",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "blueberries": {
+      "food_class": "FOODON:00003541",
+      "food_label": "blueberry",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "raspberries": {
+      "food_class": "FOODON:00003433",
+      "food_label": "raspberry",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "strawberries": {
+      "food_class": "FOODON:00003443",
+      "food_label": "strawberry",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ]
+      }
+    },
+    "pigs in blankets": {
+      "food_class": "FOODON:00001038",
+      "food_label": "pork meat food product",
+      "kind": "pork",
+      "read": "what the dish is",
+      "@from": {
+        "food_class": [
+          "vocab:foodon",
+          "r-foodon",
+          "t-food"
+        ],
+        "food_label": [
+          "vocab:foodon"
+        ],
+        "kind": [
+          "vocab:foodon",
+          "r-foodon",
+          "t-food"
+        ],
+        "read": [
+          "t-food"
+        ]
+      }
+    }
+  },
+  "steps": {
+    "soak-ham": {
+      "uses": [
+        "ham"
+      ]
+    },
+    "slow-cook-ham": {
+      "uses": [
+        "ham",
+        "carrot",
+        "onion",
+        "marmalade",
+        "cloves",
+        "water"
+      ]
+    },
+    "glaze-ham": {
+      "uses": [
+        "brown sugar",
+        "marmalade",
+        "cloves"
+      ]
+    },
+    "cook-turkey": {
+      "uses": [
+        "turkey"
+      ]
+    },
+    "cook-stuffing": {
+      "uses": [
+        "stuffing"
+      ]
+    },
+    "peel-potatoes": {
+      "uses": [
+        "potatoes",
+        "water"
+      ]
+    },
+    "peel-sprouts": {
+      "uses": [
+        "sprouts",
+        "water"
+      ]
+    },
+    "peel-carrots": {
+      "uses": [
+        "carrots"
+      ]
+    },
+    "halve-chestnuts": {
+      "uses": [
+        "chestnuts"
+      ]
+    },
+    "boil-celery": {
+      "uses": [
+        "celery"
+      ]
+    },
+    "make-white-sauce": {
+      "uses": [
+        "butter",
+        "flour",
+        "milk",
+        "salt",
+        "pepper",
+        "wholegrain mustard"
+      ]
+    },
+    "infuse-bread-sauce-milk": {
+      "uses": [
+        "onion",
+        "cloves",
+        "milk"
+      ]
+    },
+    "make-gravy": {
+      "uses": []
+    },
+    "build-trifle": {
+      "uses": [
+        "sponges",
+        "raspberry jam",
+        "sherry",
+        "fruit cocktail",
+        "thick custard"
+      ]
+    },
+    "chill-trifle": {
+      "uses": []
+    },
+    "make-syrup": {
+      "uses": [
+        "water",
+        "granulated sugar",
+        "lemon juice",
+        "brandy"
+      ]
+    },
+    "add-firm-fruit": {
+      "uses": [
+        "orange",
+        "apple",
+        "grapes"
+      ]
+    },
+    "soak-soup-mix": {
+      "uses": [
+        "barley soup mix",
+        "water"
+      ]
+    },
+    "blend-soup-vegetables": {
+      "uses": [
+        "soup vegetable mix"
+      ]
+    },
+    "cook-soup": {
+      "uses": [
+        "stock cubes",
+        "water"
+      ]
+    },
+    "heat-soup": {
+      "uses": []
+    },
+    "boil-potatoes": {
+      "uses": []
+    },
+    "first-roasting": {
+      "uses": []
+    },
+    "cook-carrots": {
+      "uses": [
+        "butter",
+        "honey"
+      ]
+    },
+    "cook-sprouts": {
+      "uses": []
+    },
+    "finish-bread-sauce": {
+      "uses": [
+        "bread",
+        "butter",
+        "nutmeg"
+      ]
+    },
+    "assemble-meat-tray": {
+      "uses": []
+    },
+    "slice-melon": {
+      "uses": [
+        "melon"
+      ]
+    },
+    "pate-out": {
+      "uses": [
+        "paté"
+      ]
+    },
+    "top-trifle": {
+      "uses": [
+        "whipping cream",
+        "colourful fruit"
+      ]
+    },
+    "add-soft-fruit": {
+      "uses": [
+        "banana",
+        "kiwi",
+        "sharon fruit",
+        "blueberries",
+        "raspberries",
+        "strawberries"
+      ]
+    },
+    "finish-mash": {
+      "uses": [
+        "milk",
+        "butter",
+        "salt",
+        "pepper"
+      ]
+    },
+    "heat-meat-tray": {
+      "uses": []
+    },
+    "second-roasting": {
+      "uses": []
+    },
+    "cook-pigs-in-blankets": {
+      "uses": [
+        "pigs in blankets"
+      ]
+    },
+    "oven-sprouts-chestnuts": {
+      "uses": []
+    },
+    "oven-carrots": {
+      "uses": []
+    },
+    "oven-celery-white-sauce": {
+      "uses": []
+    },
+    "heat-bread-sauce": {
+      "uses": []
+    },
+    "heat-gravy": {
+      "uses": []
+    }
+  },
+  "dishes": {
+    "turkey": {
+      "dish_class": "FOODON:00001286",
+      "survey": 2706110,
+      "survey_near": "light meat; USDA has no whole roast turkey",
+      "@from": {
+        "dish_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "survey": [
+          "vocab:usda",
+          "r-survey"
+        ],
+        "survey_near": [
+          "r-survey"
+        ]
+      }
+    },
+    "ham": {
+      "dish_class": "FOODON:00005591",
+      "survey": 2706206,
+      "survey_near": "sliced deli ham; USDA has no baked ham joint",
+      "@from": {
+        "dish_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "survey": [
+          "vocab:usda",
+          "r-survey"
+        ],
+        "survey_near": [
+          "r-survey"
+        ]
+      }
+    },
+    "stuffing": {
+      "survey": 2707687,
+      "survey_near": "bread stuffing; the recipe doesn’t say what is in it",
+      "unlisted": "no ingredients given",
+      "@from": {
+        "survey": [
+          "vocab:usda",
+          "r-survey"
+        ],
+        "survey_near": [
+          "r-survey"
+        ],
+        "unlisted": [
+          "rule:no-ingredients"
+        ]
+      }
+    },
+    "roast-potatoes": {
+      "survey": 2709402,
+      "@from": {
+        "survey": [
+          "vocab:usda",
+          "r-survey"
+        ],
+        "survey_near": [
+          "r-survey"
+        ]
+      }
+    },
+    "mash": {
+      "dish_class": "FOODON:03302333",
+      "survey": 2709496,
+      "@from": {
+        "dish_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "survey": [
+          "vocab:usda",
+          "r-survey"
+        ],
+        "survey_near": [
+          "r-survey"
+        ]
+      }
+    },
+    "carrots": {
+      "dish_class": "FOODON:00003408",
+      "survey": 2709668,
+      "@from": {
+        "dish_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "survey": [
+          "vocab:usda",
+          "r-survey"
+        ],
+        "survey_near": [
+          "r-survey"
+        ]
+      }
+    },
+    "sprouts-chestnuts": {
+      "survey": 2709884,
+      "survey_near": "without the chestnuts",
+      "@from": {
+        "survey": [
+          "vocab:usda",
+          "r-survey"
+        ],
+        "survey_near": [
+          "r-survey"
+        ]
+      }
+    },
+    "celery": {
+      "dish_class": "FOODON:03301727",
+      "survey": 2709906,
+      "@from": {
+        "dish_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "survey": [
+          "vocab:usda",
+          "r-survey"
+        ],
+        "survey_near": [
+          "r-survey"
+        ]
+      }
+    },
+    "white-sauce": {
+      "dish_class": "FOODON:03307686",
+      "survey": 2705703,
+      "@from": {
+        "dish_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "survey": [
+          "vocab:usda",
+          "r-survey"
+        ],
+        "survey_near": [
+          "r-survey"
+        ]
+      }
+    },
+    "bread-sauce": {
+      "dish_class": "FOODON:03311146",
+      "@from": {
+        "dish_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ]
+      }
+    },
+    "gravy": {
+      "dish_class": "FOODON:03310820",
+      "survey": 2707149,
+      "@from": {
+        "dish_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "survey": [
+          "vocab:usda",
+          "r-survey"
+        ],
+        "survey_near": [
+          "r-survey"
+        ]
+      }
+    },
+    "pigs-in-blankets": {
+      "unlisted": "no ingredients given",
+      "@from": {
+        "unlisted": [
+          "rule:no-ingredients"
+        ]
+      }
+    },
+    "trifle": {
+      "survey": 2705701,
+      "@from": {
+        "survey": [
+          "vocab:usda",
+          "r-survey"
+        ],
+        "survey_near": [
+          "r-survey"
+        ]
+      }
+    },
+    "fruit-salad": {
+      "dish_class": "FOODON:03305148",
+      "survey": 2709288,
+      "survey_near": "without the syrup",
+      "@from": {
+        "dish_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "survey": [
+          "vocab:usda",
+          "r-survey"
+        ],
+        "survey_near": [
+          "r-survey"
+        ]
+      }
+    },
+    "melon": {
+      "dish_class": "FOODON:00003597",
+      "survey": 2709226,
+      "survey_near": "cantaloupe; every melon is in the same category",
+      "@from": {
+        "dish_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "survey": [
+          "vocab:usda",
+          "r-survey"
+        ],
+        "survey_near": [
+          "r-survey"
+        ]
+      }
+    },
+    "pate": {
+      "dish_class": "FOODON:03315925",
+      "survey": 2706155,
+      "unlisted": "no ingredients given",
+      "@from": {
+        "dish_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "survey": [
+          "vocab:usda",
+          "r-survey"
+        ],
+        "survey_near": [
+          "r-survey"
+        ],
+        "unlisted": [
+          "rule:no-ingredients"
+        ]
+      }
+    },
+    "soup": {
+      "dish_class": "FOODON:03400865",
+      "survey": 2709147,
+      "@from": {
+        "dish_class": [
+          "vocab:foodon",
+          "r-foodon"
+        ],
+        "survey": [
+          "vocab:usda",
+          "r-survey"
+        ],
+        "survey_near": [
+          "r-survey"
+        ]
+      }
+    }
+  }
+}

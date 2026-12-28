@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The recipe book</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3EEE4;--panel:#E8DFCF;--ink:#1F1A17;--soft:#4A423C;--rule:#CFC3AE;--plan:#2A4FA2;--flow:#A3283A;--time:#A87000;--kit:#00897B;--food:#A552B8;--qty:#5B6470;--ogs:#5C7317;--recipe:#8A5A2B;--original:#6B4E3D;--mono:'JetBrains Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--panel);color:var(--ink);font:16px/24px Fraunces,Georgia,'Times New Roman',serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:24px 40px 56px}
+.fill{padding:0 3px;border-bottom:2px solid;font-weight:600}
+.gap{display:inline-block;padding:0 6px;border:1.5px dashed;border-radius:3px;font:12px/17px var(--mono);background:none;cursor:pointer;vertical-align:1px}
+/*BOOK*/
+/* the recipe layer, and the original's words without it */
+.book:has([data-toggle=original]:hover) [data-l~=original]{background:color-mix(in srgb,var(--original) 12%,transparent)}
+.book:has([data-toggle=recipe]:hover) [data-l~=recipe]{background:color-mix(in srgb,var(--recipe) 12%,transparent)}
+.book q.said{quotes:'“' '”'}.book q.said.doc{background:#efe9f4;border-radius:2px}
+/* where each thing came from */
+.book .pv{border-radius:2px}
+.book .pv:hover,.book .pv:focus-visible{background:#e9dfcc;outline:none}
+.book .pv.k-corrected{text-decoration:underline solid #8f8576;text-decoration-thickness:1px;text-underline-offset:4px}
+.book .pv.k-told{text-decoration:underline dotted #6E655C;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.book .pv.k-ours,.book .pv.k-step-doc{text-decoration:underline dashed #A89C88;text-decoration-thickness:1px;text-underline-offset:4px}
+.book .pv.open{text-decoration-color:#A3283A}
+.book .pv .pv,.book .txt>.pv{text-decoration:none}
+.book .txt a{color:inherit;text-decoration-color:#8f8576;text-underline-offset:3px}
+.book sup.r.confirm,.book sup.r.step-doc{color:#A3283A}
+.book .day{color:var(--soft2);font-style:italic}
+.book .guide{display:block;font-size:14px;line-height:20px;color:var(--soft);margin-top:6px}
+.book .parts{display:block;font-size:12.5px;line-height:16px;color:var(--soft2);font-style:italic}
+.book .ing .pv{cursor:help}
+.book .txt em{font-style:italic;font-weight:500}
+.book .orig{margin-top:30px;padding-top:16px;border-top:1px solid var(--ink)}
+.book .orig blockquote{margin:10px 0;padding:8px 14px;border-left:3px solid var(--rule);font-size:15.5px;line-height:24px;background:#f7f3eb}
+.book .orig cite{display:block;font-style:normal;font-variant-caps:all-small-caps;letter-spacing:.05em;color:var(--soft2);font-size:13px}
+.book mark{background:#efe1b8;color:inherit;padding:0 1px;border-radius:2px}
+.book .rest{color:#9a8f80}
+.book .orig blockquote.doc mark{background:#e5dcef}
+.book .cov{margin:28px 0 0;font-size:15px;color:var(--soft)}
+.book .sources .lines{max-width:46em;margin-top:24px}
+.book .sources .lines h2{margin:22px 0 6px;font-size:22px;font-weight:450}
+.book .sources .lines p{margin:0 0 8px;font-size:16.5px;line-height:26px}
+.book .sources .lines p.li{padding-left:18px;text-indent:-12px}.book .sources .lines p.li::before{content:'– '}
+.book .sources .rest{color:var(--ink);text-decoration:underline dashed #A3283A;text-underline-offset:4px}
+.book .sources mark{cursor:help}
+.book .beyond{margin-top:30px;padding-top:16px;border-top:1px solid var(--ink);max-width:52em}
+.book .beyond h3{font-size:15px;margin:18px 0 6px}
+.book .beyond ul,.book .beyond ol{margin:0;padding-left:20px;font-size:15px;line-height:22px}.book .beyond li{margin-bottom:6px}
+.book .beyond .on{color:var(--soft);font-size:13.5px}.book .beyond .on a{color:inherit}
+/* the timeline */
+.book .ctl{flex-wrap:wrap;gap:4px 18px}
+.book .hour{margin:30px 0 10px}.book .hour svg{width:100%;min-width:600px;max-width:780px;height:auto;display:block;margin:6px 0 4px}
+.book .hour .tk{stroke:#ebe3d4}.book .hour .tk.q{stroke:#d6cab4}.book .hour .tl{font:10.5px var(--mono);fill:var(--soft2)}
+.book .hour .srv{stroke:var(--ink);stroke-dasharray:2 3}.book .hour text.srv{fill:var(--ink);stroke:none}
+.book .hour .ln{font:italic 13px Fraunces,Georgia,serif;fill:var(--soft)}.book .hour .lane{stroke:#e2d8c6}
+.book .hour .win{stroke:var(--time);stroke-width:5;stroke-linecap:round}.book .hour .hold{stroke:var(--time);stroke-opacity:.28;stroke-width:5;stroke-linecap:round}
+.book .hour .pt{fill:var(--time)}.book .hour .lb{font:12px Fraunces,Georgia,serif;fill:var(--ink)}.book .hour a:hover .lb{text-decoration:underline}
+.book .hour .legend,.book .timeline>.legend,.book .kitpage .legend,.book .shop .legend{font-size:14px;line-height:21px;color:var(--soft);max-width:46em}
+.book .tday h2{font-size:24px;line-height:30px;font-weight:400;margin:38px 0 2px;padding-bottom:5px;border-bottom:1px solid var(--ink)}
+.book .tday .stg{font-size:15.5px;font-style:italic;font-weight:400;color:var(--soft);margin:18px 0 4px}
+.book .tl{list-style:none;margin:0;padding:0}
+.book .ev{display:grid;grid-template-columns:92px 1fr;column-gap:30px;position:relative;padding:4px 0 14px}
+.book .ev::before{content:'';position:absolute;left:104px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink);z-index:1}
+.book .ev::after{content:'';position:absolute;left:108px;top:20px;bottom:-11px;border-left:1px solid var(--rule)}.book .ev:last-child::after{display:none}
+.book .ev.opt::before{border-style:dashed;border-color:var(--soft)}
+.book .ev .t{text-align:right;font:12.5px/20px var(--mono);color:var(--time);padding-top:3px}
+.book .ev .who{margin:0;font-variant-caps:all-small-caps;letter-spacing:.05em;font-size:16px;line-height:22px}.book .ev .who a{color:var(--ink)}
+.book .ev .where{font-variant-caps:normal;letter-spacing:0;font-style:italic;color:var(--soft);font-size:13.5px;margin-left:6px}
+.book .ev .txt{margin:1px 0 0;font-size:16px;line-height:25px;max-width:40em}.book .ev.opt .txt{color:var(--soft)}
+/* equipment */
+.book .busy{margin-top:30px}.book .scroll{overflow-x:auto}
+.book .busy table{border-collapse:collapse;font-size:13.5px;line-height:18px}
+.book .busy thead th{font-weight:400;font-style:italic;text-align:left;vertical-align:bottom;padding:0 10px 6px;color:var(--soft);min-width:84px;border-bottom:1px solid var(--ink)}
+.book .busy thead small{display:block;margin-bottom:2px;font-size:11.5px;color:var(--soft2);font-style:normal;font-variant-caps:all-small-caps;letter-spacing:.04em}
+.book .busy tbody th{text-align:left;font-weight:400;font-variant-caps:all-small-caps;letter-spacing:.05em;font-size:15px;padding:7px 16px 7px 0;white-space:nowrap;border-bottom:1px solid var(--rule)}
+.book .busy td{padding:7px 10px;vertical-align:top;border-bottom:1px solid var(--rule);border-left:1px dotted #d9cfbd}
+.book .busy .use{display:block;color:var(--ink);text-decoration:none;white-space:nowrap}.book .busy .use:hover{text-decoration:underline}
+.book .busy .use::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--recipe);margin-right:6px;vertical-align:1px}
+.book .busy .use.alt{color:var(--soft)}.book .busy .use.alt::before{background:none;border:1.2px solid var(--recipe);width:5px;height:5px}
+.book .things{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 56px;margin-top:38px}
+.book .thing h2{font-size:22px;line-height:28px;font-weight:400;margin:0 0 4px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+.book .thing .facts{margin:0 0 8px;font-size:14px;line-height:20px;font-style:italic;color:var(--soft)}.book .thing .facts a{color:inherit}.book .thing .sep{color:#b9ad98}
+.book .uses{list-style:none;margin:0;padding:0;font-size:15px;line-height:21px}
+.book .uses li{display:grid;grid-template-columns:128px 1fr;column-gap:14px;padding:4px 0;border-bottom:1px dotted #d9cfbd}
+.book .uses .w{font-style:italic;color:var(--soft);font-size:13.5px}.book .uses .d a{color:var(--ink)}.book .uses .h{grid-column:2;font-size:13px;color:var(--soft)}
+/* the shopping list */
+.book .list{columns:2;column-gap:56px;margin-top:30px}.book .list section{break-inside:avoid;margin-bottom:24px}
+.book .list h2{font-variant-caps:all-small-caps;letter-spacing:.06em;font-size:16px;font-weight:500;color:var(--soft);border-bottom:1px solid var(--rule);padding-bottom:4px;margin:0 0 6px}
+.book .buy{list-style:none;margin:0;padding:0}
+.book .buy li{display:grid;grid-template-columns:20px auto 1fr auto;column-gap:8px;align-items:baseline;padding:4px 0 5px}
+.book .buy .box{width:11px;height:11px;border:1.3px solid var(--soft);border-radius:2px;align-self:center}
+.book .buy .nm{font-size:16.5px;line-height:22px}.book .buy .dots{border-bottom:1px dotted #b9ad98;transform:translateY(-4px)}
+.book .buy .amt{font-size:14.5px;text-align:right}.book .buy .none{color:var(--soft2);font-size:13px}
+.book .buy .for{grid-column:2/-1;font-size:12.5px;line-height:16px;color:var(--soft2);font-style:italic}.book .buy .for a{color:inherit}.book .shop .legend a{color:inherit}
+/* the folded corner, and the back of the page */
+main:has(.over){max-width:none}.book:has(.over){max-width:none}
+.book .tree .res{position:sticky;right:0;z-index:1}
+.book .turn{position:absolute;top:-1px;left:-1px;width:30px;height:30px;background:linear-gradient(135deg,var(--panel) 50%,#ddd0b8 50%,#efe6d6 100%);box-shadow:2px 2px 3px -1px rgba(60,45,30,.35);transition:width .15s,height .15s;z-index:2}
+.book .turn:hover,.book .turn:focus-visible{width:40px;height:40px}
+.book .turn .hint{position:absolute;left:calc(100% + 8px);top:6px;white-space:nowrap;font-variant-caps:all-small-caps;letter-spacing:.06em;font-size:14px;line-height:16px;color:var(--soft);text-decoration:underline dotted #a89c88;text-underline-offset:3px}
+.book .turn:hover .hint,.book .turn:focus-visible .hint{color:var(--ink)}
+body:not([data-hinted]) .book .turn:not(.back){animation:lift 1.4s ease-in-out .6s 2}
+@keyframes lift{0%,100%{width:30px;height:30px}45%{width:50px;height:50px;box-shadow:4px 4px 8px -2px rgba(60,45,30,.45)}}
+@media (prefers-reduced-motion:reduce){body .book .turn{animation:none!important;transition:none}}
+.book svg.sym{vertical-align:-3px;margin:0 4px 0 2px;color:var(--soft)}
+.book .tree tr.rec svg.sym{color:var(--ink);margin-left:6px}
+.book .over .legend{max-width:52em;font-size:14.5px;line-height:21px;color:var(--soft)}
+.book .grid{overflow-x:auto;margin-top:18px;border-top:1px solid var(--ink)}
+.book .tree{border-collapse:collapse;font:12px/18px var(--mono)}
+/* Starches' layered record (the treegrid build): the book's palette through Starches' design tokens */
+.book rb-backtree{--starches-color-text-default:var(--ink);--starches-color-text-muted:#8a7f72;--starches-color-text-link:var(--ink);--starches-color-text-link-hover:var(--ink);--starches-color-text-link-visited:var(--ink);--starches-color-border-default:#e2d8c6;--starches-color-border-strong:var(--ink);--starches-color-surface-card:var(--paper);--starches-color-surface-raised:#fbf7ef;--starches-color-focus-outline:var(--plan);--starches-space-xs:1px;--starches-space-sm:14px;--starches-font-size-sm:12px;--starches-font-size-base:15px}
+.book .tree th,.book .tree td{padding:1px 8px;text-align:left;vertical-align:top;white-space:nowrap}
+.book .tree thead th{font-weight:500;padding:6px 8px;border-bottom:1px solid var(--rule)}
+.book .tree thead th svg{display:block;margin-bottom:2px}
+.book .tree th.t{position:sticky;left:0;z-index:1;background:var(--paper);font-weight:400;padding-left:0}
+.book .tree th.t .pre{white-space:pre;color:#a89c88}
+.book .tree th.t small{color:var(--soft2);font-size:11px}
+.book .tree th.t b{font-weight:500}
+.book .tree .fold{background:none;border:0;padding:0;font-weight:500;text-decoration:underline dotted #a89c88;text-underline-offset:3px}
+.book .tree .fold[aria-expanded=false]::after{content:' …'}
+.book .tree td{min-width:5em;max-width:11em;overflow:hidden;text-overflow:ellipsis;border-left:1px solid #e2d8c6}
+.book .tree .off{color:#b9b0a2;background:repeating-linear-gradient(135deg,transparent 0 5px,#ebe4d6 5px 6px)}
+.book .tree thead .off svg{opacity:.35}
+.book .tree .res{border-left:2px solid var(--ink);background:#fbf7ef;box-shadow:-6px 0 8px -6px rgba(60,45,30,.3);font-weight:500;max-width:22em}
+.book .tree tr.rec>*{padding-top:14px;border-bottom:1px solid var(--rule)}.book .tree tr.rec th.t b{font:600 15px/20px Fraunces,Georgia,serif}
+.book .tree tbody tr:not(.rec):hover>*{background:#efe7d8}
+.book .tree a.go{color:inherit;text-decoration:underline;text-decoration-color:#a89c88;text-underline-offset:3px}.book .tree a.go:hover{text-decoration-color:var(--ink)}
+.book .tree tr.flash>*{animation:flash 1.6s ease-out}.book .flash:not(tr){animation:flash 1.6s ease-out;border-radius:3px}.book a.xref{color:inherit}@keyframes flash{0%,30%{background:#f1dfa8}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.book .tree tr.flash>*,.book .flash:not(tr){animation:none;background:#f1dfa8}}
+@media (max-width:860px){.book .tree th.t{position:static}.book .ev{grid-template-columns:1fr;padding-left:22px}.book .ev::before{left:0}.book .ev::after{left:4px}.book .ev .t{text-align:left;padding:0}.book .things{grid-template-columns:1fr}.book .list{columns:1}.book .uses li{grid-template-columns:1fr}.book .uses .h{grid-column:1}.book .turn .hint{top:3px;font-size:13px}.book .rhead{margin-top:8px}.book .tree .res{position:static;box-shadow:none}.book .over .rhead{padding-left:22px}main{padding:0}.book .tabs ul{gap:3px}.book .tabs li{flex:1 1 0;max-width:40px;min-width:0}.book .tabs button{width:100%}}
+</style></head><body><main id="view" aria-live="polite"><p style="padding:40px">Composing the dinner…</p></main>
+<script type="application/json" id="data">/*DATA*/</script><script type="module">/*APP*/</script></body></html>

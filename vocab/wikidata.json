@@ -1,0 +1,265 @@
+{
+ "source": "Wikidata (CC0), https://www.wikidata.org",
+ "read": "2026-12-26",
+ "classes": {
+  "wd:Q10273457": {
+   "label": "equipment",
+   "parents": []
+  },
+  "wd:Q107194400": {
+   "label": "cooling, heating and humidifying equipment",
+   "parents": [
+    "wd:Q10273457",
+    "wd:Q1798773"
+   ]
+  },
+  "wd:Q11023": {
+   "label": "engineering",
+   "parents": []
+  },
+  "wd:Q111509483": {
+   "label": "heating equipment",
+   "parents": [
+    "wd:Q107194400",
+    "wd:Q111513663"
+   ]
+  },
+  "wd:Q111513663": {
+   "label": "heating and lighting equipment",
+   "parents": [
+    "wd:Q10273457"
+   ]
+  },
+  "wd:Q113122303": {
+   "label": "processed material entity",
+   "parents": []
+  },
+  "wd:Q115697448": {
+   "label": "heating surface",
+   "parents": [
+    "wd:Q484298",
+    "wd:Q1476344"
+   ]
+  },
+  "wd:Q11631761": {
+   "label": "fittings",
+   "parents": [
+    "wd:Q10273457",
+    "wd:Q17537576"
+   ]
+  },
+  "wd:Q1183543": {
+   "label": "device",
+   "parents": [
+    "wd:Q113122303",
+    "wd:Q3406743"
+   ]
+  },
+  "wd:Q12269769": {
+   "label": "major appliance",
+   "parents": [
+    "wd:Q212920",
+    "wd:Q20076681"
+   ]
+  },
+  "wd:Q123459084": {
+   "label": "appliance",
+   "parents": [
+    "wd:Q1183543"
+   ]
+  },
+  "wd:Q127956": {
+   "label": "microwave oven",
+   "parents": [
+    "wd:Q212920",
+    "wd:Q2425052",
+    "wd:Q57583712"
+   ]
+  },
+  "wd:Q131313": {
+   "label": "heat pump",
+   "parents": [
+    "wd:Q178185"
+   ]
+  },
+  "wd:Q14745": {
+   "label": "furniture",
+   "parents": [
+    "wd:Q11631761"
+   ]
+  },
+  "wd:Q1476344": {
+   "label": "heating technology",
+   "parents": [
+    "wd:Q11023"
+   ]
+  },
+  "wd:Q1485500": {
+   "label": "tangible good",
+   "parents": []
+  },
+  "wd:Q1501558": {
+   "label": "chiller",
+   "parents": [
+    "wd:Q131313"
+   ]
+  },
+  "wd:Q1521410": {
+   "label": "kitchenware",
+   "parents": [
+    "wd:Q26037047"
+   ]
+  },
+  "wd:Q17232663": {
+   "label": "air fryer",
+   "parents": [
+    "wd:Q951722",
+    "wd:Q20076681"
+   ]
+  },
+  "wd:Q17537576": {
+   "label": "creative work",
+   "parents": []
+  },
+  "wd:Q178185": {
+   "label": "heat engine",
+   "parents": []
+  },
+  "wd:Q1798773": {
+   "label": "heating, ventilation, and air conditioning",
+   "parents": []
+  },
+  "wd:Q1836700": {
+   "label": "manufactured good",
+   "parents": [
+    "wd:Q2424752",
+    "wd:Q8205328",
+    "wd:Q1485500"
+   ]
+  },
+  "wd:Q20076681": {
+   "label": "electric household appliance",
+   "parents": [
+    "wd:Q212920"
+   ]
+  },
+  "wd:Q212920": {
+   "label": "home appliance",
+   "parents": [
+    "wd:Q1836700",
+    "wd:Q123459084",
+    "wd:Q2184715"
+   ]
+  },
+  "wd:Q2184715": {
+   "label": "durable good",
+   "parents": [
+    "wd:Q28877",
+    "wd:Q2424752"
+   ]
+  },
+  "wd:Q222032": {
+   "label": "two-dimensional space",
+   "parents": []
+  },
+  "wd:Q2424752": {
+   "label": "product",
+   "parents": []
+  },
+  "wd:Q2425052": {
+   "label": "electrical appliance",
+   "parents": [
+    "wd:Q123459084"
+   ]
+  },
+  "wd:Q26037047": {
+   "label": "culinary equipment",
+   "parents": [
+    "wd:Q39546",
+    "wd:Q10273457",
+    "wd:Q2424752"
+   ]
+  },
+  "wd:Q2721559": {
+   "label": "topological manifold",
+   "parents": []
+  },
+  "wd:Q28877": {
+   "label": "good/s",
+   "parents": []
+  },
+  "wd:Q3406743": {
+   "label": "manufactured product",
+   "parents": []
+  },
+  "wd:Q36539": {
+   "label": "oven",
+   "parents": [
+    "wd:Q12269769",
+    "wd:Q111509483"
+   ]
+  },
+  "wd:Q3748418": {
+   "label": "cooktop",
+   "parents": [
+    "wd:Q212920",
+    "wd:Q57583712",
+    "wd:Q115697448",
+    "wd:Q1521410"
+   ]
+  },
+  "wd:Q37828": {
+   "label": "refrigerator",
+   "parents": [
+    "wd:Q12269769",
+    "wd:Q1501558",
+    "wd:Q212920",
+    "wd:Q2425052"
+   ]
+  },
+  "wd:Q39546": {
+   "label": "physical tool",
+   "parents": []
+  },
+  "wd:Q484298": {
+   "label": "surface",
+   "parents": [
+    "wd:Q2721559",
+    "wd:Q222032"
+   ]
+  },
+  "wd:Q57583712": {
+   "label": "cooking appliance",
+   "parents": [
+    "wd:Q1183543",
+    "wd:Q26037047",
+    "wd:Q123459084"
+   ]
+  },
+  "wd:Q599007": {
+   "label": "countertop",
+   "parents": [
+    "wd:Q14745"
+   ]
+  },
+  "wd:Q642345": {
+   "label": "slow cooker",
+   "parents": [
+    "wd:Q57583712",
+    "wd:Q212920"
+   ]
+  },
+  "wd:Q8205328": {
+   "label": "artificial physical object",
+   "parents": []
+  },
+  "wd:Q951722": {
+   "label": "convection oven",
+   "parents": [
+    "wd:Q212920",
+    "wd:Q36539",
+    "wd:Q2425052"
+   ]
+  }
+ }
+}

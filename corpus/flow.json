@@ -1,0 +1,103 @@
+{
+  "_about": "PROV-O: the juices and the carrot and onion as things of their own, and what each dish is made from.",
+  "juices": [
+    {
+      "key": "ham-juices",
+      "label": "Ham juices",
+      "from": "ham",
+      "made_by": "slow-cook-ham",
+      "used_by": [
+        "celery",
+        "gravy",
+        "meat-tray",
+        "soup"
+      ],
+      "note": "The soup takes only some, and only if soup is made.",
+      "@from": {
+        "label": [
+          "g13|juices of the ham"
+        ],
+        "from": [
+          "g13|juices of the ham"
+        ],
+        "made_by": [
+          "g08|Whenever ham is taken out of the slow cooker, then will decant juices"
+        ],
+        "used_by": [
+          "g13|Celery boil in juices of the ham",
+          "g15|Gravy day before with turkey/ham juices",
+          "c-tray-ham-juice",
+          "g08|add some of the ham juices"
+        ],
+        "note": [
+          "g08|some of the ham juices",
+          "g07|if needed"
+        ]
+      }
+    },
+    {
+      "key": "turkey-juices",
+      "label": "Turkey juices",
+      "from": "turkey",
+      "made_by": "cook-turkey",
+      "used_by": [
+        "gravy",
+        "meat-tray"
+      ],
+      "@from": {
+        "label": [
+          "g15|turkey/ham juices"
+        ],
+        "from": [
+          "g06|watch for juices coming into the bag"
+        ],
+        "made_by": [
+          "g06|watch for juices coming into the bag"
+        ],
+        "used_by": [
+          "g15|Gravy day before with turkey/ham juices",
+          "g27|plenty of juice from the turkey"
+        ]
+      }
+    },
+    {
+      "key": "ham-vegetables",
+      "label": "Carrot and onion from the ham cooking",
+      "from": "ham",
+      "made_by": "slow-cook-ham",
+      "used_by": [
+        "soup"
+      ],
+      "@from": {
+        "label": [
+          "g08|the vegetables from the ham cooking",
+          "g04|Onion and carrot"
+        ],
+        "from": [
+          "g08|the vegetables from the ham cooking"
+        ],
+        "made_by": [
+          "g04|(Onion and carrot can be used as soup vegetables, if making soup)"
+        ],
+        "used_by": [
+          "g04|can be used as soup vegetables, if making soup",
+          "g08|along with the vegetables from the ham cooking"
+        ]
+      }
+    }
+  ],
+  "dishes": {
+    "meat-tray": {
+      "made_from": [
+        "ham",
+        "stuffing",
+        "turkey"
+      ],
+      "@from": {
+        "made_from": [
+          "g27|Slice the turkey, ham, stuffing and layer and put on baking tray"
+        ]
+      }
+    }
+  }
+}

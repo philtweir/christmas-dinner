@@ -1,0 +1,115 @@
+/* ---- The recipe book ---- */
+.book{--soft2:#6E655C;position:relative;max-width:1080px;margin:8px auto 0;padding-left:40px}
+.book .leaf{position:relative;background:var(--paper);padding:30px 60px 34px;box-shadow:0 1px 0 #d6cbb7,0 18px 40px -28px rgba(60,45,30,.45);border:1px solid #e2d8c6}
+
+.book .rhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-variant-caps:all-small-caps;letter-spacing:.06em;font-size:15px;color:var(--soft);border-bottom:1px solid var(--rule);padding-bottom:7px;margin-bottom:34px}
+.book .rhead a{color:var(--soft)}
+.book .btop{display:grid;grid-template-columns:240px 1fr;column-gap:44px;margin-bottom:26px}
+.book .title{grid-column:2;margin:0;font-size:76px;line-height:.95;font-weight:380;letter-spacing:-.02em}
+.book .diet{grid-column:1;grid-row:1;align-self:end;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:18px;color:var(--soft);padding-bottom:8px}
+.book .head{grid-column:2;margin:16px 0 0;font-size:19px;line-height:29px;font-style:italic;font-weight:350;max-width:36em}
+.book .head a,.book .next a{color:inherit}
+.book .when{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 30px;margin:14px 0 0;padding:9px 0 0;border-top:1px solid var(--rule);font-size:14.5px;line-height:21px}
+.book .when dt{font-style:italic;color:var(--soft2);display:inline;margin-right:6px}.book .when dd{display:inline;margin:0}
+.book .body{display:grid;grid-template-columns:240px 1fr;column-gap:44px}
+.book .side{display:flex;flex-direction:column;gap:30px}
+.book h2{margin:0 0 10px;font-size:15px;line-height:20px;font-weight:600}
+.book .need{font-size:15px;line-height:22px;margin:0}
+.book .ings{margin:0;padding:0;list-style:none;font-size:15.5px;line-height:21px}
+.book .ings .grp{font-style:italic;color:var(--soft2);font-size:13.5px;margin:12px 0 4px}.book .ings .grp:first-child{margin-top:0}
+.book .ings .i{display:grid;grid-template-columns:1fr auto;gap:12px;padding:3px 0;border-bottom:1px dotted #d9cfbd}
+.book .bamt{font-variant-numeric:tabular-nums lining-nums;text-align:right}
+.book .bamt .none{color:var(--soft2);font-size:13.5px}
+.book .ing{text-decoration:underline dotted #8f8576;text-decoration-thickness:1px;text-underline-offset:4px;cursor:help}
+.book .steps{list-style:none;margin:0;padding:0}
+.book .bstep{display:grid;grid-template-columns:118px 26px 1fr;column-gap:16px;padding:0 0 20px}
+.book .bstep.unnumbered{grid-template-columns:118px 1fr}
+.book .margin{font-size:13px;line-height:18.5px;color:var(--soft);padding-top:3px;display:flex;flex-direction:column;gap:3px}
+.book .margin .stage{font-style:italic;color:var(--ink)}
+.book .no{font-size:30px;line-height:28px;font-weight:300;text-align:right}
+.book .txt{margin:0;font-size:17.5px;line-height:28px;max-width:34em}
+.book .after{display:block;font-size:13px;line-height:18px;color:var(--soft2);font-style:italic;margin-top:4px}
+.book .after a{color:inherit}
+.book .more{margin:6px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-size:14px}.book .more a{color:var(--soft)}
+.book sup.r{font-size:.62em;line-height:0;margin-left:1px;color:var(--soft)}.book sup.r.told{font-style:italic}
+.book .notes{display:grid;grid-template-columns:240px 1fr;column-gap:44px;margin-top:30px;padding-top:16px;border-top:1px solid var(--ink)}
+.book .legend{font-size:13.5px;line-height:20px;color:var(--soft);margin:0}.book .legend b{color:var(--ink)}
+.book .fn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 34px;font-size:13.5px;line-height:20px}
+.book .fn h3{margin:0 0 4px;font-size:13.5px;font-weight:600}
+.book .fn ol,.book .fn ul{margin:0;padding:0;list-style:none}
+.book .fn ol li{display:grid;grid-template-columns:16px 1fr;gap:4px;margin-bottom:6px}
+.book .fn .never{grid-column:1/-1;margin-top:8px}.book .fn .never ul{columns:2;column-gap:34px}
+.book .fn .never li{break-inside:avoid;padding-left:14px;text-indent:-14px}.book .fn .never li::before{content:'\2014\2002';color:var(--soft2)}
+.book .colo{margin-top:30px;padding-top:14px;border-top:1px solid var(--rule);font-size:13px;line-height:19px;color:var(--soft)}
+.book .colo p{margin:0 0 10px;max-width:60em}
+.book .bsw{display:flex;flex-wrap:wrap;gap:2px 4px;margin:0 0 10px;padding:0;list-style:none}
+.book .bsw button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:5px 8px 5px 4px;cursor:pointer;font:inherit;font-size:13px;color:inherit;border-radius:2px;text-align:left}
+.book .bsw .what{color:var(--soft2);font-style:italic}
+.book .bsw button[aria-pressed=false]{color:var(--soft2)}.book .bsw button[aria-pressed=false] .nm{text-decoration:line-through}
+.book .bsw button[aria-pressed=false] svg{filter:grayscale(1);opacity:.45}
+.book .bsw button:hover{background:#ebe3d4}
+.book .ctl{display:flex;gap:18px}.book .lnk{background:none;border:0;padding:2px 0;cursor:pointer;text-decoration:underline;text-decoration-color:#b9ad98;text-underline-offset:3px;font:inherit;font-size:13px;color:var(--soft)}
+/* the edge tabs */
+.book .tabs{position:absolute;top:0;bottom:0;left:4px;width:36px;z-index:5}
+.book .tabs ul{position:sticky;top:22px;list-style:none;margin:0;padding:84px 0 0;display:flex;flex-direction:column;gap:5px}
+.book .tabs li{position:relative}
+.book .tabs button{display:flex;align-items:center;justify-content:center;width:36px;height:38px;padding:0 0 0 2px;border:0;cursor:pointer;background:var(--paper);border-radius:7px 0 0 7px;box-shadow:-2px 1px 3px -1px rgba(60,45,30,.28);transition:transform .15s,background-color .15s}
+.book .tabs button[aria-pressed=false]{background:#ddd2bf;transform:translateX(9px);box-shadow:none}
+.book .tabs button[aria-pressed=false] svg{filter:grayscale(1);opacity:.4}
+.book .tabs button:hover,.book .tabs button:focus-visible{background:#fbf8f1}
+.book .tabs button[aria-pressed=false]:hover{background:#e6dccb;transform:translateX(4px)}
+.book .tabs .tip{position:absolute;left:44px;top:50%;transform:translateY(-50%);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;background:var(--ink);color:var(--paper);font-size:12.5px;line-height:17px;padding:4px 9px;border-radius:2px}
+.book .tabs .tip i{color:#cfc4b0}.book .tabs .tip b{font-weight:500}
+.book .tabs li:hover .tip,.book .tabs button:focus-visible+.tip{opacity:1}
+/* pointing at a switch tints what its layer adds */
+.book [data-l]{transition:background-color .15s}
+.book:has([data-toggle=plan]:hover) [data-l~=plan]{background:color-mix(in srgb,var(--plan) 12%,transparent)}
+.book:has([data-toggle=flow]:hover) [data-l~=flow]{background:color-mix(in srgb,var(--flow) 12%,transparent)}
+.book:has([data-toggle=time]:hover) [data-l~=time]{background:color-mix(in srgb,var(--time) 14%,transparent)}
+.book:has([data-toggle=kit]:hover) [data-l~=kit]{background:color-mix(in srgb,var(--kit) 12%,transparent)}
+.book:has([data-toggle=qty]:hover) [data-l~=qty]{background:color-mix(in srgb,var(--qty) 12%,transparent)}
+.book:has([data-toggle=food]:hover) [data-l~=food]{background:color-mix(in srgb,var(--food) 12%,transparent)}
+.book:has([data-toggle=ogs]:hover) [data-l~=ogs]{background:color-mix(in srgb,var(--ogs) 12%,transparent)}
+/* the wheel */
+.book .wheel svg{display:block;width:100%;height:auto;overflow:visible}
+.book .wheel .ax{font-size:11.5px;fill:var(--ink)}.book .wheel .ax.u{fill:var(--soft2);font-style:italic}
+.book .wheel .ring,.book .wheel .spoke{fill:none;stroke:#cbbfaa;stroke-width:.8}.book .wheel .spoke.u{stroke-dasharray:2 3}
+.book .wheel .ln{fill:none;stroke:var(--ink);stroke-opacity:.28;stroke-width:1.2;stroke-linejoin:round}
+.book .wheel .pt{fill:var(--ink);fill-opacity:.32}
+.book .wheel .val{font-size:10.5px;fill:var(--ogs);opacity:0}
+.book .wheel .unk{font-size:11px;fill:var(--soft2);font-style:italic}
+.book .wheel g.on .ln{stroke:var(--ogs);stroke-opacity:1;stroke-width:2}.book .wheel g.on .pt{fill:var(--ogs);fill-opacity:1}.book .wheel g.on .val{opacity:1}
+.book .wheel.dim g:not(.on) .ln{stroke-opacity:.13}.book .wheel.dim g:not(.on) .pt{fill-opacity:.12}
+.book .wt{width:100%;border-collapse:collapse;font-size:13px;line-height:17px;margin-top:10px;font-variant-numeric:tabular-nums lining-nums}
+.book .wt th{font-weight:400;font-style:italic;color:var(--soft2);font-size:11.5px;text-align:right;padding:0 0 3px 4px}.book .wt th:first-child{text-align:left;padding-left:0}
+.book .wt td{text-align:right;padding:2px 0 2px 4px;border-top:1px dotted #d9cfbd}.book .wt td:first-child{text-align:left;padding-left:0}
+.book .wt tr.on td,.book .wt tr.r:hover td{color:var(--ogs)}
+.book .wt .nf td{color:var(--soft2);font-style:italic}
+.book .fig{font-size:12.5px;line-height:18px;color:var(--soft);margin:8px 0 0}.book .fig b{color:var(--ink)}
+/* contents */
+.book .toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 56px;margin-top:30px}
+.book .toc h2{font-variant-caps:all-small-caps;letter-spacing:.06em;font-size:16px;font-weight:500;color:var(--soft);border-bottom:1px solid var(--rule);padding-bottom:4px;margin:14px 0 8px}
+.book .toc ol{list-style:none;margin:0;padding:0}
+.book .toc li{display:flex;align-items:baseline;gap:8px;font-size:17px;line-height:30px}
+.book .toc li a{color:var(--ink);text-decoration:none}.book .toc li a:hover{text-decoration:underline}
+.book .toc .dots{flex:1;border-bottom:1px dotted #b9ad98;transform:translateY(-5px)}
+.book .toc .pg{font-size:14px;color:var(--soft);font-style:italic}
+.book .contents .head{grid-column:auto}
+@media (max-width:860px){
+  .book{padding-left:0;margin-top:0}
+  .book .leaf{padding:20px 18px 26px}
+  .book .btop,.book .body,.book .notes,.book .toc{display:flex;flex-direction:column}
+  .book .title{font-size:54px}
+  .book .diet{flex-direction:row;flex-wrap:wrap;gap:4px 16px;padding:10px 0 0;order:3}
+  .book .bstep{grid-template-columns:26px 1fr;column-gap:12px}.book .bstep.unnumbered{grid-template-columns:1fr}
+  .book .bstep .margin{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:2px 12px;padding:0 0 4px}
+  .book .fn{grid-template-columns:1fr}.book .fn .never ul{columns:1}
+  .book .bsw .what{display:none}
+  .book .body .wheel{max-width:340px}
+  .book .tabs{position:sticky;top:0;left:auto;width:auto;margin:0 0 0;background:var(--panel);padding:0 8px;z-index:6}
+  .book .tabs ul{position:static;flex-direction:row;padding:0;gap:4px;justify-content:center}
+  .book .tabs button{width:40px;height:34px;padding:0;border-radius:0 0 7px 7px;box-shadow:0 2px 3px -1px rgba(60,45,30,.28)}
+  .book .tabs button[aria-pressed=false]{transform:translateY(-8px)}
+  .book .tabs .tip{display:none}
+}
+@media print{.book .tabs,.book .bsw,.book .ctl{display:none}.book .leaf{box-shadow:none;border:0}}

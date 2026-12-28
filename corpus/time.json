@@ -1,0 +1,149 @@
+{
+  "_about": "OWL-Time: how long, how far before serving, and the turkey bag’s guide beside what it took this year. Durations and instants are ISO 8601; instants are counted from serving.",
+  "steps": {
+    "slow-cook-ham": {
+      "duration": "PT2H",
+      "approximate": true,
+      "@from": {
+        "duration": [
+          "g04|(around 2h)"
+        ],
+        "approximate": [
+          "g04|around"
+        ]
+      }
+    },
+    "cook-turkey": {
+      "guide_per_lb": "PT20M",
+      "guide_over": "PT20M",
+      "took": "PT1H30M",
+      "took_for": "a 6lb turkey, this year",
+      "@from": {
+        "guide_per_lb": [
+          "g06|20min to the pound"
+        ],
+        "guide_over": [
+          "g06|and 20min over"
+        ],
+        "took": [
+          "g06|1.5h before done this year"
+        ],
+        "took_for": [
+          "g06|was 6lb",
+          "t-turkey"
+        ]
+      }
+    },
+    "make-white-sauce": {
+      "repeats": "PT1M",
+      "@from": {
+        "repeats": [
+          "g19|Keep stirring after every minute"
+        ]
+      }
+    },
+    "soak-soup-mix": {
+      "soaks": "several hours",
+      "@from": {
+        "soaks": [
+          "g08|for several hours"
+        ]
+      }
+    },
+    "cook-soup": {
+      "duration": "PT1H",
+      "@from": {
+        "duration": [
+          "g08|for an hour"
+        ]
+      }
+    },
+    "first-roasting": {
+      "duration": "PT11M",
+      "@from": {
+        "duration": [
+          "g29|(11min)"
+        ]
+      }
+    },
+    "finish-mash": {
+      "at": "-PT45M",
+      "@from": {
+        "at": [
+          "g28|¾ hour before"
+        ]
+      }
+    },
+    "heat-meat-tray": {
+      "at": "-PT30M",
+      "at_latest": "-PT20M",
+      "@from": {
+        "at": [
+          "g27|20-30 min before needed",
+          "r-tray-when"
+        ],
+        "at_latest": [
+          "g27|20-30 min before needed",
+          "r-tray-when"
+        ]
+      }
+    },
+    "second-roasting": {
+      "at": "-PT20M",
+      "@from": {
+        "at": [
+          "g29|20min before serving"
+        ]
+      }
+    },
+    "cook-pigs-in-blankets": {
+      "at": "-PT20M",
+      "@from": {
+        "at": [
+          "g29|20min before serving (at the same time as pigs in blankets go in)"
+        ]
+      }
+    },
+    "oven-sprouts-chestnuts": {
+      "at": "-PT20M",
+      "@from": {
+        "at": [
+          "g31|20min before"
+        ]
+      }
+    },
+    "oven-carrots": {
+      "at": "-PT20M",
+      "@from": {
+        "at": [
+          "g31|20min before"
+        ]
+      }
+    },
+    "oven-celery-white-sauce": {
+      "at": "-PT20M",
+      "@from": {
+        "at": [
+          "g30|20 min beforehand"
+        ]
+      }
+    },
+    "heat-bread-sauce": {
+      "at": "-PT5M",
+      "@from": {
+        "at": [
+          "r-bread-sauce-5",
+          "c-bread-sauce-5"
+        ]
+      }
+    },
+    "heat-gravy": {
+      "at": "-PT5M",
+      "@from": {
+        "at": [
+          "g33|five mins before"
+        ]
+      }
+    }
+  }
+}

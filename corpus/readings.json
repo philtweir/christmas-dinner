@@ -1,0 +1,197 @@
+{
+  "_about": "Our readings: everything that goes beyond the written words. `confirm: true` puts it on CHECKLIST.md until confirmed.",
+  "readings": [
+    {
+      "id": "r-worktop",
+      "group": "Places",
+      "text": "Steps with no heat (peeling, cutting, layering, slicing, setting out) happen on the worktop. The original names no place for them.",
+      "confirm": true
+    },
+    {
+      "id": "r-boil-hob",
+      "group": "Places",
+      "text": "Boiling the celery is done on the hob.",
+      "confirm": true
+    },
+    {
+      "id": "r-cooker-hob",
+      "group": "Places",
+      "text": "“The cooker” in the original is the hob: the bread-sauce milk can be heated on it instead of in the microwave, and the mash goes back on it.",
+      "confirm": true
+    },
+    {
+      "id": "r-tray-oven",
+      "group": "Places",
+      "text": "The meat tray is reheated in the oven, at the oven’s usual fan 180. The original says only “put on baking tray … close it really well”; the step-by-step doc says “Meat tray into the oven”.",
+      "confirm": true
+    },
+    {
+      "id": "r-compartments",
+      "group": "Places",
+      "text": "The airfryer has two compartments: “the other airfryer compartment” implies at least two.",
+      "confirm": true
+    },
+    {
+      "id": "r-after-juices",
+      "group": "When",
+      "text": "The celery and the gravy are made later on the day before, once the ham (and the turkey) have given their juices.",
+      "confirm": true
+    },
+    {
+      "id": "r-after-made",
+      "group": "When",
+      "text": "The trifle goes in the fridge, and the firm fruit into the syrup, later on the day before, once each is built or cooled.",
+      "confirm": true
+    },
+    {
+      "id": "r-first-roasting-morning",
+      "group": "When",
+      "text": "The first roasting is in the morning, after the potatoes are boiled first thing. The original gives its length (11 min) but not when.",
+      "confirm": true
+    },
+    {
+      "id": "r-morning",
+      "group": "When",
+      "text": "The breadcrumbs go into the bread sauce in the morning. The original gives no time.",
+      "confirm": true
+    },
+    {
+      "id": "r-tray-when",
+      "group": "When",
+      "text": "The meat tray is sliced and layered in the morning, and “(20-30 min before needed)” is when it goes into the oven. In the original the time sits at the end of the whole line, slicing included.",
+      "confirm": true
+    },
+    {
+      "id": "r-holds",
+      "group": "When",
+      "text": "What goes in at 20 to 30 minutes and at 20 minutes before serving stays in until serving, as does the soup on medium.",
+      "confirm": true
+    },
+    {
+      "id": "r-bread-sauce-5",
+      "group": "When",
+      "text": "The bread sauce is heated with the gravy, at 5 minutes before. The original says “Before serving” for the bread sauce and “five mins before” only for the gravy.",
+      "confirm": true
+    },
+    {
+      "id": "r-any-time",
+      "group": "When",
+      "text": "The melon, the paté, finishing the trifle and the soft fruit can be done at any time on the day: the original lists them under “Day of” with no time.",
+      "confirm": false
+    },
+    {
+      "id": "r-veg-soak",
+      "group": "Soup",
+      "text": "Do the fresh soup vegetables go into the slow cooker with the barley mix to soak, or wait until they are blended? The original says “put barley soup mix and vegetables (…) and cover with water”, then “put the fresh veg into the blender”. The corpus reads it as: the mix soaks, the vegetables wait.",
+      "confirm": true
+    },
+    {
+      "id": "r-soup-add",
+      "group": "Soup",
+      "text": "The blended vegetables are added to the soaked soup mix in the slow cooker.",
+      "confirm": true
+    },
+    {
+      "id": "r-potatoes-both",
+      "group": "Amounts and things",
+      "text": "The potatoes peeled the day before are for both the roast potatoes and the mash.",
+      "confirm": false
+    },
+    {
+      "id": "r-one-each",
+      "group": "Amounts and things",
+      "text": "One carrot and one onion go in with the ham: the original says “carrot and onion and quarter it”.",
+      "confirm": true
+    },
+    {
+      "id": "r-custard-carton",
+      "group": "Amounts and things",
+      "text": "One carton of thick custard.",
+      "confirm": true
+    },
+    {
+      "id": "r-couple",
+      "group": "Amounts and things",
+      "text": "“A couple of cloves” is about two.",
+      "confirm": false
+    },
+    {
+      "id": "r-soup-veg-mix",
+      "group": "Amounts and things",
+      "text": "The soup vegetables are one bought mix (carrot, leeks, celery, potato, kale), as the step-by-step doc calls it. The original only lists them.",
+      "confirm": true
+    },
+    {
+      "id": "r-step-doc-authors",
+      "group": "The step-by-step doc",
+      "text": "Edits in the step-by-step doc are read as Phil’s where the doc’s edit ids say so (the airfryer and its settings, the other compartment, the tray order, ham juice in the tray, seasoning the mash). Its other lines that go beyond the original have no recorded author.",
+      "confirm": true
+    },
+    {
+      "id": "r-day-of",
+      "group": "When",
+      "text": "The “Day of” is Christmas Day: the soaking is “two days before Christmas” and the slow cooking “on Christmas Eve”.",
+      "confirm": false
+    },
+    {
+      "id": "r-labels",
+      "group": "Ours",
+      "text": "Dish names, families (meat, potatoes, veg, sauce, sides, dessert, starter) and stage names are ours, for the contents page and the margins.",
+      "confirm": false
+    },
+    {
+      "id": "r-wording",
+      "group": "Ours",
+      "text": "Each step’s text is the original’s words, put in order and in full sentences. Its lines list exactly which words it renders.",
+      "confirm": false
+    },
+    {
+      "id": "r-layers",
+      "group": "Ours",
+      "text": "The layers are ours: how the knowledge is split, what each is called and what it knows, and which vocabularies it uses (corpus/layers.json).",
+      "confirm": false
+    },
+    {
+      "id": "r-actions",
+      "group": "Ours",
+      "text": "Each step is broken into actions (P-Plan sub-steps) by us; every action quotes the step’s own words.",
+      "confirm": false
+    },
+    {
+      "id": "r-foodon",
+      "group": "Vocabularies",
+      "text": "Each ingredient’s FoodOn class is our match, looked up on the EBI Ontology Lookup Service on 2026-12-25. Four (flour, bread, sponges, pigs in blankets) go beyond the words and are confirmed by Phil.",
+      "confirm": false
+    },
+    {
+      "id": "r-wikidata",
+      "group": "Vocabularies",
+      "text": "Each appliance’s Wikidata item is our match: a hob is Wikidata’s cooktop, a worktop its countertop.",
+      "confirm": false
+    },
+    {
+      "id": "r-survey",
+      "group": "Vocabularies",
+      "text": "Each dish’s USDA survey food and WWEIA category is our match; `near` says where it differs.",
+      "confirm": false
+    },
+    {
+      "id": "r-ogs",
+      "group": "Vocabularies",
+      "text": "The OGS course of each family, the category crosswalk from FoodOn, and the cooking methods are our matches, made by reading both sides’ definitions.",
+      "confirm": false
+    },
+    {
+      "id": "r-usda",
+      "group": "Vocabularies",
+      "text": "Each ingredient’s USDA SR Legacy food, for the taste figures, is our match; `near` says where it differs.",
+      "confirm": false
+    },
+    {
+      "id": "r-blender-place",
+      "group": "Places",
+      "text": "The blender was recorded as the worktop before; the original names the blender, so it is now a place of its own.",
+      "confirm": false
+    }
+  ]
+}

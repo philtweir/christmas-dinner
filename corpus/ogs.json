@@ -1,0 +1,320 @@
+{
+  "_about": "Open Gastronomy Standard: our crosswalk to its courses, categories and methods, and the taste experiment’s USDA matches.",
+  "courses": {
+    "by_family": {
+      "starter": "appetizer",
+      "meat": "main",
+      "potatoes": "side",
+      "veg": "side",
+      "sides": "side",
+      "sauce": "side",
+      "dessert": "dessert"
+    },
+    "by_dish": {
+      "soup": "soup"
+    },
+    "@from": {
+      "*": [
+        "vocab:ogs",
+        "r-ogs"
+      ]
+    }
+  },
+  "categories": {
+    "via_foodon": [
+      [
+        "alcohol",
+        [
+          "FOODON:00001579"
+        ]
+      ],
+      [
+        "fat",
+        [
+          "FOODON:00001772"
+        ]
+      ],
+      [
+        "dairy",
+        [
+          "FOODON:00001256"
+        ]
+      ],
+      [
+        "poultry",
+        [
+          "FOODON:00001131"
+        ]
+      ],
+      [
+        "meat",
+        [
+          "FOODON:00001006"
+        ]
+      ],
+      [
+        "sweetener",
+        [
+          "FOODON:00002300"
+        ]
+      ],
+      [
+        "condiment",
+        [
+          "FOODON:00001133",
+          "FOODON:00002052"
+        ]
+      ],
+      [
+        "spice",
+        [
+          "FOODON:03303380",
+          "FOODON:00001242"
+        ]
+      ],
+      [
+        "nut",
+        [
+          "FOODON:00001172"
+        ]
+      ],
+      [
+        "grain",
+        [
+          "FOODON:00001093",
+          "FOODON:00001183"
+        ]
+      ],
+      [
+        "fruit",
+        [
+          "FOODON:00001057",
+          "PO:0009001",
+          "FOODON:03541421"
+        ]
+      ],
+      [
+        "vegetable",
+        [
+          "FOODON:00001261",
+          "FOODON:00001147",
+          "FOODON:00002683"
+        ]
+      ],
+      [
+        "salt",
+        [
+          "CHEBI:24866"
+        ]
+      ]
+    ],
+    "ours": {
+      "lemon juice": {
+        "category": "acid",
+        "why": "OGS files citrus juice under acid; FoodOn puts it under fruit",
+        "by": "OGS’s own definition"
+      },
+      "stock cubes": {
+        "category": "other",
+        "why": "OGS puts stocks and prepared bases under other"
+      },
+      "barley soup mix": {
+        "category": "other",
+        "why": "barley, wheat and lentils, says the recipe: grains and a pulse, and OGS has no category for a mix"
+      },
+      "sponges": {
+        "category": "other",
+        "why": "a made thing; OGS’s grain names bread, not cake"
+      }
+    },
+    "none": [
+      "water",
+      "stuffing"
+    ],
+    "@from": {
+      "*": [
+        "vocab:ogs",
+        "vocab:foodon",
+        "r-ogs"
+      ]
+    }
+  },
+  "methods": {
+    "by_technique": {
+      "roast": "roasted",
+      "bake": "baked",
+      "slow-cook": "slow_cooked",
+      "boil": "boiled",
+      "boil and reduce": "reduced",
+      "glaze-ham/smear": "glazed"
+    },
+    "none": [
+      "air-fry",
+      "reheat",
+      "cook",
+      "heat",
+      "steep"
+    ],
+    "@from": {
+      "*": [
+        "vocab:ogs",
+        "r-ogs"
+      ]
+    }
+  },
+  "taste": {
+    "attributes": [
+      [
+        "sweet",
+        2000,
+        "sugars"
+      ],
+      [
+        "salty",
+        1093,
+        "sodium"
+      ],
+      [
+        "fat",
+        1004,
+        "fat"
+      ],
+      [
+        "alcohol_heat",
+        1018,
+        "alcohol"
+      ]
+    ],
+    "usda": {
+      "ham": {
+        "fdc": 167875,
+        "near": "cured ham, lean and fat, before cooking"
+      },
+      "turkey": {
+        "fdc": 171081
+      },
+      "butter": {
+        "fdc": 173430,
+        "near": "unsalted; the recipe doesn’t say"
+      },
+      "milk": {
+        "fdc": 171265,
+        "near": "whole milk; the recipe doesn’t say which"
+      },
+      "whipping cream": {
+        "fdc": 170858
+      },
+      "sherry": {
+        "fdc": 175112,
+        "near": "dry dessert wine; the recipe doesn’t say which sherry"
+      },
+      "brandy": {
+        "fdc": 174815,
+        "near": "any 80 proof spirit; USDA has no brandy"
+      },
+      "flour": {
+        "fdc": 168894,
+        "near": "American all-purpose flour"
+      },
+      "bread": {
+        "fdc": 174924
+      },
+      "sponges": {
+        "fdc": 172706
+      },
+      "granulated sugar": {
+        "fdc": 169655
+      },
+      "honey": {
+        "fdc": 169640
+      },
+      "salt": {
+        "fdc": 173468
+      },
+      "pepper": {
+        "fdc": 170931
+      },
+      "cloves": {
+        "fdc": 171321
+      },
+      "nutmeg": {
+        "fdc": 171326
+      },
+      "raspberry jam": {
+        "fdc": 169641,
+        "near": "jam of any fruit"
+      },
+      "fruit cocktail": {
+        "fdc": 173028,
+        "near": "in heavy syrup; the recipe doesn’t say"
+      },
+      "lemon juice": {
+        "fdc": 167747
+      },
+      "onion": {
+        "fdc": 170000
+      },
+      "potatoes": {
+        "fdc": 170026
+      },
+      "sprouts": {
+        "fdc": 170383
+      },
+      "carrots": {
+        "fdc": 170393
+      },
+      "carrot": {
+        "fdc": 170393
+      },
+      "celery": {
+        "fdc": 169988
+      },
+      "chestnuts": {
+        "fdc": 170190
+      },
+      "orange": {
+        "fdc": 169097
+      },
+      "apple": {
+        "fdc": 171688
+      },
+      "grapes": {
+        "fdc": 174683
+      },
+      "banana": {
+        "fdc": 173944
+      },
+      "kiwi": {
+        "fdc": 168153
+      },
+      "sharon fruit": {
+        "fdc": 169941
+      },
+      "blueberries": {
+        "fdc": 171711
+      },
+      "raspberries": {
+        "fdc": 167755
+      },
+      "strawberries": {
+        "fdc": 167762
+      },
+      "marmalade": {
+        "fdc": 168819
+      },
+      "brown sugar": {
+        "fdc": 168833
+      },
+      "paté": {
+        "fdc": 172930,
+        "near": "liver paté of no stated kind"
+      }
+    },
+    "@from": {
+      "*": [
+        "vocab:usda",
+        "r-usda"
+      ]
+    }
+  }
+}

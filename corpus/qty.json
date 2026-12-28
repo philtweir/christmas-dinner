@@ -1,0 +1,230 @@
+{
+  "_about": "QUDT: amounts. `said` quotes the original (or the step-by-step doc); `value`/`unit` read it.",
+  "steps": {
+    "slow-cook-ham": {
+      "amounts": [
+        {
+          "of": "carrot",
+          "said": "carrot and onion and quarter it",
+          "value": 1,
+          "unit": "unit:NUM",
+          "@from": {
+            "value": [
+              "r-one-each"
+            ]
+          }
+        },
+        {
+          "of": "onion",
+          "said": "carrot and onion and quarter it",
+          "value": 1,
+          "unit": "unit:NUM",
+          "@from": {
+            "value": [
+              "r-one-each"
+            ]
+          }
+        },
+        {
+          "of": "marmalade",
+          "said": "spoonful of marmalade",
+          "value": 1,
+          "unit": "unit:NUM",
+          "of_unit": "spoonful"
+        },
+        {
+          "of": "cloves",
+          "said": "couple of cloves",
+          "value": 2,
+          "unit": "unit:NUM",
+          "about": true,
+          "@from": {
+            "value": [
+              "r-couple"
+            ]
+          }
+        },
+        {
+          "of": "water",
+          "said": "200ml of water",
+          "value": 200,
+          "unit": "unit:MilliL"
+        }
+      ]
+    },
+    "make-white-sauce": {
+      "amounts": [
+        {
+          "of": "butter",
+          "said": "half an ounce of butter",
+          "value": 0.5,
+          "unit": "unit:OZ"
+        },
+        {
+          "of": "flour",
+          "said": "half ounce of flour",
+          "value": 0.5,
+          "unit": "unit:OZ"
+        },
+        {
+          "of": "milk",
+          "said": "half pint milk",
+          "value": 0.5,
+          "unit": "unit:PINT_UK"
+        },
+        {
+          "of": "wholegrain mustard",
+          "said": "a little wholegrain mustard",
+          "words": "a little"
+        }
+      ]
+    },
+    "infuse-bread-sauce-milk": {
+      "amounts": [
+        {
+          "of": "onion",
+          "said": "Half an onion peeled",
+          "value": 0.5,
+          "unit": "unit:NUM"
+        },
+        {
+          "of": "cloves",
+          "said": "6 cloves",
+          "value": 6,
+          "unit": "unit:NUM"
+        },
+        {
+          "of": "milk",
+          "said": "150ml milk",
+          "value": 150,
+          "unit": "unit:MilliL"
+        }
+      ]
+    },
+    "build-trifle": {
+      "amounts": [
+        {
+          "of": "fruit cocktail",
+          "said": "a tin of del monte fruit cocktail",
+          "value": 1,
+          "unit": "unit:NUM",
+          "of_unit": "tin"
+        },
+        {
+          "of": "thick custard",
+          "said": "thick custard carton",
+          "value": 1,
+          "unit": "unit:NUM",
+          "of_unit": "carton",
+          "@from": {
+            "value": [
+              "r-custard-carton"
+            ]
+          }
+        }
+      ]
+    },
+    "make-syrup": {
+      "amounts": [
+        {
+          "of": "water",
+          "said": "water 300ml",
+          "value": 300,
+          "unit": "unit:MilliL"
+        },
+        {
+          "of": "granulated sugar",
+          "said": "granulated sugar ~2tbsp",
+          "value": 2,
+          "unit": "unit:TBSP",
+          "about": true
+        },
+        {
+          "of": "lemon juice",
+          "said": "lemon juice ~2 lg tbsp",
+          "value": 2,
+          "unit": "unit:TBSP",
+          "about": true,
+          "size": "large"
+        },
+        {
+          "of": "brandy",
+          "said": "brandy to taste (1 tbsp or so)",
+          "value": 1,
+          "unit": "unit:TBSP",
+          "about": true
+        }
+      ]
+    },
+    "blend-soup-vegetables": {
+      "amounts": [
+        {
+          "of": "soup vegetable mix",
+          "said": "small amount of potato to thicken",
+          "words": "a small amount of potato, to thicken"
+        }
+      ]
+    },
+    "cook-soup": {
+      "amounts": [
+        {
+          "of": "stock cubes",
+          "said": "two stock cubes",
+          "value": 2,
+          "unit": "unit:NUM"
+        },
+        {
+          "of": "water",
+          "said": "top up with water to consistency you want",
+          "words": "to the consistency wanted"
+        }
+      ]
+    },
+    "finish-bread-sauce": {
+      "amounts": [
+        {
+          "of": "bread",
+          "said": "One slice of bread",
+          "value": 1,
+          "unit": "unit:NUM",
+          "of_unit": "slice"
+        },
+        {
+          "of": "butter",
+          "said": "small knob of butter",
+          "words": "a small knob"
+        },
+        {
+          "of": "nutmeg",
+          "said": "nutmeg to taste",
+          "words": "to taste"
+        }
+      ]
+    },
+    "add-soft-fruit": {
+      "amounts": [
+        {
+          "of": "strawberries",
+          "said": "strawberries if poss",
+          "words": "if possible"
+        }
+      ]
+    },
+    "finish-mash": {
+      "amounts": [
+        {
+          "of": "milk",
+          "said": "few tablespoons of milk (50-100ml)",
+          "value": 50,
+          "unit": "unit:MilliL",
+          "value_to": 100
+        },
+        {
+          "of": "butter",
+          "said": "a knob of butter",
+          "words": "a knob"
+        }
+      ]
+    }
+  }
+}

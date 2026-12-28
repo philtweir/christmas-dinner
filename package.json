@@ -1,0 +1,22 @@
+{
+  "name": "recipe-book",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "build": "node build.mjs",
+    "check:corpus": "node data/check.mjs",
+    "test": "node --experimental-wasm-modules test/test.mjs"
+  },
+  "devDependencies": {
+    "alizarin": "file:.local/alizarin/alizarin-2.0.0-alpha.165.tgz",
+    "@alizarin/linked-text": "file:.local/alizarin/alizarin-linked-text-2.0.0-alpha.165.tgz",
+    "@alizarin/datetime": "file:.local/alizarin/alizarin-datetime-2.0.0-alpha.165.tgz",
+    "@alizarin/napi": "file:.local/alizarin/alizarin-napi-2.0.0-alpha.165.tgz",
+    "@alizarin/linked-text-napi": "file:.local/alizarin/alizarin-linked-text-napi-2.0.0-alpha.165.tgz",
+    "@alizarin/datetime-napi": "file:.local/alizarin/alizarin-datetime-napi-2.0.0-alpha.165.tgz",
+    "esbuild": "0.28.2",
+    "lit": "^3.3.3",
+    "playwright": "1.66.1"
+  }
+}

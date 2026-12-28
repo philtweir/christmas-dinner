@@ -1,0 +1,83 @@
+// recipe-book.html: the recipe book alone, drawn from the corpus composed for the active layers.
+import { ready, loadNames, compose } from './records.mjs';
+import { esc } from './esc.mjs';
+import { book, about, backOf, backPage } from './book.mjs';
+import { back } from './back.mjs';
+// Starches' layered provider, site instance and layered record; or (built without Starches) ours and the plain table.
+import { GRID, gridTable, showGrid, layered, site } from 'rb-starches';
+import { PAGES, ANCHOR } from './pages.mjs';
+import { stepText } from './text.mjs';
+
+// The definitions: inline in the single-file page, else fetched from where the page names (a bundle's definitions/).
+const dataEl = document.getElementById('data');
+const data = dataEl.dataset.src ? await fetch(new URL(dataEl.dataset.src, document.baseURI)).then(r => { if (!r.ok) throw new Error(`${dataEl.dataset.src}: ${r.status}`); return r.json(); }) : JSON.parse(dataEl.textContent);
+const $ = id => document.getElementById(id);
+const MARKS = {
+  original: '<path d="M6 17c0-5 2-8 6-9M15 17c0-5 2-8 6-9" fill="none" stroke="#6B4E3D" stroke-width="2" stroke-linecap="round"/><circle cx="8.5" cy="18" r="2.6" fill="#6B4E3D"/><circle cx="17.5" cy="18" r="2.6" fill="#6B4E3D"/>',
+  recipe: '<path d="M7 4h11l4 4v16H7z" fill="none" stroke="#8A5A2B" stroke-width="1.75" stroke-linejoin="round"/><path d="M10.5 12h8M10.5 16h8M10.5 20h5" stroke="#8A5A2B" stroke-width="1.75" stroke-linecap="round"/>',
+  ogs: '<path d="M8 4v7a3 3 0 0 0 6 0V4M11 4v20" fill="none" stroke="#5C7317" stroke-width="1.75" stroke-linecap="round"/><path d="M20 24V4c-3 2-4 7-4 11h4" fill="none" stroke="#5C7317" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>',
+  qty: '<path d="M5 22h18M8 22V9h12v13M8 13h4M8 17h4" fill="none" stroke="#5B6470" stroke-width="1.75" stroke-linecap="round"/>',
+  food: '<circle cx="9" cy="14" r="7" fill="#A552B8"/><circle cx="21" cy="14" r="6" fill="none" stroke="#A552B8" stroke-width="1.75"/>',
+  kit: '<path d="M3 10h6v8H3zM11 10h6v8h-6zM19 10h6v8h-6z" fill="#00897B"/>',
+  time: '<circle cx="14" cy="14" r="9" fill="none" stroke="#A87000" stroke-width="1.75"/><path d="M14 8v6l4 3" fill="none" stroke="#A87000" stroke-width="1.75" stroke-linecap="round"/>',
+  flow: '<path d="M4 21C6 9 15 7 22 8" fill="none" stroke="#A3283A" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/><path d="M24 8l-6-3v6z" fill="#A3283A"/>',
+  plan: '<circle cx="8" cy="14" r="5.5" fill="none" stroke="#2A4FA2" stroke-width="1.75"/><path d="M14 14h7" stroke="#2A4FA2" stroke-width="2" stroke-linecap="round"/><path d="M26 14l-6-3.5v7z" fill="#2A4FA2"/>',
+};
+const STACK = data.layer_info.map(l => l.key);   // every layer, from corpus/layers.json
+const on = new Set(STACK), serving = '14:00', base = about(data);
+let R, busy = 0, drawn = 0;
+const folded = new Set();   // on the back: the nodegroups folded shut
+const leaf = () => { const [v, k] = location.hash.slice(1).split('/'); return v === 'book' ? k || null : null; };
+const over = () => location.hash.slice(1).split('/')[2] === 'over';
+// A page's own anchor: #book/equipment/oven, #book/shopping/carrot, #book/timeline/glaze-ham: the entry, on its page.
+const anchor = () => { const [v, k, a] = location.hash.slice(1).split('/'); return v === 'book' && a && a !== 'over' ? `${ANCHOR[k] ?? 'x'}-${a}` : null; };
+const flash = el => { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); };
+const clock = ticks => { const [h, m] = serving.split(':').map(Number), t = ((h * 60 + m + ticks / 60) % 1440 + 1440) % 1440; return `${String(t / 60 | 0).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
+
+async function draw() {
+  const k = leaf(), c = { ...base, R, on, leaf: k, serving, clock, text: s => stepText(R, s), marks: MARKS }, mine = ++drawn;
+  const grid = over() && GRID ? await gridTable(c, backOf(c)) : null;
+  const h = over() ? backPage(c, grid ? '<div class="grid"><rb-backtree></rb-backtree></div>' : await back(c, backOf(c))) : book(c);
+  if (mine !== drawn) return;
+  $('view').innerHTML = h; fold();
+  if (grid) await showGrid($('view').querySelector('rb-backtree'), c, grid);
+  document.title = k === 'sources' ? 'The original, line by line' : PAGES[k] ? `${PAGES[k]} · The recipe book` : k && R.dish[k] ? `${R.dish[k].dish_name} · The recipe book` : 'The recipe book';
+}
+async function update() {
+  const mine = ++busy, r = await compose(data, STACK.filter(k => on.has(k)), layered(data));
+  if (mine !== busy) return; R = r; await draw();
+}
+// Switching a layer is the site's `layers` event: the keys of the layers now on. The book redraws on it, as
+// anything else on the page listening may.
+let updating = Promise.resolve();
+site.on('layers', keys => { on.clear(); for (const k of keys) on.add(k); updating = update(); });
+const setLayers = next => { site.emit('layers', STACK.filter(k => next.has(k))); return updating; };
+const toggle = (k, to = !on.has(k)) => { const next = new Set(on); to ? next.add(k) : next.delete(k); return setLayers(next); };
+// Folding on the back: every nodegroup starts open but the sources (where each value came from), which start
+// shut, their count showing; click a group's name to shut or open it.
+function fold() {
+  const rows = [...document.querySelectorAll('.tree tr[data-path]')];
+  for (const r of rows) if (r.dataset.shut && !folded.has(`open:${r.dataset.path}`)) folded.add(r.dataset.path);
+  for (const r of rows) r.hidden = [...folded].some(p => r.dataset.path.startsWith(`${p}/`));
+  for (const b of document.querySelectorAll('.tree [data-fold]')) b.setAttribute('aria-expanded', !folded.has(b.dataset.fold));
+}
+document.addEventListener('click', e => {
+  // On the back: a link to a record on the page goes to its row.
+  const go = e.target.closest('a[data-goto]');   // the plain table's (Starches' element handles its own)
+  if (go) { e.preventDefault(); const row = document.getElementById(go.dataset.goto); if (!row) return;
+    row.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    flash(row); return; }
+  const f = e.target.closest('[data-fold]');
+  if (f) { const p = f.dataset.fold; folded.has(p) ? (folded.delete(p), folded.add(`open:${p}`)) : (folded.add(p), folded.delete(`open:${p}`)); return fold(); }
+  const b = e.target.closest('[data-toggle],[data-on],[data-all],[data-only]'); if (!b || !R) return;
+  const d = b.dataset, focus = d.toggle && document.activeElement === b ? `[data-toggle="${d.toggle}"]` : null;
+  (d.toggle ? toggle(d.toggle) : d.on ? toggle(d.on, true) : setLayers(new Set(STACK.filter(k => d.only ? k === d.only : d.all))))
+    .then(() => { if (focus) document.querySelector(`.tabs ${focus}`)?.focus(); });
+});
+const pick = e => { const w = e.target.closest?.('.wheel'); if (!w) return; const g = e.type === 'mouseout' || e.type === 'focusout' ? null : e.target.closest('[data-ing]')?.dataset.ing ?? null;
+  w.classList.toggle('dim', !!g); w.querySelectorAll('[data-ing]').forEach(x => x.classList.toggle('on', x.dataset.ing === g)); };
+for (const t of ['mouseover', 'mouseout', 'focusin', 'focusout']) document.addEventListener(t, pick);
+addEventListener('hashchange', async () => { if (!R) return; await draw(); const a = anchor() && document.getElementById(anchor());
+  if (a) { a.scrollIntoView({ block: 'center' }); flash(a); } else scrollTo(0, 0); });
+try { await ready; loadNames(data); await setLayers(on); { const a = anchor() && document.getElementById(anchor()); if (a) { a.scrollIntoView({ block: 'center' }); flash(a); } } document.body.dataset.ready = '1'; setTimeout(() => { document.body.dataset.hinted = '1'; }, 4000); }   // the corner lifts on the first page only
+catch (e) { $('view').textContent = `The recipe book could not start: ${e?.message ?? e}`; throw e; }
