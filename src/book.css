@@ -113,3 +113,8 @@
   .book .tabs .tip{display:none}
 }
 @media print{.book .tabs,.book .bsw,.book .ctl{display:none}.book .leaf{box-shadow:none;border:0}}
+/* The serving time: the reader's to set, so a field, set like the words around it with the clock's rule under it. */
+.book input.serving{font:inherit;color:var(--ink);background:none;border:0;border-bottom:1.5px solid var(--time);border-radius:0;padding:0 1px;margin:0;width:auto;height:1lh;box-sizing:border-box;line-height:inherit;vertical-align:bottom;font-variant-numeric:tabular-nums;cursor:pointer}
+.book input.serving:hover{background:color-mix(in srgb,var(--time) 10%,transparent)}
+.book input.serving:focus-visible{outline:2px solid var(--time);outline-offset:1px}
+.book input.serving::-webkit-calendar-picker-indicator{opacity:.55;margin-left:2px;cursor:pointer}

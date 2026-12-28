@@ -9,6 +9,7 @@ import { back } from './back.mjs';
 import { GRID, gridTable, showGrid, layered, site } from 'rb-starches';
 import { PAGES, ANCHOR } from './pages.mjs';
 import { stepText } from './text.mjs';
+import { clockFrom } from './clock.mjs';
 
 // The definitions: inline in the single-file page, else fetched from where the page names (a bundle's definitions/).
 const dataEl = document.getElementById('data');
@@ -25,7 +26,8 @@ const MARKS = {
   flow: '<path d="M4 21C6 9 15 7 22 8" fill="none" stroke="#A3283A" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/><path d="M24 8l-6-3v6z" fill="#A3283A"/>',
   plan: '<circle cx="8" cy="14" r="5.5" fill="none" stroke="#2A4FA2" stroke-width="1.75"/><path d="M14 14h7" stroke="#2A4FA2" stroke-width="2" stroke-linecap="round"/><path d="M26 14l-6-3.5v7z" fill="#2A4FA2"/>',
 };
-const serving = '14:00', base = about(data);
+const base = about(data);
+let serving, clock;   // the reader's serving time, from the state (below), and clock times counted back from it
 let R = null, on = new Set(), drawn = 0, hashDrawn = null;
 const folded = new Set();   // on the back: the nodegroups folded shut
 const leaf = () => { const [v, k] = location.hash.slice(1).split('/'); return v === 'book' ? k || null : null; };
@@ -33,7 +35,6 @@ const over = () => location.hash.slice(1).split('/')[2] === 'over';
 // A page's own anchor: #book/equipment/oven, #book/shopping/carrot, #book/timeline/glaze-ham: the entry, on its page.
 const anchor = () => { const [v, k, a] = location.hash.slice(1).split('/'); return v === 'book' && a && a !== 'over' ? `${ANCHOR[k] ?? 'x'}-${a}` : null; };
 const flash = el => { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); };
-const clock = ticks => { const [h, m] = serving.split(':').map(Number), t = ((h * 60 + m + ticks / 60) % 1440 + 1440) % 1440; return `${String(t / 60 | 0).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
 
 // A page, drawn for the records and the address: a dish's by its components (view/DishPage.svelte), the rest as
 // strings; the back of any page as Starches' tree grid, or (built without Starches) our table.
@@ -44,7 +45,10 @@ async function draw() {
     const grid = over() && GRID ? await gridTable(c, backOf(c)) : null;
     const h = over() ? backPage(c, grid ? '<div class="grid"><rb-backtree></rb-backtree></div>' : await back(c, backOf(c))) : book(c);
     if (mine !== drawn) return;
+    // The serving field the reader is typing in stays, moved into the new page, so its focus and caret do too.
+    const typing = document.activeElement?.matches?.('[data-serving]') ? document.activeElement : null;
     hideDish(); $('view').innerHTML = h; fold();
+    if (typing) { $('view').querySelector('[data-serving]')?.replaceWith(typing); typing.focus(); }
     if (grid) await showGrid($('view').querySelector('rb-backtree'), c, grid);
   }
   document.title = k === 'sources' ? 'The original, line by line' : PAGES[k] ? `${PAGES[k]} · The recipe book` : k && R.dish[k] ? `${R.dish[k].dish_name} · The recipe book` : 'The recipe book';
@@ -78,13 +82,18 @@ document.addEventListener('click', e => {
 const pick = e => { const w = e.target.closest?.('.wheel'); if (!w) return; const g = e.type === 'mouseout' || e.type === 'focusout' ? null : e.target.closest('[data-ing]')?.dataset.ing ?? null;
   w.classList.toggle('dim', !!g); w.querySelectorAll('[data-ing]').forEach(x => x.classList.toggle('on', x.dataset.ing === g)); };
 for (const t of ['mouseover', 'mouseout', 'focusin', 'focusout']) document.addEventListener(t, pick);
+// Setting the serving time: any page's field, once the reader is done with it (Enter, or leaving it), not on each
+// change, which comes with each part typed (the hour, then the minutes) and would redraw the page between them.
+const serve = e => { if (e.target.matches?.('[data-serving]')) state?.setServing(e.target.value); };
+document.addEventListener('focusout', serve);
+document.addEventListener('keydown', e => { if (e.key === 'Enter') serve(e); });
 // Going to a page: to its anchor, if the address names one, else to its top.
 const arrive = () => { const a = anchor() && document.getElementById(anchor()); if (a) { a.scrollIntoView({ block: 'center' }); flash(a); } else if (hashDrawn !== null) scrollTo(0, 0); };
 try {
   await ready; loadNames(data);
   state = bookState(data, layered, site);
-  state.watch(async (records, hash) => {
-    R = records.R; on = records.on; await draw();
+  state.watch(async (records, hash, t) => {
+    R = records.R; on = records.on; serving = t; clock = clockFrom(t); await draw();
     if (hash !== hashDrawn) { arrive(); hashDrawn = hash; }
     if (!document.body.dataset.ready) { document.body.dataset.ready = '1'; setTimeout(() => { document.body.dataset.hinted = '1'; }, 4000); }   // the corner lifts on the first page only
   });

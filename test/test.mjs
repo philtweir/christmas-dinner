@@ -18,6 +18,7 @@ const starches = S && (() => { let p; return data => p ??= (() => { const keys =
   const pick = w => Object.fromEntries(keys.map(k => [k, data.layers[k][w]]));
   return S.createLayeredRecords(A, S.inlineLayeredSource({ layers: keys.map((key, stack) => ({ key, stack })), graphs: pick('graphs'), resources: pick('resources') }), { nameOf: id => data.keys[id]?.split('/')[1] }); })(); })();
 import { ANCHOR } from '../src/pages.mjs';
+import { clockFrom, isTime } from '../src/clock.mjs';
 import { stepText } from '../src/text.mjs';
 const fail = m => { console.error(m); process.exit(1); };
 const r = check(load());
@@ -55,6 +56,12 @@ for (let m = 0; m < 1 << L.length; m++) {
     for (const s of Object.values(R.step).filter(s => base.stage[s.stage])) if ((tl.match(/class="ev[ "]/g) ?? []).length < 1) fail(`${[...on]}: the timeline misses ${s.key}`);
     if ((tl.match(/class="ev[ "]/g) ?? []).length !== Object.values(R.step).filter(s => base.stage[s.stage]).length) fail(`${[...on]}: the timeline has the wrong number of steps`);
     if (on.has('food') && Object.values(R.step).some(s => s.dishes.length && s.uses.length) && Object.keys(R.dish).length && !/<ul class="buy">/.test(shop)) fail(`${[...on]}: no shopping list with the dietitian on`); }
+  // The serving time is the reader's: with the clock on, the timeline and each dish with steps carry its field,
+  // holding the time given, and every clock time counts back from it.
+  if (on.has('time')) { const c1 = { ...base, R, on, serving: '18:30', clock: clockFrom('18:30'), text: s => stepText(R, s), marks }, tl = book({ ...c1, leaf: 'timeline' });
+    if (/class="ev[ "]/.test(tl) && (!tl.includes('data-serving value="18:30"') || !tl.includes('>serve 18:30</text>'))) fail(`${[...on]}: the timeline doesn't show serving at 18:30`);
+    if (/class="ev[ "]/.test(tl)) for (const s of Object.values(R.step).filter(s => s.at && base.stage[s.stage])) if (!tl.includes(clockFrom('18:30')(s.at.ticks))) fail(`${[...on]}: ${s.key} not at ${clockFrom('18:30')(s.at.ticks)}`);
+    if (on.size === stackOf(data).length) for (const d of Object.keys(R.dish)) { const h = draw({ ...c1, leaf: d }); if (/<dl class="when">/.test(h) && !/<input[^>]*data-serving[^>]*value="18:30"/.test(h)) fail(`${[...on]}: ${d} has no serving field`); } }
   // One Layer record for each layer that is on, and every source entry linked to one of them.
   if (Object.keys(R.layer).sort().join() !== [...on].sort().join()) fail(`${[...on]}: Layer records ${Object.keys(R.layer)}`);
   // The spans Alizarin's Aggregate wrote on the planner's and the scales' Layer records: the corpus's own counts,
@@ -114,4 +121,7 @@ for (const [m, g] of Object.entries(data.layers.base.graphs)) if (g.nodes.length
     const w = A.graphManager.graphs.get(A.graphManager.registerLayeredGraph(asG(data.layers.base.graphs[m]), [...['original', 'time'].filter(l => data.layers[l].graphs[m]).map(l => asG(data.layers[l].graphs[m])), ...on ? [asG(data.layers.recipe.graphs[m])] : []], true));
     const root = [].concat(w.getNodeObjectFromAlias(m).ontologyClass), p = w.getNodeObjectFromAlias(a).parentProperty;
     if (root.includes(`https://schema.org/${cls}`) !== on || (p === `https://schema.org/${prop}`) !== on) fail(`${m}.${a} with the recipe layer ${on ? 'on' : 'off'}: ${root} via ${p}`); } }
+{ const k = clockFrom('14:00'), late = clockFrom('00:10');
+  for (const [got, want] of [[k(0), '14:00'], [k(-1200), '13:40'], [k(-2 * 86400 - 300), '13:55'], [late(-1200), '23:50'], [clockFrom('23:50')(1200), '00:10']]) if (got !== want) fail(`clock: ${got}, not ${want}`);
+  if (!isTime('09:05') || isTime('24:00') || isTime('9:05') || isTime(null)) fail('isTime'); }
 console.log(`recipe book ok: corpus holds all ${r.words} words of the original; ${pages} pages under ${1 << L.length} layer combinations, ${links} links between them landing; ${backs} backs of pages${starchesBacks ? `, ${starchesBacks} of them laid out by Starches as by the plain table` : ''}${starchesFronts ? `; under all ${starchesFronts} combinations Starches composes the records as we do` : ''}; schema.org's terms with the recipe layer, the local ones without`);

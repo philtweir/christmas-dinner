@@ -4,6 +4,7 @@
 import { steps, name, list, lower, shopping, unlisted, ifNeeded } from './reason.mjs';
 import { esc } from './esc.mjs';
 import { tabs, colophon, provenance, notesSection, L, page, cap, dur } from './book.mjs';
+import { servingField } from './clock.mjs';
 
 export const PAGES = { timeline: 'The timeline', equipment: 'Equipment', shopping: 'The shopping list' };
 // Each page's entries can be linked to: #book/<page>/<slug> goes to the element with id <ANCHOR>-<slug>.
@@ -38,14 +39,14 @@ function lastHour(c, ss) {
   const ticks = []; for (let t = lo; t <= 0; t += 300) ticks.push(t);
   const svg = `<svg viewBox="0 0 ${W} ${y + 4}" role="img" aria-label="The last ${dur(-lo)} before serving: when each appliance is in use">
     ${ticks.map(t => `<line class="tk${t % 900 ? '' : ' q'}" x1="${x(t).toFixed(1)}" y1="22" x2="${x(t).toFixed(1)}" y2="${y - 6}"/>${t % 900 ? '' : `<text class="tl" x="${x(t).toFixed(1)}" y="14" text-anchor="middle">${t ? c.clock(t) : ''}</text>`}`).join('')}
-    <line class="srv" x1="${x(0)}" y1="18" x2="${x(0)}" y2="${y - 6}"/><text class="tl srv" x="${x(0) + 4}" y="14">serve ${esc(c.serving)}</text>
+    <line class="srv" x1="${x(0)}" y1="18" x2="${x(0)}" y2="${y - 6}"/><text class="tl srv" x="${x(0) - 4}" y="14" text-anchor="end">serve ${esc(c.serving)}</text>
     ${lanes.map(l => `<text class="ln" x="0" y="${top[l] + 12}">${esc(l.toLowerCase())}</text><line class="lane" x1="${left}" y1="${top[l] - 6}" x2="${x(0)}" y2="${top[l] - 6}"/>`).join('')}
     ${rows.map(({ s, l, at, label }) => { const yy = top[l] + at * 19 + 8, x0 = x(s.at.ticks), x1 = s.at_latest ? x(s.at_latest.ticks) : s.duration ? x(s.at.ticks + s.duration.ticks) : x0, d = dishOf(R, s);
       return `<a href="#book/${esc(d)}"><title>${esc(`${stepName(s)}: ${c.stage[s.stage].label}, ${c.clock(s.at.ticks)}${s.at_latest ? `–${c.clock(s.at_latest.ticks)}` : ''}${s.holds_until === 'serve' ? ', then stays in until serving' : ''}`)}</title>
         ${s.holds_until === 'serve' ? `<line class="hold" x1="${x1.toFixed(1)}" y1="${yy}" x2="${x(0).toFixed(1)}" y2="${yy}"/>` : ''}${x1 > x0 ? `<line class="win" x1="${x0.toFixed(1)}" y1="${yy}" x2="${x1.toFixed(1)}" y2="${yy}"/>` : ''}<circle class="pt" cx="${x0.toFixed(1)}" cy="${yy}" r="3.6"/>
         <text class="lb" x="${(x0 + 7).toFixed(1)}" y="${yy - 5}">${esc(lower(label))}</text></a>`; }).join('')}</svg>`;
   return `<section class="hour" data-l="time${on.has('recipe') ? ' recipe' : ''}"><h2>The last ${esc(dur(-lo))}</h2><div class="scroll">${svg}</div>
-    <p class="legend">Clock times count back from serving at ${esc(c.serving)}, an example. A dot is when a step starts; a solid line, the window it may start in; a pale line, while it stays in until serving.${on.has('recipe') ? '' : ' Switch on what a recipe site knows to see it by appliance.'}</p></section>`;
+    <p class="legend">Clock times count back from serving at ${servingField(c.serving)}, which you can change. A dot is when a step starts; a solid line, the window it may start in; a pale line, while it stays in until serving.${on.has('recipe') ? '' : ' Switch on what a recipe site knows to see it by appliance.'}</p></section>`;
 }
 export function timelinePage(c) {
   const { R, on } = c, { pv, notes, note } = provenance(c), all = inOrder(c, steps(R));
