@@ -5,19 +5,20 @@
 // It also writes CHECKLIST.md: the readings still to confirm, and where each is used.
 import fs from 'node:fs';
 const DIR = new URL('../corpus/', import.meta.url);
-export const FILES = ['sources', 'readings', 'layers', 'base', 'plan', 'flow', 'time', 'kit', 'qty', 'food', 'ogs'];
+export const FILES = ['sources', 'readings', 'layers', 'base', 'plan', 'flow', 'time', 'kit', 'qty', 'food', 'ogs', 'images', 'pages'];
 export const load = () => Object.fromEntries(FILES.map(f => [f, JSON.parse(fs.readFileSync(new URL(`${f}.json`, DIR), 'utf8'))]));
 
 export const norm = s => String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9¾]/g, '');
 // One citation, as the page shows it: { kind, ref, quote?, text, by?, on? }
 export function resolver(C) {
   const G = Object.fromEntries(C.sources.original.map(p => [p.id, p])), D = Object.fromEntries(C.sources.step_doc.map(p => [p.id, p]));
-  const T = Object.fromEntries(C.sources.told.map(p => [p.id, p])), RD = Object.fromEntries(C.readings.readings.map(p => [p.id, p]));
+  const T = Object.fromEntries(C.sources.told.map(p => [p.id, p])), PH = Object.fromEntries((C.sources.photos ?? []).map(p => [p.id, p])), RD = Object.fromEntries(C.readings.readings.map(p => [p.id, p]));
   return cite => {
     const [ref, quote] = cite.split('|');
     if (G[ref]) { if (quote && !G[ref].text.includes(quote)) throw Error(`not in ${ref}: "${quote}"`); return { kind: 'written', ref, quote: quote ?? G[ref].text, text: G[ref].text }; }
-    if (D[ref]) { if (quote && !D[ref].text.includes(quote)) throw Error(`not in ${ref}: "${quote}"`); return { kind: D[ref].by ? 'corrected' : 'step-doc', ref, quote: quote ?? D[ref].text, text: D[ref].text, by: D[ref].by }; }
-    if (T[ref]) return { kind: 'told', ref, text: T[ref].text, by: T[ref].by, on: T[ref].on };
+    if (D[ref]) { if (quote && !D[ref].text.includes(quote)) throw Error(`not in ${ref}: "${quote}"`); return { kind: D[ref].corrected ? 'corrected' : 'step-doc', ref, quote: quote ?? D[ref].text, text: D[ref].text, by: D[ref].by }; }
+    if (T[ref]) return { kind: 'told', ref, text: T[ref].text, on: T[ref].on };
+    if (PH[ref]) return { kind: 'photo', ref, text: PH[ref].text, on: PH[ref].on };
     if (RD[ref]) return { kind: 'ours', ref, text: RD[ref].text, open: RD[ref].confirm && !RD[ref].confirmed };
     if (ref.startsWith('vocab:')) return { kind: 'vocab', ref, text: { foodon: 'FoodOn', usda: 'USDA FoodData Central', ogs: 'the Open Gastronomy Standard', wikidata: 'Wikidata' }[ref.slice(6)] ?? ref.slice(6) };
     if (ref.startsWith('rule:')) return { kind: 'computed', ref, text: RULES[ref.slice(5)] ?? ref.slice(5) };
@@ -37,6 +38,8 @@ export const RULES = {
   'components': 'A dish’s components are the ingredients its steps use and the dishes it is made from.',
   'component-method': 'A component’s cooking method is the last method applied to it, or to what is made from it, in the steps that use it; where a step makes several things, only those named after it carry it on.',
   'derivation': 'A dish comes from another by the step that makes it (a juice) or the step of its own that uses the other.',
+  'illustration': 'An engraving drawn by GPT Image in the manner of Mrs Beeton’s Book of Household Management (1861): from a photograph of the dish where there is one, else from the recipe’s own words alone; its paper then taken out, so the ink sits on the page.',
+  'page-items': 'A page goes through every record of the kinds it draws on: the timeline every step, in the order of the day; the equipment page every piece of equipment and every step, for when each is used; the shopping list every ingredient and every step, for the amounts.',
   'span': 'Folded by Alizarin’s Aggregate function when the book is built, over the layer’s own records: how many values it gives, in how many records, the least and the most.',
 };
 
@@ -84,6 +87,9 @@ export function check(C, { write = false } = {}) {
   for (const j of C.flow.juices) need(`juice ${j.key}`, j, []);
   for (const [k, r] of Object.entries(C.flow.dishes)) need(`flow dish ${k}`, r, []);
   for (const [k, r] of Object.entries(C.kit.equipment)) need(`kit ${k}`, r, []);
+  for (const [k, r] of Object.entries(C.pages.pages)) { need(`page ${k}`, r, []); for (const [, m, x] of r.text.matchAll(/\[\[(\w+)\/([\w-]+)\]\]/g)) if (!(m === 'dish' ? C.base.dishes : m === 'equipment' ? C.base.equipment : m === 'step' ? C.base.steps : []).some(d => d.key === x)) bad.push(`page ${k}: no ${m}/${x}`); }
+  for (const [k, r] of [...Object.entries(C.images.dishes), ...Object.entries(C.images.pages ?? {})]) { if (!C.base.dishes.some(d => d.key === k) && !C.pages.pages[k]) bad.push(`image ${k}: no such dish or page`); need(`image ${k}`, r, []);
+    if (!(r['@from']?.['*'] ?? []).includes('rule:illustration')) bad.push(`image ${k}: doesn't say how it was drawn (rule:illustration)`); }
   // 4. The actions quote their step, and take only what is there.
   const text = s => s.text.replace(/\[\[([^\]]+)\]\]/g, (_, k) => label[k.split('/')[1]]).toLowerCase();
   const order = Object.fromEntries(C.base.stages.map(s => [s.key, s.order])), made = new Set();
@@ -125,7 +131,7 @@ ${groups.map(g => `### ${g}\n\n${open.filter(r => r.group === g).map(r => `- [ ]
 
 These are held, and cited where they are used. Please confirm each, and who said it.
 
-${doc.map(d => `- [ ] **${d.id}** (${d.by ? `${d.by}’s edit, by the doc’s edit ids` : 'author not recorded'}): “${d.text}”${where(d.id)}`).join('\n')}
+${doc.map(d => `- [ ] **${d.id}** (${d.corrected ? 'a correction, by the doc’s edit ids' : 'not yet confirmed'}): “${d.text}”${where(d.id)}`).join('\n')}
 
 ## Still to look up
 
@@ -133,7 +139,7 @@ ${Object.entries(C.kit.equipment).filter(([, e]) => !e.wikidata).map(([k]) => `-
 
 ## Confirmed
 
-${C.sources.told.map(t => `- [x] **${t.id}** (${t.by}, ${t.on}): ${t.text}`).join('\n')}
+${C.sources.told.map(t => `- [x] **${t.id}** (${t.on}): ${t.text}`).join('\n')}
 ${C.readings.readings.filter(r => r.confirmed).map(r => `- [x] **${r.id}** (${r.confirmed}): ${r.text}`).join('\n')}
 
 ## Ours, recorded, not asked

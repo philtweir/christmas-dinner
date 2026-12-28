@@ -1,0 +1,52 @@
+{
+  "_about": "The book’s pages beyond the dishes, as records of their own (schema.org’s WebPage): each one’s title, its words as linked text (a [[model/key]] names a record it refers to), and the records it goes through (`items`: every record of those models, in order), which the page draws its entries from. Their pictures are in images.json `pages`.",
+  "pages": {
+    "timeline": {
+      "title": "The timeline",
+      "text": "The whole meal in order, from the first step, for the [[dish/ham]], two days before, to serving. Each step links to its dish.",
+      "items": [
+        "step"
+      ],
+      "@from": {
+        "*": [
+          "r-pages"
+        ],
+        "items": [
+          "rule:page-items"
+        ]
+      }
+    },
+    "equipment": {
+      "title": "Equipment",
+      "text": "The table shows when each is in use; below, what each one is and what it does.",
+      "items": [
+        "equipment",
+        "step"
+      ],
+      "@from": {
+        "*": [
+          "r-pages"
+        ],
+        "items": [
+          "rule:page-items"
+        ]
+      }
+    },
+    "shopping": {
+      "title": "The shopping list",
+      "text": "Amounts are added up across every step that gives one.",
+      "items": [
+        "ingredient",
+        "step"
+      ],
+      "@from": {
+        "*": [
+          "r-pages"
+        ],
+        "items": [
+          "rule:page-items"
+        ]
+      }
+    }
+  }
+}

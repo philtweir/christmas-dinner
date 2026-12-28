@@ -1,10 +1,10 @@
 // The recipe book, from the corpus: a contents page, a page per dish, and a page that walks the
 // original line by line. Each layer appears as a book convention, and only when it is on. Every value
-// on a page carries where it came from (hover it): written in the original, corrected by Phil, told
+// on a page carries where it came from (hover it): written in the original, corrected, told
 // since, read by us, worked out, or from a vocabulary. Readings still to confirm get a numbered note.
 // A dish's page is drawn by components (view/DishPage.svelte, from select/dish.mjs); the rest, here, as strings.
 import { steps, name, list, lower, start, shopping } from './reason.mjs';
-import { PAGES, timelinePage, equipmentPage, shoppingPage, backOfPage } from './pages.mjs';
+import { PAGES, timelinePage, equipmentPage, shoppingPage, backOfPage, toBuy } from './pages.mjs';
 import { symbol } from './back.mjs';
 import { esc } from './esc.mjs';
 import { notebook, NOTE_KINDS, NOTES_LEGEND } from './select/known.mjs';
@@ -21,12 +21,12 @@ export const dur = t => { const m = Math.round(t / 60), h = Math.floor(m / 60); 
 
 // ---- Where things come from ---------------------------------------------------------------------------
 // A value wrapped with its sources (select/known.mjs): a tooltip always, a mark and a note when it goes beyond the words.
-const wrap = (k, html) => !k ? html : `<span class="pv k-${k.kind}${k.open ? ' open' : ''}" title="${esc(k.title)}" tabindex="0">${html}</span>${k.sups.map(s => `<sup class="r ${s.kind}">${s.n}</sup>`).join('<sup class="r">,</sup>')}`;
+export const wrap = (k, html) => !k ? html : `<span class="pv k-${k.kind}${k.open ? ' open' : ''}" title="${esc(k.title)}" tabindex="0">${html}</span>${k.sups.map(s => `<sup class="r ${s.kind}">${s.n}</sup>`).join('<sup class="r">,</sup>')}`;
 export function provenance(c) {
   const { known, notes } = notebook(c);
   return { pv: (rec, field, html, srcs) => wrap(known(rec, field, srcs), html), notes };
 }
-const noteHtml = s => s.told != null ? `${esc(s.told)} <i>(${esc(s.by)}, ${esc(s.on)})</i>` : s.reading != null ? `${esc(s.reading)} <i>(${esc(s.ref)})</i>` : `“${esc(s.quote)}” <i>(${s.who})</i>`;
+const noteHtml = s => s.told != null ? `${esc(s.told)} <i>(${esc(s.on)})</i>` : s.reading != null ? `${esc(s.reading)} <i>(${esc(s.ref)})</i>` : `“${esc(s.quote)}” <i>(${s.who})</i>`;
 
 export function tabs(c) {
   return `<nav class="tabs" aria-label="Layers"><ul>${c.TABS.map(([k, plain, what]) => `<li><button type="button" data-toggle="${k}" aria-pressed="${c.on.has(k)}" aria-label="${plain}: ${what}"><svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true">${c.marks[k]}</svg></button><span class="tip" aria-hidden="true"><b>${plain}</b> <i>${what}</i></span></li>`).join('')}</ul></nav>`;
@@ -38,10 +38,11 @@ const SPAN = { actions: (n, x) => [`${n} actions`, `at most ${x.max} in one step
 const spans = (c, k) => (c.R.layer[k]?.spans ?? []).filter(s => s.span_summary && SPAN[s.span_of]).map(s => {
   const [shown, more] = SPAN[s.span_of](s.span_summary.count, s.span_summary), how = sourcesOf(c.R.layer[k], 'span_summary')[0]?.quote;   // the Layer record says how
   return ` <span class="span pv k-computed" title="${esc(`Worked out: ${how}${more ? ` Here, ${more}.` : ''}`)}">${shown}, in ${s.span_records} steps</span>`; }).join('');
-export function colophon(c) {
-  return `<footer class="colo"><p>Every piece of this page comes from one of nine layers: the family’s own lines, the recipe as we wrote it out, and seven more. Switch one off and its piece goes; switch them all off and the page is empty, because underneath there are only the shapes of the records. Hover anything to see where it came from: the original’s own words, Phil’s corrections and what they have told us since, our readings, or what is worked out from them.</p>
+// A picture's credit at the foot, and what it was drawn from (html, its sources on hover): the picture itself has no caption.
+export function colophon(c, credit, from) {
+  return `<footer class="colo">${credit ? `<p class="credit">The picture at the head of this page: ${esc(credit[0].toLowerCase() + credit.slice(1))}${from ? `, ${from}` : ''}.</p>` : ''}<p>Every piece of this page comes from one of ten layers: the original’s own lines, the recipe as we wrote it out, and eight more. Switch one off and its piece goes; switch them all off and the page is empty, because underneath there are only the shapes of the records. Hover anything to see where it came from: the original’s own words, the corrections and what we have been told since, our readings, or what is worked out from them.</p>
     <ul class="bsw">${c.TABS.map(([k, plain, what]) => `<li><button type="button" data-toggle="${k}" aria-pressed="${c.on.has(k)}"><svg viewBox="0 0 28 28" width="20" height="20" aria-hidden="true">${c.marks[k]}</svg><span><span class="nm">${plain}</span> <span class="what">${what}</span>${spans(c, k)}</span></button></li>`).join('')}</ul>
-    <div class="ctl"><button class="lnk" data-all="1">All on</button><button class="lnk" data-only="original">Only the family’s lines</button><button class="lnk" data-all="">All off</button><a class="lnk" href="#book/sources">The original, line by line</a>${Object.entries(PAGES).map(([k, t]) => `<a class="lnk" href="#book/${k}">${t}</a>`).join('')}</div></footer>`;
+    <div class="ctl"><button class="lnk" data-all="1">All on</button><button class="lnk" data-only="original">Only the original’s lines</button><button class="lnk" data-all="">All off</button><a class="lnk" href="#book/sources">The original, line by line</a>${Object.entries(PAGES).filter(([k]) => c.R?.page?.[k]).map(([k, t]) => `<a class="lnk" href="#book/${k}">${t}</a>`).join('')}</div></footer>`;
 }
 
 // ---- Contents -----------------------------------------------------------------------------------------
@@ -51,11 +52,11 @@ function contents(c) {
   const groups = [...new Set(ds.sort((a, b) => ORDER.indexOf(a.family) - ORDER.indexOf(b.family)).map(group))];
   const row = d => { const s = start(R, d.key); return `<li><a href="#book/${esc(d.key)}">${esc(d.dish_name)}</a><span class="dots"></span><span class="pg">${s ? esc(c.stage[s.stage].label) : 'no steps of its own'}${on.has('time') && s?.at ? L('time', `, ${c.clock(s.at.ticks)}`) : ''}</span>${d.optional ? '<small> if wanted</small>' : ''}</li>`; };
   const cov = coverage(c);
-  if (!ds.length) return `<div class="book">${tabs(c)}<article class="leaf contents"><header class="rhead"><span>Christmas dinner</span><span>Contents</span></header><h1 class="title">The dinner</h1><p class="head">Nothing here: no layer that is on has the dishes. Switch on what the family wrote, what a recipe site knows, what a dietitian knows or what a menu knows to fill the book.</p>${colophon(c)}</article></div>`;
+  if (!ds.length) return `<div class="book">${tabs(c)}<article class="leaf contents"><header class="rhead"><span>Christmas dinner</span><span>Contents</span></header><h1 class="title">The dinner</h1><p class="head">Nothing here: no layer that is on has the dishes. Switch on what the original says, what a recipe site knows, what a dietitian knows or what a menu knows to fill the book.</p>${colophon(c)}</article></div>`;
   return `<div class="book">${tabs(c)}<article class="leaf contents">
     <header class="rhead"><span>Christmas dinner</span><span>${on.has('ogs') ? L('ogs', 'Courses') : 'Contents'}</span></header>
     <h1 class="title">The dinner</h1>
-    <p class="head">${ds.length} dishes, each on its own page${on.has('original') ? ', in the family’s words' : on.has('recipe') ? ', as the recipe writes them out' : on.has('plan') ? ', as the planner breaks them down' : ''}. ${on.has('time') ? L('time', `Times are counted back from serving, shown here for dinner at ${esc(c.serving)} (an example: the recipe fixes no time).`) : 'Switch on the clock to count the times back from serving.'}</p>
+    <p class="head">${ds.length} dishes, each on its own page${on.has('original') ? ', in the original’s words' : on.has('recipe') ? ', as the recipe writes them out' : on.has('plan') ? ', as the planner breaks them down' : ''}. ${on.has('time') ? L('time', `Times are counted back from serving, shown here for dinner at ${esc(c.serving)} (an example: the recipe fixes no time).`) : 'Switch on the clock to count the times back from serving.'}</p>
     <div class="toc">${groups.map(g => `<section><h2>${esc(cap(g))}</h2><ol>${ds.filter(d => group(d) === g).map(row).join('')}</ol></section>`).join('')}${more(c)}</div>
     <p class="cov"><a href="#book/sources">The original, line by line</a>: ${cov.held} of its ${cov.words} words are held by the records these layers give${cov.held < cov.words ? '; switch layers on to hold the rest' : ''}. ${c.open.length} readings of ours are still to confirm.</p>
     ${colophon(c)}</article></div>`;
@@ -64,8 +65,9 @@ function contents(c) {
 // The book's other pages, and what each holds with these layers.
 function more(c) {
   const { R, on } = c, first = steps(R).filter(s => c.stage[s.stage]).sort((a, b) => c.stage[a.stage].order - c.stage[b.stage].order)[0], n = Object.keys(R.equipment).length;
-  const what = { timeline: first ? `from ${lower(c.stage[first.stage].label)}` : 'needs the steps', equipment: n ? `${n} things` : 'needs the kitchen', shopping: on.has('food') ? `${shopping(R).filter(i => i.dishes.some(d => R.dish[d])).length} to buy` : 'needs a dietitian' };
-  return `<section class="also"><h2>Also in this book</h2><ol>${Object.entries(PAGES).map(([k, t]) => `<li><a href="#book/${k}">${t}</a><span class="dots"></span><span class="pg">${esc(what[k])}</span></li>`).join('')}</ol></section>`;
+  const what = { timeline: first ? `from ${lower(c.stage[first.stage].label)}` : 'needs the steps', equipment: n ? `${n} things` : 'needs the kitchen', shopping: on.has('food') ? `${toBuy(R).filter(i => i.dishes.some(d => R.dish[d])).length} to buy` : 'needs a dietitian' };
+  if (!R.page || !Object.keys(R.page).length) return `<section class="also"><h2>Also in this book</h2><p class="legend">The timeline, the equipment and the shopping list are in what the book’s pages hold; switch it on.</p></section>`;
+  return `<section class="also"><h2>Also in this book</h2><ol>${Object.entries(PAGES).filter(([k]) => R.page[k]).map(([k, t]) => `<li><a href="#book/${k}">${t}</a><span class="dots"></span><span class="pg">${esc(what[k])}</span></li>`).join('')}</ol></section>`;
 }
 
 // The notes at the foot of a page: the numbered marks its values carry, by kind, and what was never recorded.
@@ -106,11 +108,11 @@ function sourcesPage(c) {
   return `<div class="book">${tabs(c)}<article class="leaf sources">
     <header class="rhead"><span>Christmas dinner</span><a href="#book">Contents</a><span>Sources</span></header>
     <h1 class="title">The original, line by line</h1>
-    <p class="head">The family’s Google Doc, exactly as written. Every marked word is held by a record in the layers switched on; hover it to see which. ${cov.held === cov.words ? `All ${cov.words} words are held.` : `${cov.held} of ${cov.words} words are held; the dashed ones need a layer that is off.`}</p>
+    <p class="head">The original Google Doc, exactly as written. Every marked word is held by a record in the layers switched on; hover it to see which. ${cov.held === cov.words ? `All ${cov.words} words are held.` : `${cov.held} of ${cov.words} words are held; the dashed ones need a layer that is off.`}</p>
     <div class="lines">${G.map(p => p.kind === 'h' ? `<h2>${verbatim(p, (cov.by.get(p.id) ?? []).map(([q, r]) => [q, who(r)]), x => x)}</h2>` : `<p class="${p.kind}">${verbatim(p, (cov.by.get(p.id) ?? []).map(([q, r]) => [q, who(r)]), x => x)}</p>`).join('')}</div>
     <section class="beyond"><h2>Beyond the original</h2>
-      <h3>Told by Phil since</h3><ul>${c.sources.told.map(t => `<li>${esc(t.text)} <i>(${esc(t.on)})</i>${links(uses(t.id))}</li>`).join('')}</ul>
-      <h3>From the step-by-step doc</h3><ul>${c.sources.step_doc.map(d => `<li>“${esc(d.text)}” <i>(${d.by ? `${esc(d.by)}’s edit` : 'author not recorded: to confirm'})</i>${links(uses(d.id))}</li>`).join('')}</ul>
+      <h3>Told since</h3><ul>${c.sources.told.map(t => `<li>${esc(t.text)} <i>(${esc(t.on)})</i>${links(uses(t.id))}</li>`).join('')}</ul>
+      <h3>From the step-by-step doc</h3><ul>${c.sources.step_doc.map(d => `<li>“${esc(d.text)}” <i>(${d.corrected ? 'a correction' : 'not yet confirmed'})</i>${links(uses(d.id))}</li>`).join('')}</ul>
       <h3>Our readings, to confirm</h3><ol class="check">${c.open.map(r => `<li><b>${esc(r.id)}</b> ${esc(r.text)}${links(uses(r.id))}</li>`).join('')}</ol>
       <p class="legend">The same list, with where each is used, is <code>corpus/CHECKLIST.md</code>.</p></section>
     ${colophon(c)}</article></div>`;
@@ -130,7 +132,7 @@ export function book(c) {
 export function backOf(c) {
   if (PAGES[c.leaf]) return backOfPage(c, c.leaf);
   const { R } = c, k = c.leaf && R.dish[c.leaf]?.book ? c.leaf : null, at = s => c.stage[s.stage]?.order ?? 0;
-  if (!k) return [...Object.values(R.dish).filter(d => d.book).map(d => ['dish', d.key, d.dish_name]), ...Object.values(R.layer).sort((a, b) => a.layer_stack - b.layer_stack).map(l => ['layer', l.key, cap(l.layer_name)])];   // the dishes, then the layers they come from
+  if (!k) return [...Object.values(R.dish).filter(d => d.book).map(d => ['dish', d.key, d.dish_name]), ...Object.values(R.layer).sort((a, b) => a.layer_stack - b.layer_stack).map(l => ['layer', l.key, cap(l.layer_name)]), ...Object.values(R.page ?? {}).map(p => ['page', p.key, p.page_name])];   // the dishes, the layers they come from, then the book's other pages
   const own = Object.values(R.step).filter(s => s.dishes.includes(k)).sort((a, b) => at(a) - at(b)), uniq = xs => [...new Set(xs)];
   return [['dish', k, R.dish[k].dish_name], ...own.map(s => ['step', s.key, cap(s.key.replaceAll('-', ' '))]),
     ...uniq(own.flatMap(s => [...s.equipment, ...s.equipment_alt])).map(q => ['equipment', q, cap(R.equipment[q]?.equipment_name ?? q)]),

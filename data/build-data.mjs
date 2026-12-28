@@ -13,6 +13,7 @@ const req = createRequire(import.meta.url);
 const napi = req('@alizarin/napi');
 req('@alizarin/linked-text-napi/registration.js').register(napi);
 req('@alizarin/datetime-napi/registration.js').register(napi);
+req('@alizarin/filelist-napi/registration.js').register(napi);
 
 const C = load();
 const problems = check(C).bad;
@@ -30,8 +31,8 @@ const CAT = C.ogs.categories.via_foodon;
 for (const r of [...CAT.flatMap(([, rs]) => rs), ...Object.values(ROOTS).flat()]) if (!VOCAB[r]) { const l = Object.values(VOCAB).find(v => v.under?.[r])?.under[r]; if (!l) throw Error(`FoodOn has no ${r} above our classes`); VOCAB[r] = { label: l.replace(/ \((eurofir|efsa foodex2|us cfr|gs1 gpc)\)$/, ''), under: {} }; }
 
 // ---- Models ---------------------------------------------------------------------------------------------
-const G = { dish: 'd1600000-0000-4000-8000-000000000001', step: 'd1600000-0000-4000-8000-000000000002', equipment: 'd1600000-0000-4000-8000-000000000003', ingredient: 'd1600000-0000-4000-8000-000000000004', layer: 'd1600000-0000-4000-8000-000000000005' };
-const LAYERS = ['base', 'plan', 'flow', 'time', 'kit', 'food', 'qty', 'ogs', 'recipe', 'original'];
+const G = { dish: 'd1600000-0000-4000-8000-000000000001', step: 'd1600000-0000-4000-8000-000000000002', equipment: 'd1600000-0000-4000-8000-000000000003', ingredient: 'd1600000-0000-4000-8000-000000000004', layer: 'd1600000-0000-4000-8000-000000000005', page: 'd1600000-0000-4000-8000-000000000006' };
+const LAYERS = ['base', 'plan', 'flow', 'time', 'kit', 'food', 'qty', 'ogs', 'recipe', 'original', 'pages'];
 const NS = Object.fromEntries(LAYERS.map((k, i) => [k, `bbbbbbbb-0000-4000-8000-${String(i + 1).padStart(12, '0')}`]));
 const X = { p: 'http://purl.org/net/p-plan#', prov: 'http://www.w3.org/ns/prov#', time: 'http://www.w3.org/2006/time#', kit: 'https://example.org/kit#', qudt: 'http://qudt.org/schema/qudt/', ex: 'https://example.org/recipe-book#', rdf: 'http://www.w3.org/1999/02/22-rdf-syntax-ns#', rdfs: 'http://www.w3.org/2000/01/rdf-schema#', dcat: 'http://www.w3.org/ns/dcat#', dct: 'http://purl.org/dc/terms/', schema: 'https://schema.org/' };
 const S = n => X.schema + n;
@@ -70,7 +71,7 @@ const overlay = (graph, layer, nodes) => unwrap(plain(napi.applyMutationsFromJso
 // ontology gives. A node two layers both need (a step's dishes and stage; the instruction the clock and the
 // kitchen fill in) gets the same id in each, as Alizarin derives ids from aliases; where both are on, the
 // topmost layer's property wins and the classes join.
-const base = { dish: create('dish', e('Dish'), []), equipment: create('equipment', e('Place'), []), ingredient: create('ingredient', e('Ingredient'), []), step: create('step', e('Step'), []), layer: create('layer', X.dcat + 'Dataset', []) };
+const base = { dish: create('dish', e('Dish'), []), equipment: create('equipment', e('Place'), []), ingredient: create('ingredient', e('Ingredient'), []), step: create('step', e('Step'), []), layer: create('layer', X.dcat + 'Dataset', []), page: create('page', S('WebPage'), []) };
 // A Layer: the same nodes in every layer, so each layer's one Layer record composes like any other.
 const layerNodes = [add('layer', 'layer_name', 'string', X.dct + 'title', e('Text')), add('layer', 'layer_knows', 'string', X.dct + 'description', e('Text')),
   add('layer', 'layer_stack', 'number', e('stackOrder'), e('Value')), add('layer', 'layer_tab', 'number', e('tabOrder'), e('Value')),
@@ -83,11 +84,12 @@ const layerNodes = [add('layer', 'layer_name', 'string', X.dct + 'title', e('Tex
 // A note a layer adds, linked to the Layer that added it: the dishes whose ingredients the original never names.
 const unlisted = () => [add('dish', 'unlisted', 'semantic', e('unlisted'), e('Note'), null, 'n'), under('unlisted', 'unlisted_note', 'string', X.rdfs + 'comment', e('Text')),
   link('unlisted', 'unlisted_by', X.prov + 'wasAttributedTo', X.dcat + 'Dataset', 'layer', false)];
+const picture = (m, prop) => add(m, 'image', 'file-list', prop, S('ImageObject'), { maxFiles: 1, imagesOnly: true, activateMax: true });
 const name = (m, prop = e('name'), cls = e('Name')) => add(m, `${m}_name`, 'string', prop, cls);
 const dishes = (prop, cls) => link('step', 'dishes', prop, cls, 'dish');
 const stage = () => add('step', 'stage', 'string', e('stage'), e('Stage'));
 const instruction = (prop, cls) => add('step', 'instruction', 'linked-text', prop, cls, { models: G });
-// The original: what the family wrote, in local terms. Names; each step's dishes, its stage of the day and
+// The original: what was written, in local terms. Names; each step's dishes, its stage of the day and
 // the words it comes from (the original's, or the step-by-step doc's), verbatim, with their emphasis.
 const original = {
   dish: [name('dish'), add('dish', 'optional', 'boolean', e('onlyIfWanted'), e('Flag'), { trueLabel: { en: 'only if wanted' }, falseLabel: { en: 'always' } })],
@@ -109,7 +111,9 @@ const recipe = {
     // How schema.org structures a recipe: its instructions in sections, a stage of the day each, the steps in each; and its ingredients.
     add('dish', 'sections', 'semantic', S('recipeInstructions'), S('HowToSection'), null, 'n'), under('sections', 'section_stage', 'string', S('name'), S('Text')),
     link('sections', 'section_steps', S('itemListElement'), S('HowToStep'), 'step', false),
-    link('dish', 'supplies', S('recipeIngredient'), S('HowToSupply'), 'ingredient')],
+    link('dish', 'supplies', S('recipeIngredient'), S('HowToSupply'), 'ingredient'),
+    // Its picture: an engraving (corpus/images.json), a file list holding one image, as Arches' file-list node takes it.
+    picture('dish', S('image'))],
   equipment: [as('equipment', S('HowToTool')), name('equipment', S('name'), S('Text')), add('equipment', 'called', 'string', S('alternateName'), S('Text'))],
   ingredient: [as('ingredient', S('HowToSupply')), name('ingredient', S('name'), S('Text'))],
   step: [as('step', S('HowToStep')), instruction(S('text'), S('Text')), add('instruction', 'instruction_rendered', 'string', e('rendered'), S('Text')),
@@ -117,11 +121,17 @@ const recipe = {
     link('step', 'equipment', S('tool'), S('HowToTool'), 'equipment'), link('equipment', 'equipment_alt', e('orInstead'), S('HowToTool'), 'equipment', false),
     add('step', 'note', 'string', S('itemListElement'), S('HowToTip'))],
 };
+// The book's pages beyond the dishes (corpus/pages.json): schema.org's WebPage, with its name, its words (linked text,
+// naming the records they refer to), its picture, and the list of records it goes through, which the page loops over.
+const pages = { page: [name('page', S('name'), S('Text')), add('page', 'page_text', 'linked-text', S('text'), S('Text'), { models: G }), add('page_text', 'page_rendered', 'string', e('rendered'), S('Text')),
+  sem('page', 'page_list', S('mainEntity'), S('ItemList')), under('page_list', 'page_items', 'resource-instance-list', S('itemListElement'), S('Thing'), { graphs: ['step', 'equipment', 'ingredient'].map(m => ({ graphid: G[m], name: m })) }),
+  picture('page', S('primaryImageOfPage'))] };
 const seconds = { unit: 'second', display: 'friendly:verbose' }, at = { ...seconds, epochDefault: 'serving' };
 const models = {
   base,
   original: Object.fromEntries(Object.entries(original).map(([m, nodes]) => [m, overlay(base[m], 'original', nodes)])),
   recipe: Object.fromEntries(Object.entries(recipe).map(([m, nodes]) => [m, overlay(base[m], 'recipe', nodes)])),
+  pages: { page: overlay(base.page, 'pages', pages.page) },
   plan: { step: overlay(base.step, 'plan', [as('step', X.p + 'Step'), dishes(X.p + 'isStepOfPlan', X.p + 'Plan'), stage(), link('step', 'preceded_by', X.p + 'isPrecededBy', X.p + 'Step', 'step'), add('step', 'shares', 'string', e('shares'), e('Shared')),
     ...group('step', 'actions', e('hasSubStep'), X.p + 'Step', [['action_no', 'number', e('position')], ['phrase', 'string', e('inTheRecipe')], ['technique', 'string', e('technique')], ['takes', 'string', X.p + 'hasInputVar'], ['makes', 'string', X.p + 'hasOutputVar'], ['meanwhile', 'string', e('alongside')]])]) },
   flow: { dish: overlay(base.dish, 'flow', [name('dish'), link('dish', 'derived_from', X.prov + 'wasDerivedFrom', X.prov + 'Entity', 'dish'),
@@ -152,7 +162,7 @@ const models = {
     ingredient: overlay(base.ingredient, 'food', [sem('ingredient', 'food', e('isFood'), e('Food')),   // the food it is: an instance of its FoodOn class
       under('food', 'food_class', 'string', X.rdf + 'type', e('Class')), under('food', 'food_label', 'string', X.rdfs + 'label', e('Text')), under('food', 'food_kind', 'string', e('kind'), e('Text')),
       within('food', 'as_bought', e('asBought'), e('Product')), ...['brand', 'state', 'parts'].map(a => under('as_bought', a, 'string', e(a), e('Text'))),
-      within('food', 'matched', e('matchedBy'), X.prov + 'Activity'), under('matched', 'read', 'string', e('ourReading'), e('Text')), under('matched', 'told', 'string', e('toldBy'), e('Text'))]),
+      within('food', 'matched', e('matchedBy'), X.prov + 'Activity'), under('matched', 'read', 'string', e('ourReading'), e('Text')), under('matched', 'told', 'string', e('toldOn'), e('Text'))]),
     dish: overlay(base.dish, 'food', [add('dish', 'dish_class', 'string', X.rdf + 'type', e('Class')), ...unlisted(),
       sem('dish', 'survey', e('surveyMatch'), e('SurveyMatch')),   // its nearest food in USDA's survey, and that food's category
       under('survey', 'survey_food', 'string', e('surveyFood'), e('Food')), under('survey', 'survey_category', 'string', e('surveyCategory'), e('Class')), under('survey', 'survey_near', 'string', e('howNear'), e('Note'))]) },
@@ -182,16 +192,23 @@ models.recipe.step.functions_x_graphs = [{
   config: { provider: 'linked-text', mode: 'on_render', member_of: 'recipe', nodegroup: nodegroup(models.recipe.step, 'instruction_rendered'),
     sources: [nodegroup(models.recipe.step, 'instruction'), nodegroup(models.time.step, 'duration'), nodegroup(models.kit.step, 'setting')], nodes: { source: 'instruction', rendered: 'instruction_rendered' } } }];
 
+// A page's words are rendered with their links resolved, as a step's are: the pages layer declares it.
+models.pages.page.functions_x_graphs = [{
+  id: 'fxg-render-page', function_id: '60000000-0000-0000-0000-000000000002', graph_id: G.page,
+  config: { provider: 'linked-text', mode: 'on_render', member_of: 'pages', nodegroup: nodegroup(models.pages.page, 'page_rendered'),
+    sources: [nodegroup(models.pages.page, 'page_text')], nodes: { source: 'page_text', rendered: 'page_rendered' } } }];
+
 // ---- Records ----------------------------------------------------------------------------------------------
 // Records are written flat, field by field; the graph says where each sits, so they're nested here to match.
 function nest(graph, tree) {
   const id = Object.fromEntries(graph.nodes.map(n => [n.nodeid, n])), up = Object.fromEntries(graph.edges.map(e => [id[e.rangenode_id].alias, id[e.domainnode_id].alias]));
+  const files = new Set(graph.nodes.filter(n => n.datatype === 'file-list').map(n => n.alias));   // a file list's items are its value, not records
   const go = (o, at) => { const out = {};
     for (const [k, v] of Object.entries(o)) {
       const path = []; for (let p = up[k]; p && p !== at; p = up[p]) path.unshift(p);
       if (k !== '_' && !up[k]) throw Error(`${graph.name}: no node ${k}`);
       let into = out; for (const p of path) into = into[p] = into[p] == null ? {} : typeof into[p] === 'object' && !Array.isArray(into[p]) ? into[p] : { _: into[p] };   // a value with children: its own under _
-      const val = Array.isArray(v) && v.some(x => x && typeof x === 'object' && !x.resourceId) ? v.map(x => go(x, k)) : v && typeof v === 'object' && !Array.isArray(v) && !('_' in v) && k !== 'instruction' ? go(v, k) : v;
+      const val = files.has(k) ? v : Array.isArray(v) && v.some(x => x && typeof x === 'object' && !x.resourceId) ? v.map(x => go(x, k)) : v && typeof v === 'object' && !Array.isArray(v) && !('_' in v) && k !== 'instruction' ? go(v, k) : v;
       const had = into[k], obj = x => x && typeof x === 'object' && !Array.isArray(x);
       into[k] = !obj(had) ? val : obj(val) ? { ...had, ...val } : { ...had, _: val };   // children already placed: the value goes beside them
     }
@@ -204,11 +221,11 @@ const convert = (graph, layer, key, tree) => {
 };
 const D = C.base, used = Object.keys(C.food.ingredients);
 const ids = {};
-for (const [model, keys, f] of [['dish', [...D.dishes, ...C.flow.juices].map(d => d.key), 'dish_name'], ['equipment', D.equipment.map(q => q.key), 'equipment_name'], ['ingredient', used, 'ingredient_name'], ['step', D.steps.map(s => s.key), 'stage'], ['layer', C.layers.layers.map(l => l.key), 'layer_name']])
-  for (const key of keys) ids[`${model}/${key}`] = convert(models.original[model], 'base', key, { [f]: key }).resourceinstance.resourceinstanceid;
+for (const [model, keys, f] of [['dish', [...D.dishes, ...C.flow.juices].map(d => d.key), 'dish_name'], ['equipment', D.equipment.map(q => q.key), 'equipment_name'], ['ingredient', used, 'ingredient_name'], ['step', D.steps.map(s => s.key), 'stage'], ['layer', C.layers.layers.map(l => l.key), 'layer_name'], ['page', Object.keys(C.pages.pages), 'page_name']])
+  for (const key of keys) ids[`${model}/${key}`] = convert(models.original[model] ?? models.pages[model], 'base', key, { [f]: key }).resourceinstance.resourceinstanceid;
 const to = (model, keys) => keys.map(k => { const id = ids[`${model}/${k}`]; if (!id) throw Error(`no ${model}/${k}`); return { resourceId: id }; });
 const clean = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== '' && !(Array.isArray(v) && !v.length)));
-const layers = Object.fromEntries(Object.keys(models).map(k => [k, { graphs: models[k], resources: { dish: [], step: [], equipment: [], ingredient: [], layer: [] } }]));
+const layers = Object.fromEntries(Object.keys(models).map(k => [k, { graphs: models[k], resources: { dish: [], step: [], equipment: [], ingredient: [], layer: [], page: [] } }]));
 
 // The sources of a record's fields: `@from` if given, else the lines the value was found in.
 const LABEL = Object.fromEntries([...C.base.dishes, ...C.base.equipment, ...C.flow.juices].map(d => [d.key, d.label]));
@@ -254,7 +271,7 @@ for (const j of C.flow.juices) put('flow', 'dish', j.key, { dish_name: j.label, 
 
 // food
 const F = C.food.ingredients;
-for (const i of used) { const x = F[i], kind = kindOf(VOCAB, x.food_class), told = (x['@from']?.food_class ?? []).includes('t-food') ? 'Phil, 2026-12-26' : null;
+for (const i of used) { const x = F[i], kind = kindOf(VOCAB, x.food_class), told = (x['@from']?.food_class ?? []).includes('t-food') ? C.sources.told.find(t => t.id === 't-food').on : null;
   if (kind && x.kind && kind !== x.kind) throw Error(`FoodOn puts ${i} under ${kind}, not ${x.kind}`);
   put('food', 'ingredient', i, { food_class: x.food_class, food_label: x.food_label, food_kind: kind ? null : x.kind, read: x.read, told, brand: x.brand, state: x.state, parts: x.parts },
     sourcesOf(x, ['food_class', 'food_label', 'kind', 'read', 'brand', 'state', 'parts'].filter(f => x[f] != null).map(f => [f, f === 'kind' ? 'food_kind' : f]))); }
@@ -314,14 +331,21 @@ const lastMethod = (own, names) => { const has = new Set(names); let last = null
     const outs = a.makes ?? [], named = outs.filter(o => names.some(n => o.includes(n)));   // a split: only the parts named after it carry it on
     (outs.length > 1 ? named : outs).forEach(m => has.add(m)); const m = METHOD[`${s.key}/${a.technique}`] ?? METHOD[a.technique]; if (m) last = m; }
   return last; };
+// A picture, as the file list holds it: one image, its words and its credit (corpus/images.json).
+const en = value => ({ en: { value, direction: 'ltr' } });
+const fileList = im => im ? [{ name: im.file.split('/').pop(), url: im.file, type: 'image/webp', size: fs.statSync(new URL(`../art/ink/${im.file.split('/').pop()}`, import.meta.url)).size,
+  title: en(im.title), alt_text: en(im.alt), attribution: en(creditOf(im)), accepted: true }] : null;
+// An engraving's credit: who drew it, and after whom. What it was drawn from is in its sources (a photograph, or the recipe's words).
+const creditOf = () => 'Engraved by GPT Image after Mrs Beeton’s Book of Household Management (1861)';
 const methodsFrom = C.ogs.methods['@from']['*'].map(c => cite(c)).map(r => ({ field: 'component_method', kind: r.kind, ref: r.ref, quote: r.text }));
 for (const d of D.dishes) {
   const own = stepsOf(d.key), made = C.flow.dishes[d.key]?.made_from ?? [], juices = C.flow.juices.filter(j => j.used_by.includes(d.key));
   // schema.org: the recipe's instructions, a section a stage; its ingredients.
   const sections = [...new Set(own.map(s => s.stage))].map(st => ({ section_stage: st, section_steps: to('step', own.filter(s => s.stage === st).map(s => s.key)) }));
   const supplies = [...new Set(own.flatMap(s => C.food.steps[s.key].uses))];
-  put('recipe', 'dish', d.key, { dish_name: d.label, family: d.family, alternative_to: d.alternative_to ? to('dish', [d.alternative_to]) : null, note: d.note, sections, supplies: to('ingredient', supplies) },
-    [...sourcesOf(d, [['label', 'dish_name'], ['family'], ['alternative_to'], ['note']].filter(([f]) => d[f] != null)), ...(own.length ? [rule('sections', 'sections')] : []), ...(supplies.length ? [rule('supplies', 'supplies')] : [])], d.label);
+  const im = C.images.dishes[d.key], image = fileList(im);
+  put('recipe', 'dish', d.key, { dish_name: d.label, family: d.family, alternative_to: d.alternative_to ? to('dish', [d.alternative_to]) : null, note: d.note, sections, supplies: to('ingredient', supplies), image },
+    [...sourcesOf(d, [['label', 'dish_name'], ['family'], ['alternative_to'], ['note']].filter(([f]) => d[f] != null)), ...(im ? sourcesOf(im, [['file', 'image']]) : []), ...(own.length ? [rule('sections', 'sections')] : []), ...(supplies.length ? [rule('supplies', 'supplies')] : [])], d.label);
   // PROV: what it is derived from, and, qualified, by which of its steps.
   const by = y => own.find(s => (s.uses ?? []).includes(y)) ?? own.find(s => s.dishes.includes(y));
   const derivations = [...made, ...juices.map(j => j.key)].map(y => clean({ derivation_entity: to('dish', [y]), derivation_activity: by(y) ? to('step', [by(y).key]) : null }));
@@ -334,6 +358,11 @@ for (const d of D.dishes) {
   put('ogs', 'dish', d.key, { course: `ogs-course:${C.ogs.courses.by_dish[d.key] ?? C.ogs.courses.by_family[d.family]}`, unlisted: C.food.dishes[d.key]?.unlisted ? [{ unlisted_note: C.food.dishes[d.key].unlisted, unlisted_by: to('layer', ['ogs']) }] : null, dish_components },
     [...coursesFrom, ...(C.food.dishes[d.key]?.unlisted ? [rule('unlisted', 'no-ingredients')] : []), ...(dish_components.length ? [rule('dish_components', 'components'), rule('component_method', 'component-method'), ...methodsFrom] : [])]);
 }
+// pages: the book's other pages, each going through every record of its kind (the steps in the order of the day).
+const EVERY = { step: steps.map(s => s.key), equipment: D.equipment.map(q => q.key), ingredient: used };
+for (const [k, p] of Object.entries(C.pages.pages)) { const im = C.images.pages?.[k];
+  put('pages', 'page', k, { page_name: p.title, page_text: { _: p.text }, page_items: p.items.flatMap(m => to(m, EVERY[m])), image: fileList(im) },
+    [...sourcesOf(p, [['title', 'page_name'], ['text', 'page_text']]), rule('page_items', 'page-items'), ...(im ? sourcesOf(im, [['file', 'image']]) : [])], p.title); }
 // kit: the appliances
 for (const q of D.equipment) { const k = C.kit.equipment[q.key] ?? {};
   put('kit', 'equipment', q.key, { equipment_class: k.wikidata, compartments: k.compartments, usual_setting: k.usual_setting }, sourcesOf(k, [['wikidata', 'equipment_class'], ['compartments'], ['usual_setting']].filter(([f]) => k[f] != null))); }

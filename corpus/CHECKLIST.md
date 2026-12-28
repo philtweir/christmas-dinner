@@ -39,25 +39,25 @@ All 839 words of the original are held: each is quoted by at least one record.
 
 ### The step-by-step doc
 
-- [ ] **r-step-doc-authors**: Edits in the step-by-step doc are read as Phil’s where the doc’s edit ids say so (the airfryer and its settings, the other compartment, the tray order, ham juice in the tray, seasoning the mash). Its other lines that go beyond the original have no recorded author. — not used
+- [ ] **r-step-doc-authors**: Edits in the step-by-step doc are read as corrections where the doc’s edit ids say so (the airfryer and its settings, the other compartment, the tray order, ham juice in the tray, seasoning the mash). Its other lines that go beyond the original have no recorded author. — not used
 
 ## Lines from the step-by-step doc that go beyond the original (13)
 
 These are held, and cited where they are used. Please confirm each, and who said it.
 
-- [ ] **c-airfryer-200** (Phil’s edit, by the doc’s edit ids): “Give the roast potatoes their first roasting: 11 minutes in the airfryer at 200.” — used by base airfryer, base first-roasting, kit first-roasting
-- [ ] **c-airfryer-180** (Phil’s edit, by the doc’s edit ids): “Roast potatoes in for their second roasting, in airfryer at 180.” — used by base second-roasting, kit second-roasting
-- [ ] **c-other-compartment** (Phil’s edit, by the doc’s edit ids): “Pigs in blankets in, at the same time as the potatoes, in other airfryer compartment in 180.” — used by base cook-pigs-in-blankets, kit airfryer, kit cook-pigs-in-blankets
-- [ ] **c-tray-order** (Phil’s edit, by the doc’s edit ids): “Slice the turkey, ham and stuffing and layer them (ham->stuffing->turkey top) on a baking tray.” — used by base meat-tray, base assemble-meat-tray
-- [ ] **c-tray-ham-juice** (Phil’s edit, by the doc’s edit ids): “Add plenty of juice from the turkey/ham to the tray and close it really well.” — used by base meat-tray, base assemble-meat-tray, flow juices
-- [ ] **c-mash-season** (Phil’s edit, by the doc’s edit ids): “Season with salt and pepper.” — used by base finish-mash
-- [ ] **c-tray-oven** (author not recorded): “Meat tray into the oven.” — used by base heat-meat-tray
-- [ ] **c-bread-sauce-5** (author not recorded): “Heat the bread sauce and the gravy briefly in the microwave.” — used by base heat-bread-sauce, time heat-bread-sauce
-- [ ] **c-pan** (author not recorded): “Put 300ml water, about 2 tbsp granulated sugar and about 2 large tbsp lemon juice in a pan.” — used by kit make-syrup
-- [ ] **c-pot** (author not recorded): “Leave the remaining potatoes in the pot until ¾ hour before serving.” — used by plan boil-potatoes, kit boil-potatoes
-- [ ] **c-soup-mix** (author not recorded): “(a supermarket mix of barley, wheat, lentils, etc.)” — used by food ingredients
-- [ ] **c-soup-starter** (author not recorded): “an alternative starter to the melon. It is made in the slow cooker once the ham is out, left in it overnight, and served straight from it.” — used by base soup, kit heat-soup
-- [ ] **c-no-cheese** (author not recorded): “No cheese, but with mustard.” — used by base white-sauce
+- [ ] **c-airfryer-200** (a correction, by the doc’s edit ids): “Give the roast potatoes their first roasting: 11 minutes in the airfryer at 200.” — used by base airfryer, base first-roasting, kit first-roasting
+- [ ] **c-airfryer-180** (a correction, by the doc’s edit ids): “Roast potatoes in for their second roasting, in airfryer at 180.” — used by base second-roasting, kit second-roasting
+- [ ] **c-other-compartment** (a correction, by the doc’s edit ids): “Pigs in blankets in, at the same time as the potatoes, in other airfryer compartment in 180.” — used by base cook-pigs-in-blankets, kit airfryer, kit cook-pigs-in-blankets
+- [ ] **c-tray-order** (a correction, by the doc’s edit ids): “Slice the turkey, ham and stuffing and layer them (ham->stuffing->turkey top) on a baking tray.” — used by base meat-tray, base assemble-meat-tray
+- [ ] **c-tray-ham-juice** (a correction, by the doc’s edit ids): “Add plenty of juice from the turkey/ham to the tray and close it really well.” — used by base meat-tray, base assemble-meat-tray, flow juices
+- [ ] **c-mash-season** (a correction, by the doc’s edit ids): “Season with salt and pepper.” — used by base finish-mash
+- [ ] **c-tray-oven** (not yet confirmed): “Meat tray into the oven.” — used by base heat-meat-tray
+- [ ] **c-bread-sauce-5** (not yet confirmed): “Heat the bread sauce and the gravy briefly in the microwave.” — used by base heat-bread-sauce, time heat-bread-sauce
+- [ ] **c-pan** (not yet confirmed): “Put 300ml water, about 2 tbsp granulated sugar and about 2 large tbsp lemon juice in a pan.” — used by kit make-syrup
+- [ ] **c-pot** (not yet confirmed): “Leave the remaining potatoes in the pot until ¾ hour before serving.” — used by plan boil-potatoes, kit boil-potatoes
+- [ ] **c-soup-mix** (not yet confirmed): “(a supermarket mix of barley, wheat, lentils, etc.)” — used by food ingredients
+- [ ] **c-soup-starter** (not yet confirmed): “an alternative starter to the melon. It is made in the slow cooker once the ham is out, left in it overnight, and served straight from it.” — used by base soup, kit heat-soup
+- [ ] **c-no-cheese** (not yet confirmed): “No cheese, but with mustard.” — used by base white-sauce
 
 ## Still to look up
 
@@ -65,9 +65,9 @@ These are held, and cited where they are used. Please confirm each, and who said
 
 ## Confirmed
 
-- [x] **t-places** (Phil, 2026-12-26): Where the eight unplaced steps happen: soaking the ham on the worktop; the turkey and the stuffing in the oven; the white sauce (on the hob, not in the microwave), the gravy, the syrup, the carrots and the sprouts on the hob.
-- [x] **t-food** (Phil, 2026-12-26): The flour is plain wheat flour, the bread white wheat bread, the sponges wheat cake, and the pigs in blankets pork.
-- [x] **t-turkey** (Phil, 2026-12-26): The 6 lb turkey is this year’s note, not an amount to buy.
+- [x] **t-places** (2026-12-26): Where the eight unplaced steps happen: soaking the ham on the worktop; the turkey and the stuffing in the oven; the white sauce (on the hob, not in the microwave), the gravy, the syrup, the carrots and the sprouts on the hob.
+- [x] **t-food** (2026-12-26): The flour is plain wheat flour, the bread white wheat bread, the sponges wheat cake, and the pigs in blankets pork.
+- [x] **t-turkey** (2026-12-26): The 6 lb turkey is this year’s note, not an amount to buy.
 
 
 ## Ours, recorded, not asked
@@ -82,9 +82,10 @@ Plain readings and our own matches. Each is cited where it is used; say if any i
 - **r-wording**: Each step’s text is the original’s words, put in order and in full sentences. Its lines list exactly which words it renders. — not used
 - **r-layers**: The layers are ours: how the knowledge is split, what each is called and what it knows, and which vocabularies it uses (corpus/layers.json). — not used
 - **r-actions**: Each step is broken into actions (P-Plan sub-steps) by us; every action quotes the step’s own words. — not used
-- **r-foodon**: Each ingredient’s FoodOn class is our match, looked up on the EBI Ontology Lookup Service on 2026-12-25. Four (flour, bread, sponges, pigs in blankets) go beyond the words and are confirmed by Phil. — used by food ingredients, food turkey, food ham, food mash, food carrots, food celery and 7 more
+- **r-foodon**: Each ingredient’s FoodOn class is our match, looked up on the EBI Ontology Lookup Service on 2026-12-25. Four (flour, bread, sponges, pigs in blankets) go beyond the words and are confirmed. — used by food ingredients, food turkey, food ham, food mash, food carrots, food celery and 7 more
 - **r-wikidata**: Each appliance’s Wikidata item is our match: a hob is Wikidata’s cooktop, a worktop its countertop. — used by kit fridge, kit worktop, kit hob, kit slow-cooker, kit oven, kit airfryer and 1 more
 - **r-survey**: Each dish’s USDA survey food and WWEIA category is our match; `near` says where it differs. — used by food turkey, food ham, food stuffing, food roast-potatoes, food mash, food carrots and 9 more
 - **r-ogs**: The OGS course of each family, the category crosswalk from FoodOn, and the cooking methods are our matches, made by reading both sides’ definitions. — used by ogs courses, ogs categories, ogs methods
 - **r-usda**: Each ingredient’s USDA SR Legacy food, for the taste figures, is our match; `near` says where it differs. — used by ogs taste
 - **r-blender-place**: The blender was recorded as the worktop before; the original names the blender, so it is now a place of its own. — not used
+- **r-pages**: The book’s other pages are ours: the timeline, the equipment and the shopping list, what each says of itself, and which records each goes through (corpus/pages.json). — used by pages pages

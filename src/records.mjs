@@ -8,10 +8,14 @@ import * as A from 'alizarin';
 import { kindOf } from '../data/vocab.mjs';
 import { ready as linkedTextReady } from '@alizarin/linked-text';
 import { ready as datetimeReady } from '@alizarin/datetime';
+import { ready as fileListReady } from '@alizarin/filelist';
 
 const T = A.staticTypes;
-export const ready = Promise.all([A.wasmReady, linkedTextReady, datetimeReady]);   // each extension registers once its WASM has loaded
-export const MODELS = ['dish', 'equipment', 'ingredient', 'step', 'layer'];
+export const parts = [A.wasmReady, linkedTextReady, datetimeReady, fileListReady];   // Alizarin and its extensions, each ready once its WASM has loaded
+export const ready = Promise.all(parts);   // each extension registers once its WASM has loaded
+export const MODELS = ['dish', 'equipment', 'ingredient', 'step', 'layer', 'page'];
+/** Told as each model of a stack is composed (the waiting view's progress): `report(done, of, model)`. */
+export const composing = { report: null };
 const GROUPS = ['actions', 'amounts', 'methods', 'original', 'sections', 'derivations', 'dish_components', 'sources', 'spans', 'unlisted', 'vocabularies'];
 // The stack, from the bottom: corpus/layers.json's order, as each Layer record holds it. The recipe layer
 // re-declares the base's nodes in schema.org's terms, so it goes on top: its terms win.
@@ -69,6 +73,11 @@ const shownOf = record => record.use(async vm => {
   const node = en?.value ? (await vm.toRenderJson({ language: 'en' })).instruction?.instruction_rendered : null, tree = node?.parts ?? (node?.text != null ? [node.text] : null);
   return { shown: shown ?? {}, parts: en?.value ? en.parts ?? [en.value] : [], rendered: tree ?? [] };   // no text without the recipe layer
 });
+// A record's picture as the render tree gives it: each file a `file` part, which the file-list extension marks as an
+// image (or not) by its type; the images alone. And a page's words: its linked text, a link a part.
+const rendered = (record, fill) => record.use(async vm => { if (fill) await vm.forDisplayJson(true, 'en'); return vm.toRenderJson({ language: 'en' }); });   // the display runs a page's on_render function first
+const picturesOf = tree => [].concat(tree.image ?? []).flat().filter(p => p?.['@kind'] === 'file' && p.image).map(p => ({ url: p.url, alt: p.alt_text ?? p.text, title: p.text }));
+const partsOf = (data, node) => (node?.parts ?? (node?.text != null ? [node.text] : [])).map(p => typeof p === 'string' ? p : p['@kind'] === 'resource_reference' ? { link: data.keys[p.id], title: p.title } : { text: p.text });
 const plain = v => Array.isArray(v) ? v.map(x => x.resourceId ?? x) : v?.en ? v.en.value : v;
 
 /** The records the pages read, composed by `layered` (a layered provider: Starches', or ours) for the layers on. */
@@ -76,6 +85,7 @@ export async function compose(data, on, layered = bookLayered(data)) {
   const stack = ['base', ...stackOf(data).filter(k => on.includes(k))], out = { warnings: [] };
   const inBook = new Set(data.book);
   for (const model of MODELS) {
+    if (composing.report) { composing.report(MODELS.indexOf(model), MODELS.length, model); await new Promise(r => requestAnimationFrame(() => setTimeout(r))); }   // a frame, so the bar shows it
     const graphs = stack.map(k => data.layers[k].graphs[model]).filter(Boolean);
     const alias = Object.fromEntries(graphs.flatMap(g => g.nodes).map(n => [n.nodeid, n.alias]));
     const show = model === 'step' && graphs.some(g => g.nodes.some(n => n.alias === 'instruction'));   // only a layer with a text has one
@@ -92,13 +102,18 @@ export async function compose(data, on, layered = bookLayered(data)) {
       }
       if (model === 'step') { const { shown, parts, rendered } = show ? await shownOf(record) : { shown: {}, parts: [], rendered: [] }; rec.shown = shown; rec.parts = parts.map(p => typeof p === 'string' ? p : p.datatype === 'resource-instance' ? { link: data.keys[p.value[0].resourceId].split('/')[1], label: p.label } : { field: alias[p.node] });
         rec.rendered = rendered.map(p => typeof p === 'string' ? p : p['@kind'] === 'resource_reference' ? { link: data.keys[p.id].split('/')[1], title: p.title } : { text: p.text }); }
+      if (rec.image || rec.page_text) { const tree = await rendered(record, !!rec.page_text);
+        if (rec.image) { const credit = rec.image[0]?.attribution?.en?.value; rec.image = picturesOf(tree); if (rec.image[0]) rec.image[0].credit = credit; }
+        if (rec.page_text) rec.page_text = partsOf(data, tree.page_text?.page_rendered); }
       out[model][rec.key] = rec;
     }
   }
+  composing.report?.(MODELS.length, MODELS.length, null);
   const key = id => data.keys[id].split('/')[1];
   // A dish's unlisted notes: the note (they agree), and the layers that added it.
   for (const d of Object.values(out.dish)) { const u = d.unlisted ?? []; d.unlisted_by = u.flatMap(x => (x.unlisted_by ?? []).map(key)); d.unlisted = u[0]?.unlisted_note; }
   for (const q of Object.values(out.equipment)) q.equipment_name ??= q.key;
+  for (const p of Object.values(out.page)) p.page_items = (p.page_items ?? []).map(id => data.keys[id]);   // the records it goes through, in order, as model/key
   for (const s of Object.values(out.step)) {
     for (const f of ['dishes', 'equipment', 'equipment_alt', 'preceded_by', 'uses', 'components']) s[f] = (s[f] ?? []).map(key);
     s.amounts ??= []; s.methods ??= []; s.original ??= []; (s.actions ??= []).sort((a, b) => a.action_no - b.action_no);

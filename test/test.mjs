@@ -19,6 +19,7 @@ const starches = S && (() => { let p; return data => p ??= (() => { const keys =
   return S.createLayeredRecords(A, S.inlineLayeredSource({ layers: keys.map((key, stack) => ({ key, stack })), graphs: pick('graphs'), resources: pick('resources') }), { nameOf: id => data.keys[id]?.split('/')[1] }); })(); })();
 import { ANCHOR } from '../src/pages.mjs';
 import { clockFrom, isTime } from '../src/clock.mjs';
+const IMAGES = load().images.dishes, PAGE_IMAGES = load().images.pages;
 import { stepText } from '../src/text.mjs';
 const fail = m => { console.error(m); process.exit(1); };
 const r = check(load());
@@ -49,19 +50,36 @@ for (let m = 0; m < 1 << L.length; m++) {
     if (leaf && R.dish[leaf]) {
       if (!h.includes(`>${R.dish[leaf].dish_name}<`)) fail(`${leaf}: no title`);
       for (const s of Object.values(R.step).filter(s => s.dishes.includes(leaf))) if (!h.includes(`id="step-${s.key}"`)) fail(`${leaf}: step ${s.key} missing`);
+      // The engraving: the recipe's image (schema.org), read through the render tree, where the file-list extension
+      // says it is an image; only the dishes corpus/images.json gives one, only with the recipe layer, credited
+      // with where it came from (the photograph, and the rule that says how it was drawn).
+      { const want = on.has('recipe') && IMAGES[leaf], fig = h.match(/<figure class="plate"[^>]*><img src="([^"]*)" alt="([^"]*)"[\s\S]*?<\/figure>/);
+        if (!!fig !== !!want) fail(`${[...on]}: ${leaf}: engraving ${fig ? 'shown' : 'missing'}`);
+        if (fig && (fig[1] !== want.file || fig[2] !== want.alt.replaceAll('’', '’') || /<figcaption/.test(fig[0]) || !(h.match(/<p class="credit">The picture at the head of this page: engraved by GPT Image[\s\S]*?<\/p>/)?.[0] ?? '').includes(want['@from']['*'].some(c => c.startsWith('ph-')) ? 'from a photograph' : 'from the recipe’s words alone'))) fail(`${leaf}: engraving ${fig[0].slice(0, 300)}`); }
       if ((on.has('original') || on.has('recipe')) && !h.includes('class="pv')) fail(`${leaf}: nothing says where it came from`);
     }
   }
   { const c0 = { ...base, R, on, serving: '14:00', clock: t => String(t), text: s => stepText(R, s), marks }, tl = book({ ...c0, leaf: 'timeline' }), shop = book({ ...c0, leaf: 'shopping' });
-    for (const s of Object.values(R.step).filter(s => base.stage[s.stage])) if ((tl.match(/class="ev[ "]/g) ?? []).length < 1) fail(`${[...on]}: the timeline misses ${s.key}`);
-    if ((tl.match(/class="ev[ "]/g) ?? []).length !== Object.values(R.step).filter(s => base.stage[s.stage]).length) fail(`${[...on]}: the timeline has the wrong number of steps`);
-    if (on.has('food') && Object.values(R.step).some(s => s.dishes.length && s.uses.length) && Object.keys(R.dish).length && !/<ul class="buy">/.test(shop)) fail(`${[...on]}: no shopping list with the dietitian on`); }
+    // The timeline goes through every step its Page record lists (the pages layer): all of them, while that layer is on; else there is no page.
+    const want = on.has('pages') ? Object.values(R.step).filter(s => base.stage[s.stage]) : [];
+    for (const s of want) if (!tl.includes(`id="tl-${s.key}"`)) fail(`${[...on]}: the timeline misses ${s.key}`);
+    if ((tl.match(/class="ev[ "]/g) ?? []).length !== want.length) fail(`${[...on]}: the timeline has the wrong number of steps`);
+    if (on.has('pages') && on.has('food') && Object.values(R.step).some(s => s.dishes.length && s.uses.length) && Object.keys(R.dish).length && !/<ul class="buy">/.test(shop)) fail(`${[...on]}: no shopping list with the dietitian on`); }
   // The serving time is the reader's: with the clock on, the timeline and each dish with steps carry its field,
   // holding the time given, and every clock time counts back from it.
   if (on.has('time')) { const c1 = { ...base, R, on, serving: '18:30', clock: clockFrom('18:30'), text: s => stepText(R, s), marks }, tl = book({ ...c1, leaf: 'timeline' });
     if (/class="ev[ "]/.test(tl) && (!tl.includes('data-serving value="18:30"') || !tl.includes('>serve 18:30</text>'))) fail(`${[...on]}: the timeline doesn't show serving at 18:30`);
     if (/class="ev[ "]/.test(tl)) for (const s of Object.values(R.step).filter(s => s.at && base.stage[s.stage])) if (!tl.includes(clockFrom('18:30')(s.at.ticks))) fail(`${[...on]}: ${s.key} not at ${clockFrom('18:30')(s.at.ticks)}`);
     if (on.size === stackOf(data).length) for (const d of Object.keys(R.dish)) { const h = draw({ ...c1, leaf: d }); if (/<dl class="when">/.test(h) && !/<input[^>]*data-serving[^>]*value="18:30"/.test(h)) fail(`${[...on]}: ${d} has no serving field`); } }
+  // The book's other pages: each a Page record (the pages layer), with its words, its picture where it has one,
+  // and the records it goes through. Without that layer, no page, and no link anywhere to one or into one.
+  if (on.has('pages')) for (const k of ['timeline', 'equipment', 'shopping']) { const P = R.page[k], h = drawn.get(k), im = PAGE_IMAGES[k];
+    if (!P || !P.page_items.length) fail(`${[...on]}: no Page record for ${k}`);
+    const fig = h.match(/<figure class="plate"[^>]*><img src="([^"]*)" alt="([^"]*)"/);
+    if (!!fig !== !!im || (fig && (fig[1] !== im.file || fig[2] !== im.alt))) fail(`${[...on]}: ${k}: picture ${fig ? fig[1] : 'missing'}`); }
+  else { if (Object.keys(R.page).length) fail(`${[...on]}: Page records with the pages layer off`);
+    for (const [leaf, h] of drawn) for (const [, k] of h.matchAll(/href="#book\/(timeline|equipment|shopping)\b/g)) if (k !== leaf) fail(`${[...on]} ${leaf}: links to the ${k} page, which isn't there`); }   // its own back is still its own
+  if (on.has('pages') && on.has('recipe') && !drawn.get('timeline').includes('href="#book/ham"')) fail(`${[...on]}: the timeline's words don't link to the ham`);
   // One Layer record for each layer that is on, and every source entry linked to one of them.
   if (Object.keys(R.layer).sort().join() !== [...on].sort().join()) fail(`${[...on]}: Layer records ${Object.keys(R.layer)}`);
   // The spans Alizarin's Aggregate wrote on the planner's and the scales' Layer records: the corpus's own counts,
@@ -71,7 +89,7 @@ for (let m = 0; m < 1 << L.length; m++) {
     if (on.has(k) && (s?.span_summary?.count !== n || s.span_records !== steps)) fail(`${[...on]}: the ${k} layer's ${of} span is ${JSON.stringify(s)}, not ${n} in ${steps}`);
     for (const [leaf, h] of drawn) if (h.includes(says) !== on.has(k)) fail(`${[...on]} ${leaf}: the colophon ${on.has(k) ? 'lacks' : 'shows'} “${says}”`);
   }
-  for (const m of ['dish', 'step', 'equipment', 'ingredient']) for (const r of Object.values(R[m])) for (const s of r.said) if (!on.has(s.layer)) fail(`${[...on]}: ${m}/${r.key} cites ${s.layer}, which is off`);
+  for (const m of ['dish', 'step', 'equipment', 'ingredient', 'page']) for (const r of Object.values(R[m])) for (const s of r.said) if (!on.has(s.layer)) fail(`${[...on]}: ${m}/${r.key} cites ${s.layer}, which is off`);
   for (const d of Object.values(R.dish)) if (d.unlisted && !d.unlisted_by.every(l => on.has(l) && ['food', 'ogs'].includes(l))) fail(`${[...on]}: ${d.key} unlisted by ${d.unlisted_by}`);
   // Every link to an entry on another page (an appliance, an item on the list, a step on the timeline) finds it there.
   for (const [leaf, h] of drawn) for (const [, pg, s] of h.matchAll(/href="#book\/(timeline|equipment|shopping)\/([^"]+)"/g)) { if (s === 'over') continue; links++;
@@ -82,10 +100,14 @@ for (let m = 0; m < 1 << L.length; m++) {
 }
 // The back of the page: a column per layer, greyed when off; the resolved column is what the page reads.
 let backs = 0;
-for (const on of [L, [], ['original'], ['recipe', 'time'], ['plan', 'flow', 'time', 'kit', 'food', 'qty', 'ogs']].map(x => new Set(x))) {
+for (const on of [L, [], ['original'], ['recipe', 'time'], ['pages', 'recipe', 'time'], ['plan', 'flow', 'time', 'kit', 'food', 'qty', 'ogs']].map(x => new Set(x))) {
   const R = await compose(data, [...on]);
   for (const leaf of [null, 'ham', 'turkey', 'sources', 'timeline', 'equipment', 'shopping']) {
     const c = { ...base, R, on, leaf, serving: '14:00', clock: t => String(t), text: s => stepText(R, s), marks }, recs = backOf(c), h = backPage(c, await back(c, recs)); backs++;
+    // A page's own record goes at the bottom of its back, after any Layer records.
+    const pageAt = recs.findIndex(([m]) => m === 'page');
+    if (on.has('pages') && ['timeline', 'equipment', 'shopping'].includes(leaf) && (pageAt !== recs.length - 1 || recs[pageAt][1] !== leaf)) fail(`${[...on]} ${leaf}: its Page record isn't last on the back`);
+    if (pageAt >= 0 && recs.slice(pageAt).some(([m]) => m !== 'page')) fail(`${[...on]} ${leaf}: a Page record before ${recs.slice(pageAt).find(([m]) => m !== 'page')}`);
     // The same back as Starches lays it out: the same records, the same rows, and the same links between them.
     if (starches) { const id = (m, k) => Object.keys(data.keys).find(i => data.keys[i] === `${m}/${k}`), at2 = `${[...on]} ${leaf} (Starches)`;
       const g = await starches(data).table(recs.map(([model, key, label]) => ({ model, id: id(model, key), label })), on);

@@ -1,5 +1,5 @@
 {
-  "_about": "Where everything in this corpus comes from. `original` is the family’s Google Doc as it stood on 2026-12-27, verbatim, one entry a paragraph; `italic` marks its emphasis. `step_doc` holds the lines of the step-by-step Claude Doc that add to the original (`by`: Phil where the doc’s edit ids say the edit was Phil’s; null where they don’t say). `told` is what Phil has said since. Every value elsewhere cites one of these, a reading of ours in readings.json, a vocabulary, or a rule that computes it.",
+  "_about": "Where everything in this corpus comes from. `original` is the Google Doc the recipe was written in, as it stood on 2026-12-27, verbatim, one entry a paragraph; `italic` marks its emphasis. `step_doc` holds the lines of the step-by-step Claude Doc that add to the original (`corrected`: where the doc’s edit ids say the line is a correction). `told` is what we have been told since. `photos` are photographs of the dinner, from the date given; the engravings are drawn from them. Every value elsewhere cites one of these, a reading of ours in readings.json, a vocabulary, or a rule that computes it.",
   "documents": {
     "original": {
       "title": "Christmas Dinner",
@@ -240,99 +240,131 @@
       "id": "c-airfryer-200",
       "node": "m2336mx2scb.137",
       "text": "Give the roast potatoes their first roasting: 11 minutes in the airfryer at 200.",
-      "by": "Phil"
+      "corrected": true
     },
     {
       "id": "c-airfryer-180",
       "node": "m2336mx2scb.65",
       "text": "Roast potatoes in for their second roasting, in airfryer at 180.",
-      "by": "Phil"
+      "corrected": true
     },
     {
       "id": "c-other-compartment",
       "node": "m2336mx2scb.88",
       "text": "Pigs in blankets in, at the same time as the potatoes, in other airfryer compartment in 180.",
-      "by": "Phil"
+      "corrected": true
     },
     {
       "id": "c-tray-order",
       "node": "m2336mx2scb.33",
       "text": "Slice the turkey, ham and stuffing and layer them (ham->stuffing->turkey top) on a baking tray.",
-      "by": "Phil"
+      "corrected": true
     },
     {
       "id": "c-tray-ham-juice",
       "node": "m2336mx2scb.61",
       "text": "Add plenty of juice from the turkey/ham to the tray and close it really well.",
-      "by": "Phil"
+      "corrected": true
     },
     {
       "id": "c-mash-season",
       "node": "m2336mx2scb.0",
       "text": "Season with salt and pepper.",
-      "by": "Phil"
+      "corrected": true
     },
     {
       "id": "c-tray-oven",
       "node": ".6177",
-      "text": "Meat tray into the oven.",
-      "by": null
+      "text": "Meat tray into the oven."
     },
     {
       "id": "c-bread-sauce-5",
       "node": ".7326",
-      "text": "Heat the bread sauce and the gravy briefly in the microwave.",
-      "by": null
+      "text": "Heat the bread sauce and the gravy briefly in the microwave."
     },
     {
       "id": "c-pan",
       "node": ".4856",
-      "text": "Put 300ml water, about 2 tbsp granulated sugar and about 2 large tbsp lemon juice in a pan.",
-      "by": null
+      "text": "Put 300ml water, about 2 tbsp granulated sugar and about 2 large tbsp lemon juice in a pan."
     },
     {
       "id": "c-pot",
       "node": ".5326",
-      "text": "Leave the remaining potatoes in the pot until ¾ hour before serving.",
-      "by": null
+      "text": "Leave the remaining potatoes in the pot until ¾ hour before serving."
     },
     {
       "id": "c-soup-mix",
       "node": ".10922",
-      "text": "(a supermarket mix of barley, wheat, lentils, etc.)",
-      "by": null
+      "text": "(a supermarket mix of barley, wheat, lentils, etc.)"
     },
     {
       "id": "c-soup-starter",
       "node": ".10786",
-      "text": "an alternative starter to the melon. It is made in the slow cooker once the ham is out, left in it overnight, and served straight from it.",
-      "by": null
+      "text": "an alternative starter to the melon. It is made in the slow cooker once the ham is out, left in it overnight, and served straight from it."
     },
     {
       "id": "c-no-cheese",
       "node": ".748",
-      "text": "No cheese, but with mustard.",
-      "by": null
+      "text": "No cheese, but with mustard."
     }
   ],
   "told": [
     {
       "id": "t-places",
-      "by": "Phil",
       "on": "2026-12-26",
       "text": "Where the eight unplaced steps happen: soaking the ham on the worktop; the turkey and the stuffing in the oven; the white sauce (on the hob, not in the microwave), the gravy, the syrup, the carrots and the sprouts on the hob."
     },
     {
       "id": "t-food",
-      "by": "Phil",
       "on": "2026-12-26",
       "text": "The flour is plain wheat flour, the bread white wheat bread, the sponges wheat cake, and the pigs in blankets pork."
     },
     {
       "id": "t-turkey",
-      "by": "Phil",
       "on": "2026-12-26",
       "text": "The 6 lb turkey is this year’s note, not an amount to buy."
+    }
+  ],
+  "photos": [
+    {
+      "id": "ph-trifle",
+      "on": "2026-12-28",
+      "text": "The sherry trifle in its cut-glass bowl on the table: whipped cream on top, dotted with raspberries and blueberries."
+    },
+    {
+      "id": "ph-stuffing",
+      "on": "2026-12-28",
+      "text": "The stuffing in a foil tray lined with baking paper: a flat cake of it with a browned top, a smaller block beside it."
+    },
+    {
+      "id": "ph-meat-tray",
+      "on": "2026-12-28",
+      "text": "The ham, glazed, in crumpled foil in a foil tray, set on top of the turkey in its roasting bag in a glass dish."
+    },
+    {
+      "id": "ph-celery",
+      "on": "2026-12-28",
+      "text": "A plate with the celery in short lengths, in a white sauce flecked with wholegrain mustard seeds."
+    },
+    {
+      "id": "ph-plate",
+      "on": "2026-12-28",
+      "text": "A patterned plate of the dinner: roast potatoes, mash, carrots, sprouts and chestnuts among the rest."
+    },
+    {
+      "id": "ph-table",
+      "on": "2026-12-28",
+      "text": "The table laid for dinner: a plate with pigs in blankets among the rest, and behind it a plain white bowl of bread sauce."
+    },
+    {
+      "id": "ph-gravy",
+      "on": "2026-12-28",
+      "text": "The gravy in a small glass jug, about a third full."
+    },
+    {
+      "id": "ph-air-fryer",
+      "on": "2026-12-28",
+      "text": "The air fryer on the worktop, with a glass measuring jug of milk for the white sauce and a small jug of gravy in front of it."
     }
   ]
 }

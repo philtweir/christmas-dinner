@@ -1,5 +1,5 @@
 // recipe-book.html: the recipe book alone, drawn from the corpus composed for the active layers.
-import { ready, loadNames } from './records.mjs';
+import { ready, parts, composing, loadNames } from './records.mjs';
 import { esc } from './esc.mjs';
 import { book, about, backOf, backPage, isDish } from './book.mjs';
 import { bookState } from './state.svelte.js';
@@ -10,12 +10,32 @@ import { GRID, gridTable, showGrid, layered, site } from 'rb-starches';
 import { PAGES, ANCHOR } from './pages.mjs';
 import { stepText } from './text.mjs';
 import { clockFrom } from './clock.mjs';
+import art from 'rb-art';   // the engravings, by page key (build.mjs)
 
 // The definitions: inline in the single-file page, else fetched from where the page names (a bundle's definitions/).
+// The waiting view's bar, through what start-up does: the records fetched (by bytes, in a bundle), Alizarin and its
+// extensions started, each model composed, the first page laid out. It only goes forward.
+const bar = document.getElementById('boot'), said = document.getElementById('boot-step');
+let shown = 0;
+const progress = (to, what) => { if (!bar || to < shown) return; shown = to; bar.value = to; bar.max = 1; if (what) said.textContent = what; };
 const dataEl = document.getElementById('data');
-const data = dataEl.dataset.src ? await fetch(new URL(dataEl.dataset.src, document.baseURI)).then(r => { if (!r.ok) throw new Error(`${dataEl.dataset.src}: ${r.status}`); return r.json(); }) : JSON.parse(dataEl.textContent);
+async function fetchData(src) {   // read as it comes, so the bar can follow it
+  const r = await fetch(new URL(src, document.baseURI)); if (!r.ok) throw new Error(`${src}: ${r.status}`);
+  const all = Number(r.headers.get('content-length')) || 0, reader = r.body?.getReader(); if (!all || !reader) return r.json();
+  const chunks = []; let got = 0;
+  for (let c; !(c = await reader.read()).done;) { chunks.push(c.value); got += c.value.length; progress(0.35 * Math.min(1, got / all), `Fetching the records: ${(got / 1048576).toFixed(1)} of ${(all / 1048576).toFixed(1)} MB`); }
+  return JSON.parse(new TextDecoder().decode(await new Blob(chunks).arrayBuffer()));
+}
+progress(0.02, 'Fetching the records');
+const data = dataEl.dataset.src ? await fetchData(dataEl.dataset.src) : JSON.parse(dataEl.textContent);
+progress(0.35, 'Starting Alizarin');
+let started = 0;
+for (const p of parts) p.then(() => { started++; progress(0.35 + 0.2 * started / parts.length, started < parts.length ? `Starting Alizarin: ${started} of ${parts.length}` : 'Started Alizarin'); });
+const MODEL = { dish: 'the dishes', equipment: 'the equipment', ingredient: 'the ingredients', step: 'the steps', layer: 'the layers', page: 'the pages' };
+composing.report = (done, of, model) => progress(0.55 + 0.4 * done / of, model ? `Composing ${MODEL[model]}` : 'Laying out the page');
 const $ = id => document.getElementById(id);
 const MARKS = {
+  pages: '<path d="M4 7c3-1.5 6-1.5 10 0v15c-4-1.5-7-1.5-10 0zM14 7c4-1.5 7-1.5 10 0v15c-3-1.5-6-1.5-10 0z" fill="none" stroke="#3F6E7A" stroke-width="1.75" stroke-linejoin="round"/>',
   original: '<path d="M6 17c0-5 2-8 6-9M15 17c0-5 2-8 6-9" fill="none" stroke="#6B4E3D" stroke-width="2" stroke-linecap="round"/><circle cx="8.5" cy="18" r="2.6" fill="#6B4E3D"/><circle cx="17.5" cy="18" r="2.6" fill="#6B4E3D"/>',
   recipe: '<path d="M7 4h11l4 4v16H7z" fill="none" stroke="#8A5A2B" stroke-width="1.75" stroke-linejoin="round"/><path d="M10.5 12h8M10.5 16h8M10.5 20h5" stroke="#8A5A2B" stroke-width="1.75" stroke-linecap="round"/>',
   ogs: '<path d="M8 4v7a3 3 0 0 0 6 0V4M11 4v20" fill="none" stroke="#5C7317" stroke-width="1.75" stroke-linecap="round"/><path d="M20 24V4c-3 2-4 7-4 11h4" fill="none" stroke="#5C7317" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>',
@@ -39,7 +59,7 @@ const flash = el => { el.classList.remove('flash'); void el.offsetWidth; el.clas
 // A page, drawn for the records and the address: a dish's by its components (view/DishPage.svelte), the rest as
 // strings; the back of any page as Starches' tree grid, or (built without Starches) our table.
 async function draw() {
-  const k = leaf(), c = { ...base, R, on, leaf: k, serving, clock, text: s => stepText(R, s), marks: MARKS }, mine = ++drawn;
+  const k = leaf(), c = { ...base, R, on, leaf: k, serving, clock, text: s => stepText(R, s), marks: MARKS, art }, mine = ++drawn;
   if (!over() && isDish(c)) { showDish($('view'), c, k); }
   else {
     const grid = over() && GRID ? await gridTable(c, backOf(c)) : null;
@@ -95,7 +115,7 @@ try {
   state.watch(async (records, hash, t) => {
     R = records.R; on = records.on; serving = t; clock = clockFrom(t); await draw();
     if (hash !== hashDrawn) { arrive(); hashDrawn = hash; }
-    if (!document.body.dataset.ready) { document.body.dataset.ready = '1'; setTimeout(() => { document.body.dataset.hinted = '1'; }, 4000); }   // the corner lifts on the first page only
+    if (!document.body.dataset.ready) { composing.report = null; document.body.dataset.ready = '1'; setTimeout(() => { document.body.dataset.hinted = '1'; }, 4000); }   // the corner lifts on the first page only
   });
 }
 catch (e) { $('view').textContent = `The recipe book could not start: ${e?.message ?? e}`; throw e; }

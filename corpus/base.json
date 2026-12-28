@@ -1,5 +1,5 @@
 {
-  "_about": "The base records, no ontology: stages, places, dishes, ingredients by name, and steps in the family’s words. `lines` quotes exactly what in the original a step renders; `@from` gives each other field its source. See sources.json for the codes.",
+  "_about": "The base records, no ontology: stages, places, dishes, ingredients by name, and steps in the original’s words. `lines` quotes exactly what in the original a step renders; `@from` gives each other field its source. See sources.json for the codes.",
   "stages": [
     {
       "key": "two-days-before",

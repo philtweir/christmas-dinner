@@ -124,7 +124,7 @@
     {
       "id": "r-step-doc-authors",
       "group": "The step-by-step doc",
-      "text": "Edits in the step-by-step doc are read as Phil’s where the doc’s edit ids say so (the airfryer and its settings, the other compartment, the tray order, ham juice in the tray, seasoning the mash). Its other lines that go beyond the original have no recorded author.",
+      "text": "Edits in the step-by-step doc are read as corrections where the doc’s edit ids say so (the airfryer and its settings, the other compartment, the tray order, ham juice in the tray, seasoning the mash). Its other lines that go beyond the original have no recorded author.",
       "confirm": true
     },
     {
@@ -160,7 +160,7 @@
     {
       "id": "r-foodon",
       "group": "Vocabularies",
-      "text": "Each ingredient’s FoodOn class is our match, looked up on the EBI Ontology Lookup Service on 2026-12-25. Four (flour, bread, sponges, pigs in blankets) go beyond the words and are confirmed by Phil.",
+      "text": "Each ingredient’s FoodOn class is our match, looked up on the EBI Ontology Lookup Service on 2026-12-25. Four (flour, bread, sponges, pigs in blankets) go beyond the words and are confirmed.",
       "confirm": false
     },
     {
@@ -191,6 +191,12 @@
       "id": "r-blender-place",
       "group": "Places",
       "text": "The blender was recorded as the worktop before; the original names the blender, so it is now a place of its own.",
+      "confirm": false
+    },
+    {
+      "id": "r-pages",
+      "group": "Ours",
+      "text": "The book’s other pages are ours: the timeline, the equipment and the shopping list, what each says of itself, and which records each goes through (corpus/pages.json).",
       "confirm": false
     }
   ]

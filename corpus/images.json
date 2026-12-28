@@ -1,0 +1,229 @@
+{
+  "_about": "The engravings at the head of a dish’s page (`dishes`) and of the book’s other pages (`pages`), in schema.org’s terms (a Recipe’s image, an ImageObject, held as a file list): each one’s file, its title and the words that stand in for it. `@from` names what it was drawn from, a photograph (sources.json `photos`) or, where there is none, the recipe’s own lines, and the rule that says how; its credit is worked out from that.",
+  "dishes": {
+    "turkey": {
+      "file": "art/turkey.webp",
+      "title": "Turkey",
+      "alt": "An engraving of the turkey in a clear roasting bag, tied at one end, lying in a deep rectangular glass dish; a drumstick shows through the bag.",
+      "@from": {
+        "*": [
+          "ph-meat-tray",
+          "rule:illustration"
+        ]
+      }
+    },
+    "ham": {
+      "file": "art/ham.webp",
+      "title": "Ham",
+      "alt": "An engraving of the ham, its glazed crust dark, half wrapped in crumpled foil in a shallow foil tray.",
+      "@from": {
+        "*": [
+          "ph-meat-tray",
+          "rule:illustration"
+        ]
+      }
+    },
+    "stuffing": {
+      "file": "art/stuffing.webp",
+      "title": "Stuffing",
+      "alt": "An engraving of the stuffing: a flat cake with a browned, crusted top and a smaller block beside it, in crumpled baking paper in a shallow foil tray.",
+      "@from": {
+        "*": [
+          "ph-stuffing",
+          "rule:illustration"
+        ]
+      }
+    },
+    "meat-tray": {
+      "file": "art/meat-tray.webp",
+      "title": "Meat tray",
+      "alt": "An engraving of the ham in its foil tray, set on top of the turkey in its roasting bag in a deep glass dish.",
+      "@from": {
+        "*": [
+          "ph-meat-tray",
+          "rule:illustration"
+        ]
+      }
+    },
+    "trifle": {
+      "file": "art/trifle.webp",
+      "title": "Sherry trifle",
+      "alt": "An engraving of the sherry trifle: a cut-glass bowl with a scalloped rim, the custard through the glass, whipped cream on top dotted with raspberries and blueberries.",
+      "@from": {
+        "*": [
+          "ph-trifle",
+          "rule:illustration"
+        ]
+      }
+    },
+    "roast-potatoes": {
+      "file": "art/roast-potatoes.webp",
+      "title": "Roast potatoes",
+      "alt": "An engraving of three halved roast potatoes, crisp and flecked at the edges, in a small heap.",
+      "@from": {
+        "*": [
+          "ph-plate",
+          "rule:illustration"
+        ]
+      }
+    },
+    "mash": {
+      "file": "art/mash.webp",
+      "title": "Mash",
+      "alt": "An engraving of a mound of mashed potato with browned, crisp peaks, in a plain shallow dish.",
+      "@from": {
+        "*": [
+          "ph-plate",
+          "rule:illustration"
+        ]
+      }
+    },
+    "carrots": {
+      "file": "art/carrots.webp",
+      "title": "Carrots",
+      "alt": "An engraving of chunky pieces of boiled carrot, some cut in rounds and some on the slant, in a small heap.",
+      "@from": {
+        "*": [
+          "ph-plate",
+          "rule:illustration"
+        ]
+      }
+    },
+    "sprouts-chestnuts": {
+      "file": "art/sprouts-chestnuts.webp",
+      "title": "Sprouts and chestnuts",
+      "alt": "An engraving of Brussels sprouts heaped with whole glossy chestnuts among them.",
+      "@from": {
+        "*": [
+          "ph-plate",
+          "rule:illustration"
+        ]
+      }
+    },
+    "celery": {
+      "file": "art/celery.webp",
+      "title": "Celery",
+      "alt": "An engraving of short lengths of cooked celery in a white sauce flecked with mustard seeds.",
+      "@from": {
+        "*": [
+          "ph-celery",
+          "rule:illustration"
+        ]
+      }
+    },
+    "melon": {
+      "file": "art/melon.webp",
+      "title": "Melon",
+      "alt": "An engraving of a melon on a plain plate, partly cut: two slices drawn out from it, its seeds showing in the cut.",
+      "@from": {
+        "*": [
+          "g24|Melon sliced",
+          "rule:illustration"
+        ]
+      }
+    },
+    "bread-sauce": {
+      "file": "art/bread-sauce.webp",
+      "title": "Bread sauce",
+      "alt": "An engraving of a plain bowl of bread sauce, thick and soft, with a spoon resting in it.",
+      "@from": {
+        "*": [
+          "ph-table",
+          "rule:illustration"
+        ]
+      }
+    },
+    "pigs-in-blankets": {
+      "file": "art/pigs-in-blankets.webp",
+      "title": "Pigs in blankets",
+      "alt": "An engraving of four small sausages wrapped in bacon, roasted dark at the ends, in a small heap.",
+      "@from": {
+        "*": [
+          "ph-table",
+          "rule:illustration"
+        ]
+      }
+    },
+    "gravy": {
+      "file": "art/gravy.webp",
+      "title": "Gravy",
+      "alt": "An engraving of a small glass jug with a handle and plain measuring lines, about a third full of gravy.",
+      "@from": {
+        "*": [
+          "ph-gravy",
+          "rule:illustration"
+        ]
+      }
+    },
+    "white-sauce": {
+      "file": "art/white-sauce.webp",
+      "title": "White sauce",
+      "alt": "An engraving of a glass measuring jug with milk in the bottom of it, for the white sauce, its measuring marks plain lines.",
+      "@from": {
+        "*": [
+          "ph-air-fryer",
+          "rule:illustration"
+        ]
+      }
+    },
+    "pate": {
+      "file": "art/pate.webp",
+      "title": "Paté",
+      "alt": "An engraving of a loaf of paté on a plain plate, one slice cut from it and laid in front.",
+      "@from": {
+        "*": [
+          "g26|Paté out",
+          "rule:illustration"
+        ]
+      }
+    },
+    "soup": {
+      "file": "art/soup.webp",
+      "title": "Soup",
+      "alt": "An engraving of a slow cooker with its lid set aside, full of a thick barley soup with pieces of vegetable and kale, a ladle resting in it.",
+      "@from": {
+        "*": [
+          "g08|leave in slow cooker overnight",
+          "g08|barley soup mix and vegetables (carrot, leeks, celery, small amount of potato to thicken, chopped kale)",
+          "rule:illustration"
+        ]
+      }
+    },
+    "fruit-salad": {
+      "file": "art/fruit-salad.webp",
+      "title": "Fruit salad",
+      "alt": "An engraving of a scalloped glass bowl of fruit salad in syrup: pieces of orange and apple, grapes, rounds of banana and kiwi, blueberries and raspberries.",
+      "@from": {
+        "*": [
+          "g17|Cut up orange, apple, grapes",
+          "g35|banana, kiwi, sharon fruit, blueberries, raspberries",
+          "rule:illustration"
+        ]
+      }
+    }
+  },
+  "pages": {
+    "timeline": {
+      "file": "art/timeline.webp",
+      "title": "The timeline",
+      "alt": "An engraving of the table laid for Christmas dinner: a plate of sliced turkey, mash, sprouts, potatoes and pigs in blankets between a knife and fork; behind it candles, crackers, beads, a cut-glass goblet, salt and pepper pots and a bowl of bread sauce.",
+      "@from": {
+        "*": [
+          "ph-table",
+          "rule:illustration"
+        ]
+      }
+    },
+    "equipment": {
+      "file": "art/equipment.webp",
+      "title": "Equipment",
+      "alt": "An engraving of a two-drawer air fryer on the worktop, with a small jug of gravy, a glass measuring jug of milk and a saucepan in front of it, and the edge of a slow cooker to one side.",
+      "@from": {
+        "*": [
+          "ph-air-fryer",
+          "rule:illustration"
+        ]
+      }
+    }
+  }
+}

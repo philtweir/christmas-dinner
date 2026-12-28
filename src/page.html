@@ -3,12 +3,18 @@
 <title>The recipe book</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F3EEE4;--panel:#E8DFCF;--ink:#1F1A17;--soft:#4A423C;--rule:#CFC3AE;--plan:#2A4FA2;--flow:#A3283A;--time:#A87000;--kit:#00897B;--food:#A552B8;--qty:#5B6470;--ogs:#5C7317;--recipe:#8A5A2B;--original:#6B4E3D;--mono:'JetBrains Mono',Menlo,Consolas,monospace}
+:root{--paper:#F3EEE4;--panel:#E8DFCF;--ink:#1F1A17;--soft:#4A423C;--rule:#CFC3AE;--plan:#2A4FA2;--flow:#A3283A;--time:#A87000;--kit:#00897B;--food:#A552B8;--qty:#5B6470;--ogs:#5C7317;--recipe:#8A5A2B;--original:#6B4E3D;--pages:#3F6E7A;--mono:'JetBrains Mono',Menlo,Consolas,monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--panel);color:var(--ink);font:16px/24px Fraunces,Georgia,'Times New Roman',serif}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 main{max-width:1180px;margin:0 auto;padding:24px 40px 56px}
+.boot{padding:40px;max-width:420px}.boot p{margin:0 0 12px}.boot .step{margin:10px 0 0;font-size:13px;color:var(--soft);font-style:italic}
+.boot progress{appearance:none;-webkit-appearance:none;display:block;width:100%;height:6px;border:0;border-radius:3px;background:var(--rule);color:var(--recipe);overflow:hidden}
+.boot progress::-webkit-progress-bar{background:var(--rule);border-radius:3px}.boot progress::-webkit-progress-value{background:var(--recipe);border-radius:3px;transition:width .25s ease-out}.boot progress::-moz-progress-bar{background:var(--recipe);border-radius:3px}
+.boot progress:indeterminate{background:linear-gradient(90deg,var(--rule) 0 30%,var(--recipe) 30% 55%,var(--rule) 55%) 0 0/250% 100%;animation:boot 1.4s linear infinite}.boot progress:indeterminate::-webkit-progress-bar{background:transparent}
+@keyframes boot{from{background-position:100% 0}to{background-position:-150% 0}}
+@media (prefers-reduced-motion:reduce){.boot progress:indeterminate{animation:none}}
 .fill{padding:0 3px;border-bottom:2px solid;font-weight:600}
 .gap{display:inline-block;padding:0 6px;border:1.5px dashed;border-radius:3px;font:12px/17px var(--mono);background:none;cursor:pointer;vertical-align:1px}
 /*BOOK*/
@@ -129,5 +135,5 @@ body:not([data-hinted]) .book .turn:not(.back){animation:lift 1.4s ease-in-out .
 .book .tree tr.flash>*{animation:flash 1.6s ease-out}.book .flash:not(tr){animation:flash 1.6s ease-out;border-radius:3px}.book a.xref{color:inherit}@keyframes flash{0%,30%{background:#f1dfa8}100%{background:transparent}}
 @media (prefers-reduced-motion:reduce){.book .tree tr.flash>*,.book .flash:not(tr){animation:none;background:#f1dfa8}}
 @media (max-width:860px){.book .tree th.t{position:static}.book .ev{grid-template-columns:1fr;padding-left:22px}.book .ev::before{left:0}.book .ev::after{left:4px}.book .ev .t{text-align:left;padding:0}.book .things{grid-template-columns:1fr}.book .list{columns:1}.book .uses li{grid-template-columns:1fr}.book .uses .h{grid-column:1}.book .turn .hint{top:3px;font-size:13px}.book .rhead{margin-top:8px}.book .tree .res{position:static;box-shadow:none}.book .over .rhead{padding-left:22px}main{padding:0}.book .tabs ul{gap:3px}.book .tabs li{flex:1 1 0;max-width:40px;min-width:0}.book .tabs button{width:100%}}
-</style></head><body><main id="view" aria-live="polite"><p style="padding:40px">Composing the dinner…</p></main>
+</style></head><body><main id="view" aria-live="polite"><div class="boot"><p>Composing the dinner…</p><progress id="boot" aria-label="Composing the dinner"></progress><p class="step" id="boot-step" aria-hidden="true">Loading the page</p></div></main>
 <script type="application/json" id="data">/*DATA*/</script><script type="module">/*APP*/</script></body></html>

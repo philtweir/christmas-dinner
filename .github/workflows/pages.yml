@@ -1,0 +1,59 @@
+# The recipe book on GitHub Pages: on every push to main, the corpus is checked, the tests run over every
+# combination of layers, and the book is built and published.
+#
+# What is published: the bundle (index.html, app.js, the WASM files, definitions/ and art/), which loads only what
+# it needs and which Pages serves compressed; and beside it, recipe-book.html, the whole book in one file, to
+# keep or send. Both are the plain build: Starches' tree grid needs a Starches checkout, which this repository
+# doesn't have.
+#
+# Pages must be set to deploy from GitHub Actions (Settings → Pages → Source).
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push waits rather than cancelling one under way.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: The corpus holds to its sources
+        run: npm run check:corpus
+      - name: The book under every combination of layers
+        run: npm test
+      - name: Build the bundle and the one-file page
+        run: |
+          BUNDLE=dist/site node build.mjs
+          node build.mjs
+          cp dist/recipe-book.html dist/site/recipe-book.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

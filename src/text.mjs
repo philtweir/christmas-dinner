@@ -1,7 +1,7 @@
 // A step's text, as Alizarin rendered it: links to the dishes' pages, values a layer filled underlined in its
 // colour, a gap for one no active layer can fill (a button that turns that layer on), and the original's emphasis.
 import { esc } from './esc.mjs';
-import { href } from './pages.mjs';
+import { href, onPage } from './pages.mjs';
 const FIELD = { duration: ['time', 'how long?'], setting: ['kit', 'what setting?'] };   // which layer fills an embed
 const NAME = { plan: 'the planner', flow: 'the cook', time: 'the clock', kit: 'the kitchen', qty: 'the scales', food: 'a dietitian', ogs: 'a menu' };
 // Without the recipe layer there is no text of ours: the step reads in the words it came from, verbatim.
@@ -14,7 +14,7 @@ export function stepText(R, s) {
   const last = s.parts.findLastIndex(p => typeof p === 'string' && s.setting && p.includes(s.setting));
   let h = s.parts.map((p, i) => {
     if (typeof p !== 'string' && p.link) { const d = R.dish[p.link], l0 = p.label ?? d?.dish_name ?? R.equipment[p.link]?.equipment_name ?? p.link, l = i && /[^.:!?]\s*$/.test(s.parts[i - 1]) ? l0[0].toLowerCase() + l0.slice(1) : l0;   // mid-sentence, as a word
-      return d?.book ? `<a href="#book/${esc(p.link)}">${esc(l)}</a>` : R.equipment[p.link] ? `<a class="xref" href="${href('equipment', p.link)}" title="On the equipment page">${esc(l)}</a>` : esc(l); }
+      return d?.book ? `<a href="#book/${esc(p.link)}">${esc(l)}</a>` : R.equipment[p.link] && onPage(R, 'equipment', 'equipment', p.link) ? `<a class="xref" href="${href('equipment', p.link)}" title="On the equipment page">${esc(l)}</a>` : esc(l); }
     if (typeof p !== 'string') return `<span class="fill" style="border-color:var(--${FIELD[p.field][0]})">${esc(s.shown[p.field])}</span>`;
     let t = esc(p);
     if (i === last && s.instruction?.includes('{{#.setting}}')) { const at = t.lastIndexOf(esc(s.setting)); t = `${t.slice(0, at)}<span class="fill" style="border-color:var(--kit)">${esc(s.setting)}</span>${t.slice(at + esc(s.setting).length)}`; }

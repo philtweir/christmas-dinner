@@ -6,15 +6,20 @@
 // heading's lines from the cook first, a step's timing guide before its margin. Kept so, the numbers are the same.
 import { steps, name, list, lower, start, ifNeeded, measure, breaks, known as listsIngredients, shopping } from '../reason.mjs';
 import { sourcesOf } from '../records.mjs';
-import { href } from '../pages.mjs';
+import { href, onPage, toBuy } from '../pages.mjs';
 import { notebook } from './known.mjs';
 import { stepText } from './text.mjs';
 import { runs } from './original.mjs';
+import { fileOf, drawnFrom } from '../art.mjs';
+import { wrap } from '../book.mjs';
+import { esc } from '../esc.mjs';
 
 const HEAT = ['oven', 'hob', 'slow-cooker', 'airfryer', 'microwave'];
 const cap = s => s && s[0].toUpperCase() + s.slice(1);
 const dur = t => { const m = Math.round(t / 60), h = Math.floor(m / 60); return [h && `${h} h`, m % 60 && `${m % 60} min`].filter(Boolean).join(' ') || '0 min'; };
-const entry = (pg, k, text, title) => ({ text, href: href(pg, k), cls: 'xref', title });
+const MODEL = { equipment: 'equipment', timeline: 'step', shopping: 'ingredient' };
+// A link to an entry on another page, where that page goes through the record; else the words alone.
+const entry = (R, pg, k, text, title) => onPage(R, pg, MODEL[pg], k) ? { text, href: href(pg, k), cls: 'xref', title } : { text };
 
 export function dishPage(c, k) {
   const { R, on, data } = c, V = data.vocab, rec = R.dish[k];
@@ -56,17 +61,17 @@ export function dishPage(c, k) {
   const places = [...new Set(own.flatMap(s => [s.equipment[0], ...s.equipment_alt]))].filter(Boolean);
   const need = places.map(q => {
     const ss = own.filter(s => s.equipment[0] === q), alt = own.find(s => s.equipment_alt.includes(q));
-    return alt && !ss.length ? { or: true, link: entry('equipment', q, R.equipment[q].called ?? eqName(q), 'On the equipment page'), known: known(alt, 'equipment_alt') }
-      : { link: entry('equipment', q, eqName(q), 'On the equipment page'), known: known(null, null, ss.flatMap(s => sourcesOf(s, 'equipment'))) };
+    return alt && !ss.length ? { or: true, link: entry(R, 'equipment', q, R.equipment[q].called ?? eqName(q), 'On the equipment page'), known: known(alt, 'equipment_alt') }
+      : { link: entry(R, 'equipment', q, eqName(q), 'On the equipment page'), known: known(null, null, ss.flatMap(s => sourcesOf(s, 'equipment'))) };
   });
   const vessels = on.has('kit') ? own.filter(s => s.vessel).map(s => ({ text: s.vessel, known: known(s, 'vessel') })) : [];
 
   // Ingredients: amounts (QUDT) by step, and what each is (FoodOn) on hover.
-  const onList = new Set(on.has('food') ? shopping(R).flatMap(x => [...x.names]) : []);   // what the shopping list has, to link to
+  const onList = new Set(on.has('food') ? toBuy(R).flatMap(x => [...x.names]) : []);   // what the shopping list has, to link to
   const ing = i => {
     const x = on.has('food') && rec.contains.find(y => y.ingredient === i), I = R.ingredient[i];
     if (!x) return { label: { text: i } };
-    const words = `${x.brand ? `${x.brand} ` : ''}${x.state ? `${x.state} ` : ''}${i}`, label = onList.has(i) ? entry('shopping', i, words, 'On the shopping list') : { text: words };
+    const words = `${x.brand ? `${x.brand} ` : ''}${x.state ? `${x.state} ` : ''}${i}`, label = onList.has(i) ? entry(R, 'shopping', i, words, 'On the shopping list') : { text: words };
     if (!x.food_class) return { label, known: known(I, 'brand') };
     const srcs = [...sourcesOf(I, 'food_class'), ...sourcesOf(I, 'brand'), ...sourcesOf(I, 'state'), { field: 'food_class', kind: 'vocab', ref: 'vocab:foodon', quote: `${x.food_label} (${x.food_class})` }];
     return { food: true, label, known: known(null, null, srcs), parts: x.parts ? { text: x.parts, known: known(I, 'parts') } : null };
@@ -82,7 +87,7 @@ export function dishPage(c, k) {
     ...rest.length ? [{ head: amounts.length ? { text: on.has('qty') ? 'No amount given' : 'In it' } : null, items: rest.map(i => ({ ing: ing(i), none: on.has('qty') })) }] : [],
   ];
 
-  // Method: the family's words, with the layers' furniture in the margin.
+  // Method: the original's words, with the layers' furniture in the margin.
   const method = own.map(s => {
     const after = on.has('plan') ? s.preceded_by.map(p => no.has(p) ? { text: `step ${no.get(p)}` } : { text: p.replaceAll('-', ' '), href: `#book/${R.step[p].dishes.find(d => R.dish[d]?.book) ?? ''}` }) : [];
     if (on.has('time') && HEAT.includes(s.equipment[0]) && !s.duration && !s.at && !s.took) never.push(`How long step ${no.get(s.key)} takes.`);
@@ -94,10 +99,10 @@ export function dishPage(c, k) {
     } : null;
     const alt = s.equipment_alt[0];
     const margin = {
-      stage: { link: entry('timeline', s.key, c.stage[s.stage].label, 'On the timeline'), known: known(s, 'stage') },
+      stage: { link: entry(R, 'timeline', s.key, c.stage[s.stage].label, 'On the timeline'), known: known(s, 'stage') },
       optional: s.optional ? { text: ifNeeded(R, s), known: known(s, 'optional') } : null,
-      equipment: s.equipment[0] ? { link: entry('equipment', s.equipment[0], eqName(s.equipment[0]), 'On the equipment page'), known: known(s, 'equipment'),
-        alt: alt ? { link: entry('equipment', alt, R.equipment[alt].called ?? eqName(alt)), known: known(s, 'equipment_alt') } : null } : null,
+      equipment: s.equipment[0] ? { link: entry(R, 'equipment', s.equipment[0], eqName(s.equipment[0]), 'On the equipment page'), known: known(s, 'equipment'),
+        alt: alt ? { link: entry(R, 'equipment', alt, R.equipment[alt].called ?? eqName(alt)), known: known(s, 'equipment_alt') } : null } : null,
       setting: on.has('kit') && s.setting ? { text: s.setting, known: known(s, 'setting') } : null,
       vessel: on.has('kit') && s.vessel ? { text: s.vessel, known: known(s, 'vessel') } : null,
       at: on.has('time') && s.at ? { text: `${c.clock(s.at.ticks)}${s.at_latest ? `–${c.clock(s.at_latest.ticks)}` : ''}`, known: known(s, 'at') } : null,
@@ -118,10 +123,12 @@ export function dishPage(c, k) {
   for (const s of own) for (const o of s.original) { if (!by.has(o.original_ref)) by.set(o.original_ref, []); by.get(o.original_ref).push([o.original_text, s.key]); }
   const G = c.sources.original, head = p => p.section ? G.find(h => h.id === p.section).text : '';
   const original = { paras: G.filter(p => by.has(p.id)).map(p => ({ cite: head(p), runs: runs(p, by.get(p.id)) })),
-    doc: c.sources.step_doc.filter(d => by.has(d.id)).map(d => ({ cite: d.by ? `${d.by}’s edit` : 'author not recorded', text: d.text })) };
+    doc: c.sources.step_doc.filter(d => by.has(d.id)).map(d => ({ cite: d.corrected ? 'a correction' : 'not yet confirmed', text: d.text })) };
 
+  // The engraving at its head: the recipe's image (schema.org), from the photograph or the recipe's words, as its sources say.
+  const pic = rec.image?.[0], engraving = pic ? { src: fileOf(c.art, pic.url), alt: pic.alt, credit: pic.credit, from: wrap(known(rec, 'image'), esc(drawnFrom(sourcesOf(rec, 'image')))) } : null;
   return {
-    key: k, name: rec.dish_name,
+    key: k, name: rec.dish_name, engraving,
     course, diet, flow, headnote, alternative, when, need, vessels, ingredients, method, never,
     family: rec.family ? { text: cap(rec.family), known: known(rec, 'family') } : null,
     title: { text: rec.dish_name, known: known(rec, 'dish_name') },

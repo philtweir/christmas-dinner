@@ -67,6 +67,7 @@
 .book:has([data-toggle=flow]:hover) [data-l~=flow]{background:color-mix(in srgb,var(--flow) 12%,transparent)}
 .book:has([data-toggle=time]:hover) [data-l~=time]{background:color-mix(in srgb,var(--time) 14%,transparent)}
 .book:has([data-toggle=kit]:hover) [data-l~=kit]{background:color-mix(in srgb,var(--kit) 12%,transparent)}
+.book:has([data-toggle=pages]:hover) [data-l~=pages]{background:color-mix(in srgb,var(--pages) 12%,transparent)}
 .book:has([data-toggle=qty]:hover) [data-l~=qty]{background:color-mix(in srgb,var(--qty) 12%,transparent)}
 .book:has([data-toggle=food]:hover) [data-l~=food]{background:color-mix(in srgb,var(--food) 12%,transparent)}
 .book:has([data-toggle=ogs]:hover) [data-l~=ogs]{background:color-mix(in srgb,var(--ogs) 12%,transparent)}
@@ -118,3 +119,8 @@
 .book input.serving:hover{background:color-mix(in srgb,var(--time) 10%,transparent)}
 .book input.serving:focus-visible{outline:2px solid var(--time);outline-offset:1px}
 .book input.serving::-webkit-calendar-picker-indicator{opacity:.55;margin-left:2px;cursor:pointer}
+/* The engraving at a page's head: ink on the page's own paper, its credit beneath in the margin's voice. */
+.book .plate{margin:4px 0 2px;text-align:center}
+.book .plate img{display:block;width:100%;max-width:760px;height:auto;margin:0 auto}
+.book .plate figcaption{font-size:12.5px;line-height:16px;font-style:italic;color:var(--soft2);margin-top:2px}
+@media (max-width:700px){.book .plate{margin:0 -4px}}

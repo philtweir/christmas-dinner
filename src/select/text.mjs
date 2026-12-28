@@ -6,7 +6,7 @@
 //
 // A piece is `{ text }`, with `href` (and `cls`, `title`) a link, `fill: layer` a filled value, `gap: layer`
 // the button for a missing one, `said` (and `doc`) a quoted line; any of them `em: [at, length]`, emphasised.
-import { href } from '../pages.mjs';
+import { href, onPage } from '../pages.mjs';
 
 export const FIELD = { duration: ['time', 'how long?'], setting: ['kit', 'what setting?'] };   // which layer fills an embed
 export const NAME = { plan: 'the planner', flow: 'the cook', time: 'the clock', kit: 'the kitchen', qty: 'the scales', food: 'a dietitian', ogs: 'a menu' };
@@ -25,7 +25,7 @@ export function stepText(R, s) {
     if (typeof p !== 'string' && p.link) {   // not a string's own .link(), an old HTML method
       const d = R.dish[p.link], l0 = p.title ?? d?.dish_name ?? R.equipment[p.link]?.equipment_name ?? p.link;
       const text = i && midSentence(parts[i - 1]) ? l0[0].toLowerCase() + l0.slice(1) : l0;   // mid-sentence, as a word
-      return [d?.book ? { text, href: `#book/${p.link}` } : R.equipment[p.link] ? { text, href: href('equipment', p.link), cls: 'xref', title: 'On the equipment page' } : { text }];
+      return [d?.book ? { text, href: `#book/${p.link}` } : R.equipment[p.link] && onPage(R, 'equipment', 'equipment', p.link) ? { text, href: href('equipment', p.link), cls: 'xref', title: 'On the equipment page' } : { text }];
     }
     if (typeof p !== 'string') {   // an embedded value: which field, by what the stack shows for it
       const f = Object.keys(FIELD).find(f => s.shown[f] === p.text);

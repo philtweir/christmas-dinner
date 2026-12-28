@@ -6,7 +6,7 @@ its source cited, or computed from held values by a named rule. The original Goo
 
 | File | Layer | Holds |
 |---|---|---|
-| `sources.json` | | The original (35 paragraphs, verbatim, its italics kept); the step-by-step doc's lines that add to it; what Phil has told us since |
+| `sources.json` | | The original (35 paragraphs, verbatim, its italics kept); the step-by-step doc's lines that add to it; what we have been told since |
 | `readings.json` | | Our readings: each choice the corpus makes that the original doesn't state. `confirm: true` marks the ones to ask about |
 | `layers.json` | every layer | The layers themselves: each one's name, what it knows, the vocabularies it uses and its place in the stack and among the tabs. Each layer holds one Layer record (a `dcat:Dataset`) from this |
 | `base.json` | original (local, PROV-O) and recipe (schema.org) | Stages, dishes, steps and places. The original layer takes each dish's name and each step's dishes, its stage and the `lines` it comes from (verbatim). The recipe layer takes the names again, the step `text` in our words, the dishes and stage again, the place (`tool`), the category, the note and the tips |
@@ -25,7 +25,7 @@ An `@from` beside a value names its source:
 
 - `g07|quote` is paragraph g07 of the original, with the words quoted.
 - `c-…` is a line of the step-by-step doc.
-- `t-…` is something Phil has told us.
+- `t-…` is something we have been told since.
 - `r-…` is one of our readings.
 - `vocab:foodon` (or `usda`, `ogs`, `wikidata`) is a vocabulary.
 - `rule:…` means the value is computed.
@@ -41,7 +41,7 @@ To correct a reading, change the value and its reading.
 new and live in that file. The base is a skeleton: each model's root node and nothing else, with no
 records. Every node comes from a layer, in that layer's ontology. With every layer off, the book is empty.
 
-- **The original layer** is what the family wrote, in local terms with PROV-O for the quoted words. It
+- **The original layer** is what the original says, in local terms with PROV-O for the quoted words. It
   holds each dish's name, and each step's dishes, stage of the day and the lines it comes from, verbatim.
 - **The recipe layer** is schema.org's recipe vocabulary. A dish is a `Recipe` with a `name`, a
   `recipeCategory` and a `description`. A step is a `HowToStep` with its `text` in our words, its
