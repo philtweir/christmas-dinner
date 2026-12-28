@@ -12,7 +12,7 @@ import { ready as datetimeReady } from '@alizarin/datetime';
 const T = A.staticTypes;
 export const ready = Promise.all([A.wasmReady, linkedTextReady, datetimeReady]);   // each extension registers once its WASM has loaded
 export const MODELS = ['dish', 'equipment', 'ingredient', 'step', 'layer'];
-const GROUPS = ['actions', 'amounts', 'methods', 'original', 'sections', 'derivations', 'dish_components', 'sources', 'unlisted', 'vocabularies'];
+const GROUPS = ['actions', 'amounts', 'methods', 'original', 'sections', 'derivations', 'dish_components', 'sources', 'spans', 'unlisted', 'vocabularies'];
 // The stack, from the bottom: corpus/layers.json's order, as each Layer record holds it. The recipe layer
 // re-declares the base's nodes in schema.org's terms, so it goes on top: its terms win.
 export const stackOf = data => [...data.layer_info].sort((a, b) => a.stack - b.stack).map(l => l.key);
@@ -60,11 +60,14 @@ export function bookLayered(data) {
   };
 }
 
-// A step's text as the stack renders it: the filled-in fields and the parts of its instruction.
+// A step's text as the stack renders it: the filled-in fields and the parts of its instruction; and the same
+// text as Alizarin's render tree gives it (`rendered`), the parts the dish page's components draw.
 const shownOf = record => record.use(async vm => {
   const shown = (await vm.forDisplayJson(true, 'en')).root.instruction;   // first: this runs the on_render function
   const en = (await vm.forJson(true)).root.instruction?.instruction_rendered?.en;
-  return { shown: shown ?? {}, parts: en?.value ? en.parts ?? [en.value] : [] };   // no text without the recipe layer
+  // A text with no links or fills is a plain text node there, not parts.
+  const node = en?.value ? (await vm.toRenderJson({ language: 'en' })).instruction?.instruction_rendered : null, tree = node?.parts ?? (node?.text != null ? [node.text] : null);
+  return { shown: shown ?? {}, parts: en?.value ? en.parts ?? [en.value] : [], rendered: tree ?? [] };   // no text without the recipe layer
 });
 const plain = v => Array.isArray(v) ? v.map(x => x.resourceId ?? x) : v?.en ? v.en.value : v;
 
@@ -87,7 +90,8 @@ export async function compose(data, on, layered = bookLayered(data)) {
         if (g === 'sources') { const { layer, ...x } = into; rec.said.push({ layer: data.keys[layer[0]].split('/')[1], ...x }); }
         else if (into !== rec) (rec[g] ??= []).push(into);
       }
-      if (model === 'step') { const { shown, parts } = show ? await shownOf(record) : { shown: {}, parts: [] }; rec.shown = shown; rec.parts = parts.map(p => typeof p === 'string' ? p : p.datatype === 'resource-instance' ? { link: data.keys[p.value[0].resourceId].split('/')[1], label: p.label } : { field: alias[p.node] }); }
+      if (model === 'step') { const { shown, parts, rendered } = show ? await shownOf(record) : { shown: {}, parts: [], rendered: [] }; rec.shown = shown; rec.parts = parts.map(p => typeof p === 'string' ? p : p.datatype === 'resource-instance' ? { link: data.keys[p.value[0].resourceId].split('/')[1], label: p.label } : { field: alias[p.node] });
+        rec.rendered = rendered.map(p => typeof p === 'string' ? p : p['@kind'] === 'resource_reference' ? { link: data.keys[p.id].split('/')[1], title: p.title } : { text: p.text }); }
       out[model][rec.key] = rec;
     }
   }

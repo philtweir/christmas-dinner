@@ -3,3 +3,4 @@ dist/
 .local/
 .baseline/
 .shots/
+.scratch/

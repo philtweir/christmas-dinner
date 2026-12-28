@@ -37,6 +37,7 @@ export const RULES = {
   'components': 'A dish’s components are the ingredients its steps use and the dishes it is made from.',
   'component-method': 'A component’s cooking method is the last method applied to it, or to what is made from it, in the steps that use it; where a step makes several things, only those named after it carry it on.',
   'derivation': 'A dish comes from another by the step that makes it (a juice) or the step of its own that uses the other.',
+  'span': 'Folded by Alizarin’s Aggregate function when the book is built, over the layer’s own records: how many values it gives, in how many records, the least and the most.',
 };
 
 // Every citation in a value, wherever it sits.

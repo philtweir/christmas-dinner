@@ -44,7 +44,7 @@
 .book .colo p{margin:0 0 10px;max-width:60em}
 .book .bsw{display:flex;flex-wrap:wrap;gap:2px 4px;margin:0 0 10px;padding:0;list-style:none}
 .book .bsw button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:5px 8px 5px 4px;cursor:pointer;font:inherit;font-size:13px;color:inherit;border-radius:2px;text-align:left}
-.book .bsw .what{color:var(--soft2);font-style:italic}
+.book .bsw .what{color:var(--soft2);font-style:italic}.bsw .span{color:var(--soft2);font-variant-numeric:oldstyle-nums}.bsw .span::before{content:'· '}
 .book .bsw button[aria-pressed=false]{color:var(--soft2)}.book .bsw button[aria-pressed=false] .nm{text-decoration:line-through}
 .book .bsw button[aria-pressed=false] svg{filter:grayscale(1);opacity:.45}
 .book .bsw button:hover{background:#ebe3d4}
@@ -104,7 +104,7 @@
   .book .bstep{grid-template-columns:26px 1fr;column-gap:12px}.book .bstep.unnumbered{grid-template-columns:1fr}
   .book .bstep .margin{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:2px 12px;padding:0 0 4px}
   .book .fn{grid-template-columns:1fr}.book .fn .never ul{columns:1}
-  .book .bsw .what{display:none}
+  .book .bsw .what,.bsw .span{display:none}
   .book .body .wheel{max-width:340px}
   .book .tabs{position:sticky;top:0;left:auto;width:auto;margin:0 0 0;background:var(--panel);padding:0 8px;z-index:6}
   .book .tabs ul{position:static;flex-direction:row;padding:0;gap:4px;justify-content:center}

@@ -4,7 +4,12 @@ import fs from 'node:fs';
 import { load, check } from '../data/corpus.mjs';
 import * as A from 'alizarin';
 import { ready, loadNames, compose, stackOf } from '../src/records.mjs';
-import { book, about, coverage, backOf, backPage } from '../src/book.mjs';
+import { book, about, coverage, backOf, backPage, isDish } from '../src/book.mjs';
+// A dish's page is the components' (view/DishPage.svelte), rendered as the server would; run with
+// `node --import ./test/svelte.mjs`, which compiles them.
+import { render } from 'svelte/server';
+import DishPage from '../src/view/DishPage.svelte';
+const draw = c => isDish(c) ? render(DishPage, { props: { c, k: c.leaf } }).body.replace(/<!--[^>]*-->/g, '') : book(c);
 import { back } from '../src/back.mjs';
 // With STARCHES=<a Starches checkout>, the records as Starches' provider composes them are checked against ours
 // under every combination, and the back as Starches lays it out against the plain table.
@@ -21,6 +26,10 @@ if (r.missed) fail(`${r.missed} words of the original are not held`);
 const data = JSON.parse(fs.readFileSync(new URL('../dist/recipe-book-layers.json', import.meta.url), 'utf8'));
 await ready; loadNames(data);
 const L = data.layer_info.map(l => l.key), base = about(data), marks = Object.fromEntries(L.map(k => [k, '']));
+// Each span: layer, what it folds, and from the corpus, how many values and in how many steps, and what the colophon says.
+const SPANS = (C => { const acts = Object.values(C.plan.steps).map(s => s.actions.length), am = Object.values(C.qty.steps).map(s => (s.amounts ?? []).filter(a => a.value != null).length);
+  const n = xs => xs.reduce((a, b) => a + b, 0), m = xs => xs.filter(Boolean).length;
+  return [['plan', 'actions', n(acts), m(acts), `${n(acts)} actions, in ${m(acts)} steps`], ['qty', 'amounts', n(am), m(am), `${n(am)} amounts with a figure, in ${m(am)} steps`]]; })(load());
 let pages = 0, links = 0, starchesBacks = 0, starchesFronts = 0;
 for (let m = 0; m < 1 << L.length; m++) {
   const on = new Set(L.filter((_, i) => m >> i & 1)), R = await compose(data, [...on]);
@@ -33,7 +42,7 @@ for (let m = 0; m < 1 << L.length; m++) {
   const dishes = Object.values(R.dish).filter(d => d.book);
   const drawn = new Map();   // each page's html, to check the links between them
   for (const leaf of [null, 'sources', 'timeline', 'equipment', 'shopping', ...dishes.map(d => d.key)]) {
-    const h = book(c(leaf)); pages++; drawn.set(leaf, h);
+    const h = draw(c(leaf)); pages++; drawn.set(leaf, h);
     if (/undefined|\[object Object\]|NaN/.test(h.replace(/<svg[\s\S]*?<\/svg>/g, ''))) fail(`${[...on]} ${leaf}: ${h.match(/.{60}(undefined|\[object Object\]|NaN).{20}/)?.[0]}`);
     for (const k of L) if (!on.has(k) && new RegExp(`data-l="[^"]*\\b${k}\\b`).test(h)) fail(`${[...on]} ${leaf}: shows ${k}, which is off`);
     if (leaf && R.dish[leaf]) {
@@ -48,6 +57,13 @@ for (let m = 0; m < 1 << L.length; m++) {
     if (on.has('food') && Object.values(R.step).some(s => s.dishes.length && s.uses.length) && Object.keys(R.dish).length && !/<ul class="buy">/.test(shop)) fail(`${[...on]}: no shopping list with the dietitian on`); }
   // One Layer record for each layer that is on, and every source entry linked to one of them.
   if (Object.keys(R.layer).sort().join() !== [...on].sort().join()) fail(`${[...on]}: Layer records ${Object.keys(R.layer)}`);
+  // The spans Alizarin's Aggregate wrote on the planner's and the scales' Layer records: the corpus's own counts,
+  // and in every page's colophon while their layer is on, and only then.
+  for (const [k, of, n, steps, says] of SPANS) {
+    const s = R.layer[k]?.spans?.find(x => x.span_of === of);
+    if (on.has(k) && (s?.span_summary?.count !== n || s.span_records !== steps)) fail(`${[...on]}: the ${k} layer's ${of} span is ${JSON.stringify(s)}, not ${n} in ${steps}`);
+    for (const [leaf, h] of drawn) if (h.includes(says) !== on.has(k)) fail(`${[...on]} ${leaf}: the colophon ${on.has(k) ? 'lacks' : 'shows'} “${says}”`);
+  }
   for (const m of ['dish', 'step', 'equipment', 'ingredient']) for (const r of Object.values(R[m])) for (const s of r.said) if (!on.has(s.layer)) fail(`${[...on]}: ${m}/${r.key} cites ${s.layer}, which is off`);
   for (const d of Object.values(R.dish)) if (d.unlisted && !d.unlisted_by.every(l => on.has(l) && ['food', 'ogs'].includes(l))) fail(`${[...on]}: ${d.key} unlisted by ${d.unlisted_by}`);
   // Every link to an entry on another page (an appliance, an item on the list, a step on the timeline) finds it there.

@@ -52,7 +52,9 @@ function tree(data, model, stack) { return withModel(data, model, stack, w => {
   return grow(gs[0].nodes.find(n => n.istopnode).nodeid);
 }); }
 
-const text = v => v == null || v === '' ? '' : Array.isArray(v) ? v.map(text).filter(Boolean).join(', ') : typeof v === 'object' ? text(v._ ?? v.en?.value ?? v.en ?? v.value ?? v.label ?? '') : String(v);
+// A value as text: a localised string's, an entry's own, or (a summary an Aggregate wrote) the object, as JSON.
+const text = v => v == null || v === '' ? '' : Array.isArray(v) ? v.map(text).filter(Boolean).join(', ')
+  : typeof v === 'object' ? ['_', 'en', 'value', 'label'].some(k => k in v) ? text(v._ ?? v.en?.value ?? v.en ?? v.value ?? v.label ?? '') : JSON.stringify(v) : String(v);
 const own = v => v && typeof v === 'object' && !Array.isArray(v) ? v._ ?? (v.en != null ? v : null) : v;   // a node with children carries its own value as _
 // Rows: [{ pre, label, prop, path, fold, cells }], cells one per column (layers, then the resolved one).
 function rows(node, ctxs, path, out, pre = '', last = true, top = true) {
@@ -75,7 +77,7 @@ function rows(node, ctxs, path, out, pre = '', last = true, top = true) {
     }
     return;
   }
-  out.push({ pre: here, label, prop: node.prop, path, to: node.to, cells: vs.map(v => node.semantic ? '' : node.to ? [].concat(own(v) ?? []).map(text).filter(Boolean) : text(own(v))) });
+  out.push({ pre: here, label, prop: node.prop, path, to: node.to, cells: vs.map(v => node.semantic ? '' : node.to ? [].concat(own(v) ?? []).map(text).filter(Boolean) : text(node.kids.length ? own(v) : v)) });   // a leaf's value is its own
   node.kids.forEach((k, j) => rows(k, vs, `${path}/${k.alias}`, out, under, j === node.kids.length - 1, false));
 }
 

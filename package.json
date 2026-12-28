@@ -6,17 +6,22 @@
   "scripts": {
     "build": "node build.mjs",
     "check:corpus": "node data/check.mjs",
-    "test": "node --experimental-wasm-modules test/test.mjs"
+    "test": "node --experimental-wasm-modules --import ./test/svelte.mjs test/test.mjs",
+    "test:visual": "node test/visual.mjs compare"
   },
   "devDependencies": {
-    "alizarin": "file:.local/alizarin/alizarin-2.0.0-alpha.165.tgz",
-    "@alizarin/linked-text": "file:.local/alizarin/alizarin-linked-text-2.0.0-alpha.165.tgz",
     "@alizarin/datetime": "file:.local/alizarin/alizarin-datetime-2.0.0-alpha.165.tgz",
-    "@alizarin/napi": "file:.local/alizarin/alizarin-napi-2.0.0-alpha.165.tgz",
-    "@alizarin/linked-text-napi": "file:.local/alizarin/alizarin-linked-text-napi-2.0.0-alpha.165.tgz",
     "@alizarin/datetime-napi": "file:.local/alizarin/alizarin-datetime-napi-2.0.0-alpha.165.tgz",
+    "@alizarin/linked-text": "file:.local/alizarin/alizarin-linked-text-2.0.0-alpha.165.tgz",
+    "@alizarin/linked-text-napi": "file:.local/alizarin/alizarin-linked-text-napi-2.0.0-alpha.165.tgz",
+    "@alizarin/napi": "file:.local/alizarin/alizarin-napi-2.0.0-alpha.165.tgz",
+    "alizarin": "file:.local/alizarin/alizarin-2.0.0-alpha.165.tgz",
     "esbuild": "0.28.2",
+    "esbuild-svelte": "^0.9.5",
     "lit": "^3.3.3",
-    "playwright": "1.66.1"
+    "pixelmatch": "^8.0.0",
+    "playwright": "1.66.1",
+    "pngjs": "^7.0.0",
+    "svelte": "^5.63.0"
   }
 }

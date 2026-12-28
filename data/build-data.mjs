@@ -74,7 +74,12 @@ const base = { dish: create('dish', e('Dish'), []), equipment: create('equipment
 // A Layer: the same nodes in every layer, so each layer's one Layer record composes like any other.
 const layerNodes = [add('layer', 'layer_name', 'string', X.dct + 'title', e('Text')), add('layer', 'layer_knows', 'string', X.dct + 'description', e('Text')),
   add('layer', 'layer_stack', 'number', e('stackOrder'), e('Value')), add('layer', 'layer_tab', 'number', e('tabOrder'), e('Value')),
-  add('layer', 'vocabularies', 'semantic', X.dct + 'conformsTo', X.dct + 'Standard', null, 'n'), under('vocabularies', 'vocabulary', 'string', X.rdfs + 'isDefinedBy', e('IRI'))];
+  add('layer', 'vocabularies', 'semantic', X.dct + 'conformsTo', X.dct + 'Standard', null, 'n'), under('vocabularies', 'vocabulary', 'string', X.rdfs + 'isDefinedBy', e('IRI')),
+  // What a layer covers, worked out when the book is built: a tile for each span its Layer record names
+  // (`span_of`), whose summary (how many values, the least and the most) and count of records an Aggregate
+  // function fills in, folding one node over the layer's own records. See SPANS, below.
+  add('layer', 'spans', 'semantic', e('covers'), e('Span'), null, 'n'), under('spans', 'span_of', 'string', X.rdfs + 'label', e('Text')),
+  under('spans', 'span_summary', 'non-localized-string', e('summary')), under('spans', 'span_records', 'number', e('recordsFolded'))];
 // A note a layer adds, linked to the Layer that added it: the dishes whose ingredients the original never names.
 const unlisted = () => [add('dish', 'unlisted', 'semantic', e('unlisted'), e('Note'), null, 'n'), under('unlisted', 'unlisted_note', 'string', X.rdfs + 'comment', e('Text')),
   link('unlisted', 'unlisted_by', X.prov + 'wasAttributedTo', X.dcat + 'Dataset', 'layer', false)];
@@ -222,9 +227,11 @@ const put = (layer, model, key, tree, from = [], name) => {
 };
 const rule = (field, name) => ({ field, kind: 'computed', ref: `rule:${name}`, quote: cite(`rule:${name}`).text });
 
+// The spans a layer's Layer record names, each the fold of one number node over the layer's own records of a model.
+const SPANS = { plan: [{ of: 'actions', model: 'step', path: 'actions.action_no' }], qty: [{ of: 'amounts', model: 'step', path: 'amounts.quantity.value' }] };
 // Each layer's Layer record, in that layer.
-for (const l of C.layers.layers) put(l.key, 'layer', l.key, { layer_name: l.name, layer_knows: l.knows, layer_stack: l.stack, layer_tab: l.tab, vocabularies: l.vocabularies.map(v => ({ vocabulary: v })) },
-  [{ field: 'layer_name', kind: 'ours', ref: 'r-layers', quote: cite('r-layers').text }], cap(l.name));
+for (const l of C.layers.layers) put(l.key, 'layer', l.key, { layer_name: l.name, layer_knows: l.knows, layer_stack: l.stack, layer_tab: l.tab, vocabularies: l.vocabularies.map(v => ({ vocabulary: v })), spans: SPANS[l.key]?.map(s => ({ span_of: s.of })) },
+  [{ field: 'layer_name', kind: 'ours', ref: 'r-layers', quote: cite('r-layers').text }, ...SPANS[l.key] ? ['span_summary', 'span_records'].map(f => rule(f, 'span')) : []], cap(l.name));
 
 // original: names, and each step's dishes, stage and the words it comes from, verbatim.
 for (const d of D.dishes) put('original', 'dish', d.key, { dish_name: d.label, optional: !!d.optional }, sourcesOf(d, [['label', 'dish_name'], ['optional']].filter(([f]) => d[f] != null)), d.label);
@@ -332,6 +339,24 @@ for (const q of D.equipment) { const k = C.kit.equipment[q.key] ?? {};
   put('kit', 'equipment', q.key, { equipment_class: k.wikidata, compartments: k.compartments, usual_setting: k.usual_setting }, sourcesOf(k, [['wikidata', 'equipment_class'], ['compartments'], ['usual_setting']].filter(([f]) => k[f] != null))); }
 
 // What the page needs beside the layers: the stages and the sources, for the margins and the provenance.
+// ---- Spans -------------------------------------------------------------------------------------------------
+// Each span's values, by Alizarin's Aggregate function, declared on that layer's Layer graph: run once here, in a
+// registry holding only the layer's own records, so the fold is over what that layer gives and nothing else.
+const AGGREGATE = '60000000-0000-0000-0000-000000000003', FOLD = '60000000-0000-0000-0000-000000000004';
+for (const [l, spans] of Object.entries(SPANS)) {
+  const g = models[l].layer, rec = layers[l].resources.layer[0], id = rec.resourceinstance.resourceinstanceid;
+  const ng = nodegroup(g, 'spans'), of = g.nodes.find(n => n.alias === 'span_of').nodeid;
+  g.functions_x_graphs = [{ id: `fxg-spans-${l}`, function_id: AGGREGATE, graph_id: G.layer, config: { provider: FOLD, config: { items: spans.map(s => ({
+    tileid: rec.tiles.find(t => t.nodegroup_id === ng && t.data[of]?.en?.value === s.of).tileid, graph: G[s.model], path: s.path, datatype: 'number',
+    into: { span_summary: 'summary', span_records: 'resources' } })) } } }];
+  for (const m of new Set([...spans.map(s => s.model), 'layer'])) napi.registerGraph(JSON.stringify({ graph: [models[l][m]] }));
+  const registry = new napi.RegistryHandle();
+  registry.mergeFromResourcesJson(JSON.stringify([rec, ...new Set(spans.flatMap(s => layers[l].resources[s.model]))]), true, false);
+  const wrote = plain(registry.applyAggregateFunctions(id));
+  if (wrote.length !== spans.length * 2) throw Error(`${l}: the Aggregate wrote ${JSON.stringify(wrote)}`);
+  rec.tiles = plain(registry.getFull(id)).tiles;
+}
+
 fs.writeFileSync(out, JSON.stringify({ vocab: VOCAB, layers,
   layer_info: C.layers.layers,   // what the tabs say and the stack order: the same as each layer's Layer record
   stages: D.stages.map(s => ({ key: s.key, label: s.label, order: s.order, day: s.day, said: sourcesOf(s, [['label'], ['day']].filter(([f]) => s[f] != null)) })),

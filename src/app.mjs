@@ -1,7 +1,9 @@
 // recipe-book.html: the recipe book alone, drawn from the corpus composed for the active layers.
-import { ready, loadNames, compose } from './records.mjs';
+import { ready, loadNames } from './records.mjs';
 import { esc } from './esc.mjs';
-import { book, about, backOf, backPage } from './book.mjs';
+import { book, about, backOf, backPage, isDish } from './book.mjs';
+import { bookState } from './state.svelte.js';
+import { showDish, hideDish } from './view/mount.svelte.js';
 import { back } from './back.mjs';
 // Starches' layered provider, site instance and layered record; or (built without Starches) ours and the plain table.
 import { GRID, gridTable, showGrid, layered, site } from 'rb-starches';
@@ -23,9 +25,8 @@ const MARKS = {
   flow: '<path d="M4 21C6 9 15 7 22 8" fill="none" stroke="#A3283A" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/><path d="M24 8l-6-3v6z" fill="#A3283A"/>',
   plan: '<circle cx="8" cy="14" r="5.5" fill="none" stroke="#2A4FA2" stroke-width="1.75"/><path d="M14 14h7" stroke="#2A4FA2" stroke-width="2" stroke-linecap="round"/><path d="M26 14l-6-3.5v7z" fill="#2A4FA2"/>',
 };
-const STACK = data.layer_info.map(l => l.key);   // every layer, from corpus/layers.json
-const on = new Set(STACK), serving = '14:00', base = about(data);
-let R, busy = 0, drawn = 0;
+const serving = '14:00', base = about(data);
+let R = null, on = new Set(), drawn = 0, hashDrawn = null;
 const folded = new Set();   // on the back: the nodegroups folded shut
 const leaf = () => { const [v, k] = location.hash.slice(1).split('/'); return v === 'book' ? k || null : null; };
 const over = () => location.hash.slice(1).split('/')[2] === 'over';
@@ -34,24 +35,24 @@ const anchor = () => { const [v, k, a] = location.hash.slice(1).split('/'); retu
 const flash = el => { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); };
 const clock = ticks => { const [h, m] = serving.split(':').map(Number), t = ((h * 60 + m + ticks / 60) % 1440 + 1440) % 1440; return `${String(t / 60 | 0).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
 
+// A page, drawn for the records and the address: a dish's by its components (view/DishPage.svelte), the rest as
+// strings; the back of any page as Starches' tree grid, or (built without Starches) our table.
 async function draw() {
   const k = leaf(), c = { ...base, R, on, leaf: k, serving, clock, text: s => stepText(R, s), marks: MARKS }, mine = ++drawn;
-  const grid = over() && GRID ? await gridTable(c, backOf(c)) : null;
-  const h = over() ? backPage(c, grid ? '<div class="grid"><rb-backtree></rb-backtree></div>' : await back(c, backOf(c))) : book(c);
-  if (mine !== drawn) return;
-  $('view').innerHTML = h; fold();
-  if (grid) await showGrid($('view').querySelector('rb-backtree'), c, grid);
+  if (!over() && isDish(c)) { showDish($('view'), c, k); }
+  else {
+    const grid = over() && GRID ? await gridTable(c, backOf(c)) : null;
+    const h = over() ? backPage(c, grid ? '<div class="grid"><rb-backtree></rb-backtree></div>' : await back(c, backOf(c))) : book(c);
+    if (mine !== drawn) return;
+    hideDish(); $('view').innerHTML = h; fold();
+    if (grid) await showGrid($('view').querySelector('rb-backtree'), c, grid);
+  }
   document.title = k === 'sources' ? 'The original, line by line' : PAGES[k] ? `${PAGES[k]} · The recipe book` : k && R.dish[k] ? `${R.dish[k].dish_name} · The recipe book` : 'The recipe book';
-}
-async function update() {
-  const mine = ++busy, r = await compose(data, STACK.filter(k => on.has(k)), layered(data));
-  if (mine !== busy) return; R = r; await draw();
 }
 // Switching a layer is the site's `layers` event: the keys of the layers now on. The book redraws on it, as
 // anything else on the page listening may.
-let updating = Promise.resolve();
-site.on('layers', keys => { on.clear(); for (const k of keys) on.add(k); updating = update(); });
-const setLayers = next => { site.emit('layers', STACK.filter(k => next.has(k))); return updating; };
+let state;   // once Alizarin is ready: bookState, below
+const setLayers = next => state.setLayers(next);
 const toggle = (k, to = !on.has(k)) => { const next = new Set(on); to ? next.add(k) : next.delete(k); return setLayers(next); };
 // Folding on the back: every nodegroup starts open but the sources (where each value came from), which start
 // shut, their count showing; click a group's name to shut or open it.
@@ -71,13 +72,21 @@ document.addEventListener('click', e => {
   if (f) { const p = f.dataset.fold; folded.has(p) ? (folded.delete(p), folded.add(`open:${p}`)) : (folded.add(p), folded.delete(`open:${p}`)); return fold(); }
   const b = e.target.closest('[data-toggle],[data-on],[data-all],[data-only]'); if (!b || !R) return;
   const d = b.dataset, focus = d.toggle && document.activeElement === b ? `[data-toggle="${d.toggle}"]` : null;
-  (d.toggle ? toggle(d.toggle) : d.on ? toggle(d.on, true) : setLayers(new Set(STACK.filter(k => d.only ? k === d.only : d.all))))
+  (d.toggle ? toggle(d.toggle) : d.on ? toggle(d.on, true) : setLayers(new Set(state.stack.filter(k => d.only ? k === d.only : d.all))))
     .then(() => { if (focus) document.querySelector(`.tabs ${focus}`)?.focus(); });
 });
 const pick = e => { const w = e.target.closest?.('.wheel'); if (!w) return; const g = e.type === 'mouseout' || e.type === 'focusout' ? null : e.target.closest('[data-ing]')?.dataset.ing ?? null;
   w.classList.toggle('dim', !!g); w.querySelectorAll('[data-ing]').forEach(x => x.classList.toggle('on', x.dataset.ing === g)); };
 for (const t of ['mouseover', 'mouseout', 'focusin', 'focusout']) document.addEventListener(t, pick);
-addEventListener('hashchange', async () => { if (!R) return; await draw(); const a = anchor() && document.getElementById(anchor());
-  if (a) { a.scrollIntoView({ block: 'center' }); flash(a); } else scrollTo(0, 0); });
-try { await ready; loadNames(data); await setLayers(on); { const a = anchor() && document.getElementById(anchor()); if (a) { a.scrollIntoView({ block: 'center' }); flash(a); } } document.body.dataset.ready = '1'; setTimeout(() => { document.body.dataset.hinted = '1'; }, 4000); }   // the corner lifts on the first page only
+// Going to a page: to its anchor, if the address names one, else to its top.
+const arrive = () => { const a = anchor() && document.getElementById(anchor()); if (a) { a.scrollIntoView({ block: 'center' }); flash(a); } else if (hashDrawn !== null) scrollTo(0, 0); };
+try {
+  await ready; loadNames(data);
+  state = bookState(data, layered, site);
+  state.watch(async (records, hash) => {
+    R = records.R; on = records.on; await draw();
+    if (hash !== hashDrawn) { arrive(); hashDrawn = hash; }
+    if (!document.body.dataset.ready) { document.body.dataset.ready = '1'; setTimeout(() => { document.body.dataset.hinted = '1'; }, 4000); }   // the corner lifts on the first page only
+  });
+}
 catch (e) { $('view').textContent = `The recipe book could not start: ${e?.message ?? e}`; throw e; }

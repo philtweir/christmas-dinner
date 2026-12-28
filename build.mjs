@@ -8,11 +8,14 @@
 //                                       index.html, app.js, Alizarin's WASM and its extensions' beside app.js, and
 //                                       the definitions in definitions/, fetched once the page loads
 //
+//   DEBUG=1 with any of these                  the script unminified, to read a stack trace
+//
 // A single file has Alizarin and its extensions each with its WASM inlined (their `/inline` builds); a bundle
 // takes their plain builds, which fetch each WASM from beside the script.
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { build } from 'esbuild';
+import sveltePlugin from 'esbuild-svelte';
 
 const here = f => new URL(f, import.meta.url).pathname;
 const nm = f => here(`node_modules/${f}`);
@@ -40,10 +43,12 @@ const alias = {
   },
 };
 const js = (await build({
-  entryPoints: [here('src/app.mjs')], bundle: true, format: 'esm', write: false, logLevel: 'error', minify: true, alias,
+  entryPoints: [here('src/app.mjs')], bundle: true, format: 'esm', write: false, logLevel: 'error', minify: !process.env.DEBUG, alias,
   nodePaths: [here('node_modules')],
   tsconfigRaw: { compilerOptions: { experimentalDecorators: true, useDefineForClassFields: false } },   // as Starches compiles its components
   external: ['fs', 'path', 'url', 'module', 'crypto', '@alizarin/napi', '@alizarin/linked-text-napi', '@alizarin/datetime-napi'],
+  // The components (src/view/*.svelte) and the modules with runes (*.svelte.js), compiled for the browser.
+  plugins: [sveltePlugin({ compilerOptions: { css: 'external' } })], mainFields: ['svelte', 'browser', 'module', 'main'], conditions: ['svelte', 'browser'],
 })).outputFiles[0].text;
 
 const css = fs.readFileSync(here('src/book.css'), 'utf8');
