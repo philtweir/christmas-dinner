@@ -1,0 +1,66 @@
+/* Flax & Teal white paper. Colours and faces from flaxandteal.co.uk. */
+@font-face { font-family: 'Kumbh Sans'; font-weight: 100 900; src: url(fonts/kumbh-sans-4.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Kumbh Sans'; font-weight: 100 900; src: url(fonts/kumbh-sans-3.woff2) format('woff2'); unicode-range: U+0100-02AF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113; }
+@font-face { font-family: 'League Gothic'; src: url(fonts/leaguegothic-regular-webfont.woff) format('woff'); }
+
+:root {
+  --teal: #334b4e; --teal-2: #49696c; --teal-light: #9bccc1; --teal-pale: #f1f7f5; --teal-mist: #b9dcd5;
+  --gold: #c6bd76; --gold-dark: #786a39; --cream: #e0dbd1; --ink: #1f2b2d; --mute: #5d6a6b;
+  --sans: 'Kumbh Sans', sans-serif; --display: 'League Gothic', 'Kumbh Sans', sans-serif;
+}
+
+@page {
+  size: A4; margin: 24mm 20mm 22mm 24mm;
+  @top-left { content: 'Layered Records'; font: 500 7.5pt var(--sans); color: var(--mute); letter-spacing: .06em; text-transform: uppercase; vertical-align: bottom; padding-bottom: 5mm; }
+  @top-right { content: 'Flax & Teal'; font: 500 7.5pt var(--sans); color: var(--gold-dark); letter-spacing: .06em; text-transform: uppercase; vertical-align: bottom; padding-bottom: 5mm; }
+  @bottom-right { content: counter(page); font: 600 8pt var(--sans); color: var(--teal); vertical-align: top; padding-top: 6mm; }
+}
+@page cover { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-right { content: none } }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: var(--sans); font-size: 10pt; line-height: 1.55; color: var(--ink); font-optical-sizing: auto; font-kerning: normal; hyphens: auto; }
+
+/* The cover: full bleed, dark teal. */
+.cover { page: cover; break-after: page; height: 297mm; box-sizing: border-box; background: var(--teal); color: var(--cream);
+  display: flex; flex-direction: column; padding: 26mm 24mm 22mm; position: relative; }
+.cover::after { content: ''; position: absolute; left: 24mm; right: 24mm; bottom: 58mm; border-top: .6pt solid var(--gold); }
+.cover .logo { width: 62mm; }
+.cover-main { margin-top: auto; margin-bottom: 52mm; }
+.cover .kicker { font: 600 9pt var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 0 0 4mm; }
+.cover h1 { font: 400 64pt/0.95 var(--display); letter-spacing: .01em; text-transform: uppercase; margin: 0; color: #fff; }
+.cover .subtitle { font: 400 15pt/1.35 var(--sans); color: var(--teal-mist); margin: 6mm 0 0; max-width: 140mm; }
+.cover-foot { display: flex; justify-content: space-between; align-items: flex-end; font: 400 9pt/1.5 var(--sans); }
+.cover-foot p { margin: 0; } .cover-foot .when { text-align: right; color: var(--teal-mist); }
+.cover-foot b { font-weight: 600; font-size: 11pt; color: #fff; }
+
+/* Text pages. */
+main { orphans: 3; widows: 3; }
+h2 { font: 600 14pt/1.25 var(--sans); color: var(--teal); margin: 7mm 0 3mm; break-after: avoid; }
+h3 { font: 600 11pt/1.3 var(--sans); color: var(--teal); margin: 5mm 0 2mm; break-after: avoid; }
+p { margin: 0 0 2.6mm; }   /* ragged right: Kumbh Sans is wide, and justified it opens gaps */
+em { font-style: italic; }
+a { color: var(--teal-2); text-decoration: none; }
+.abstract { background: var(--teal-pale); border-left: 2.4pt solid var(--gold); padding: 4.5mm 6mm 2.5mm; margin: 0 0 6mm; font-size: .95em; }
+.abstract b:first-child { font-family: var(--sans); color: var(--teal); }
+figure { margin: 5mm 0; break-inside: avoid; }
+figure img { display: block; max-width: 100%; max-height: 90mm; margin: 0 auto; border: .5pt solid var(--teal-mist); }
+figcaption { text-align: center; }
+figcaption { font: 400 8.5pt/1.45 var(--sans); color: var(--mute); margin-top: 2.2mm; }
+figcaption b { font-weight: 600; color: var(--gold-dark); }
+.references { border-top: .6pt solid var(--teal-mist); margin-top: 6mm; padding-top: 3mm; font: 400 7.8pt/1.45 var(--sans); color: var(--mute); }
+.references ol { margin: 0; padding-left: 5mm; } .references li { margin-bottom: 1.2mm; } .references li::marker { color: var(--gold-dark); font-weight: 600; }
+.references p { text-align: left; margin: 0; }
+
+.colophon { display: flex; gap: 5mm; align-items: center; margin-top: 5mm; padding-top: 2.5mm; border-top: .6pt solid var(--gold); font: 400 7pt/1.4 var(--sans); color: var(--mute); break-inside: avoid; }
+.colophon img { width: 22mm; } .colophon p { margin: 0; text-align: left; }
+
+ul, ol { margin: 0 0 2.6mm; padding-left: 5mm; } li { margin-bottom: 1mm; }
+table { hyphens: manual; border-collapse: collapse; width: 100%; margin: 4mm 0 5mm; font: 400 8pt/1.35 var(--sans); break-inside: avoid; }
+th { text-align: left; font-weight: 600; color: var(--teal); border-bottom: .8pt solid var(--teal); padding: 1.2mm 2mm 1.2mm 0; }
+td { border-bottom: .4pt solid var(--teal-mist); padding: 1.1mm 2mm 1.1mm 0; vertical-align: top; }
+td[align=right], th[align=right] { text-align: right; padding-right: 0; }
+code { font-size: .92em; color: var(--teal-2); }
+.note { font-size: 8.5pt; color: var(--mute); }
+/* A proposition, set off from the text. */
+.prop { border-left: 1.6pt solid var(--teal-light); padding: .5mm 0 .5mm 4.5mm; margin: 3.5mm 0; break-inside: avoid; }
+.prop p:last-child { margin-bottom: 0; }

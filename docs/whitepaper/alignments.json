@@ -1,0 +1,9 @@
+{
+ "about": "Four alignments of the authors' own, to the upper ontology BFO and to IAO. No publisher asserts them, and no domain expert has reviewed them: classes.mjs reports what follows from them separately.",
+ "alignments": [
+  {"class": "https://example.org/recipe-book#Dish", "beneath": "http://purl.obolibrary.org/obo/BFO_0000040", "why": "a dish is a material thing, cooked once and eaten once"},
+  {"class": "https://example.org/recipe-book#Ingredient", "beneath": "http://purl.obolibrary.org/obo/BFO_0000040", "why": "an ingredient is a portion of something material"},
+  {"class": "https://example.org/recipe-book#Place", "beneath": "http://purl.obolibrary.org/obo/BFO_0000040", "why": "the book's places are pieces of equipment"},
+  {"class": "https://schema.org/CreativeWork", "beneath": "http://purl.obolibrary.org/obo/IAO_0000030", "why": "a creative work, a recipe among them, is information that can be copied"}
+ ]
+}
