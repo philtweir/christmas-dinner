@@ -1,14 +1,14 @@
 # Layered Records: the white paper
 
-`whitepaper.md` is the text; `build.mjs` and `paper.css` make the PDF. It is a draft; its DOI is [10.5281/zenodo.25826952](https://doi.org/10.5281/zenodo.25826952).
+`whitepaper.md` is the text; `build.mjs` and `paper.css` make the PDF. This is version 0.3, published on 31 December 2026 as [10.5281/zenodo.25826952](https://doi.org/10.5281/zenodo.25826952). [10.5281/zenodo.25826951](https://doi.org/10.5281/zenodo.25826951) always leads to the latest version. A new version needs a DOI of its own on the cover (`doi:` in `whitepaper.md`), reserved on Zenodo before the PDF is built.
 
 From the repository root:
 
 ```sh
 npm ci
 node build.mjs                          # the book, whose layers the checks read
-node docs/whitepaper/laws.mjs           # section 5.2: the model's propositions, on the book and on random stacks
-node docs/whitepaper/classes.mjs        # section 5.3: whether the layers' classes are compatible
+node docs/whitepaper/laws.mjs           # section 6.2: the model's propositions, on the book and on random stacks
+node docs/whitepaper/classes.mjs        # section 6.3: whether the layers' claims of identity survive the axioms
 npx playwright install chromium-headless-shell
 node docs/whitepaper/build.mjs          # writes dist/whitepaper.pdf
 ```

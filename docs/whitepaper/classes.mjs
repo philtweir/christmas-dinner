@@ -3,19 +3,23 @@
 //
 //   node docs/whitepaper/classes.mjs        (after `node build.mjs`)
 //
-// Two ways of putting the layers together are compared:
+// Three ways of putting the layers together are compared:
 //   flat           every layer's statements about one identifier are about one thing
 //   one graph each a layer's statements are about that layer's own thing, and nothing is inferred across layers
+//   identity       for each model, only the layers that relations.json relates to the base by owl:sameAs are about
+//                  one thing (the paper's section 3)
 // It is a check for one kind of contradiction, not a full reasoner: a thing's classes are those it is given and
 // those the domains and ranges of its properties imply, with every class above them; it is contradictory if two of
 // those are declared disjoint. A contradiction in the flat reading is a finding, not a failure, and is printed.
-// It exits 1 only if a layer contradicts itself under the published axioms.
+// It exits 1 only if a layer contradicts itself under the published axioms, or relations.json claims an identity
+// that the axioms and alignments refute.
 import { readFileSync } from 'node:fs';
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const { layers } = read('../../dist/recipe-book-layers.json');
 const axioms = read('axioms.json');
 const { alignments } = read('alignments.json');
+const relations = read('relations.json');
 
 const index = pairs => pairs.reduce((m, [a, b]) => m.set(a, [...(m.get(a) ?? []), b]), new Map());
 const above = up => { const known = new Map(); return start => {
@@ -92,5 +96,34 @@ for (const [title, extra] of [['published axioms only', []], [`and ${alignments.
   }
   if (!extra.length && apart.length) failed = true;
 }
-console.log(failed ? 'a layer contradicts itself' : 'classes ok: no layer contradicts itself');
+
+// The identity subset, model by model: the base and the layers whose relation to it is owl:sameAs.
+const SAME = 'http://www.w3.org/2002/07/owl#sameAs';
+const modelOf = new Map();   // record -> model
+for (const { resources } of Object.values(layers)) for (const [m, rs] of Object.entries(resources)) for (const r of rs) modelOf.set(r.resourceinstance.resourceinstanceid, m);
+const speaks = new Map(Object.keys(layers.base.graphs).map(m => [m, new Set()]));   // model -> layers that describe or point to its records
+for (const [thing, statements] of things) if (modelOf.has(thing)) for (const s of statements) speaks.get(modelOf.get(thing)).add(s.layer);
+const relation = (layer, model) => relations.except.find(e => e.layer === layer && e.model === model)?.property ?? relations.default;
+const everywhere = [...speaks].reduce((n, [, ls]) => n + ls.size, 0);
+console.log(`identity subsets, from relations.json (${everywhere} layer and model pairs, ${relations.except.length} of them not owl:sameAs):`);
+for (const [title, extra] of [['base kinds not defined', []], ['base kinds defined, by the alignments', alignments.map(a => [a.class, a.beneath])]]) {
+  const classesAbove = above(index([...axioms.subClassOf, ...extra]));
+  console.log(`  ${title}:`);
+  for (const [model, ls] of speaks) {
+    const kind = list(layers.base.graphs[model].nodes.find(n => n.istopnode).ontologyclass);
+    const records = [...things].filter(([t]) => modelOf.get(t) === model);
+    // For each record and axiom, the layers that put it on each side; the base's kind is always there.
+    const sides = records.flatMap(([thing, st]) => axioms.disjointWith.map(ab => [thing, ...ab.map(side =>
+      [...kind.map(c => ({ layer: 'base', class: c })), ...st].filter(s => classesAbove(s.class).has(side)).map(s => s.layer))])).filter(([, a, b]) => a.length && b.length);
+    const refuted = on => new Set(sides.filter(([, a, b]) => [a, b].every(side => side.some(l => l === 'base' || on.has(l)))).map(([t]) => t)).size;
+    const all = [...ls], same = all.filter(l => relation(l, model) === SAME);
+    const holds = Array.from({ length: 2 ** all.length }, (_, i) => all.filter((_, k) => i >> k & 1)).filter(s => !refuted(new Set(s)));
+    const maximal = holds.filter(s => !holds.some(t => t.length > s.length && s.every(l => t.includes(l))));
+    const n = refuted(new Set(same));
+    console.log(`    ${model}: owl:sameAs for all ${all.length} layers refuted on ${refuted(ls)} of ${records.length} records; for the ${same.length} stated, on ${n}; `
+      + `${maximal.length} maximal consistent set${maximal.length > 1 ? 's' : ''}, leaving out ${maximal.map(s => all.filter(l => !s.includes(l)).join('+') || 'none').join(' or ')}`);
+    if (n) failed = true;
+  }
+}
+console.log(failed ? 'a layer contradicts itself, or a stated identity is refuted' : 'classes ok: no layer contradicts itself, and no stated identity is refuted');
 process.exit(failed ? 1 : 0);

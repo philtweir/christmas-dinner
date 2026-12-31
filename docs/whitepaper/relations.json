@@ -1,0 +1,18 @@
+{
+ "about": "Relation maps for the paper's section 3: for a layer and a model, the property from the layer's individual to the base's. Every layer and model not listed under `except` is `default`. This is the authors' proposal, made for the check; the book's own data does not state it, and no domain expert has reviewed it.",
+ "default": "http://www.w3.org/2002/07/owl#sameAs",
+ "except": [
+  {
+   "layer": "recipe",
+   "model": "dish",
+   "property": "https://example.org/recipe-book#recipeFor",
+   "why": "the recipe site describes a recipe, which can be cooked many times; the base's record is one dish. A placeholder: no published property has been settled on"
+  },
+  {
+   "layer": "flow",
+   "model": "step",
+   "property": "http://purl.org/net/p-plan#correspondsToStep",
+   "why": "what happened in the kitchen carries out the planned step, and is not that step"
+  }
+ ]
+}

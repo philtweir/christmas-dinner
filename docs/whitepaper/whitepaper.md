@@ -1,85 +1,130 @@
 ---
 title: Layered Records
-subtitle: Switchable ontology layers over one knowledge graph, worked through a family Christmas dinner
+subtitle: Switchable knowledge graph layers beyond ontological identity
 author: Phil Weir
 org: Flax & Teal Limited
 date: December 2026
-version: Version 0.2 (draft)
+version: Version 0.3
 doi: doi.org/10.5281/zenodo.25826952
 licence: CC BY 4.0
 ---
 
 ::: abstract
-**Abstract.** A record of a real process rarely belongs to one domain. A turkey is a bird, an ingredient, a set of nutrients and a part of a regional tradition, and each of those has its own ontology. We describe *layered records*: shared record identifiers over which each ontology lays its own layer of fields, values and sources, so that a reader can switch any layer on or off. We give the idea a small formal basis. A layer is a set of entries on shared identifiers, and a stack of layers is read by one fixed rule. When no two layers disagree on a single-valued group of fields, the reading is the union of the layers, whatever their order, and switching a layer off removes exactly what that layer alone said. Where layers do disagree, the reading is an override by priority, and those guarantees go. A shared identifier is read as a correspondence between the layers' individuals, not as a claim of identity. We work the model through an informally dictated family recipe for a Christmas dinner of eighteen dishes, built with the open-source Alizarin libraries on records in the Arches format; its ten layers meet the condition, checked under all 1,024 combinations. Agreeing on every value, some layers still disagree about what a thing is: merged into one graph, they contradict the published axioms of PROV-O under 510 of those combinations, and kept as one graph each, under none. We set it beside three other uses of the same model, layered by source, by scope and by owner, and say what remains ungrounded.
+**Abstract.** A record of a real process rarely belongs to one domain. A resource can be an ingredient, a set of nutrients and a part of a regional tradition, and each of those has its own ontology. We describe *layered records*: shared record identifiers over which each ontology lays its own layer of fields, values and sources, so that a reader can switch any layer on or off. We give the idea a small formal basis. A layer is a set of entries on shared identifiers, and a stack of layers is read by one fixed rule. When no two layers disagree on a single-valued group of fields, the reading is the union of the layers, whatever their order, and switching a layer off removes exactly what that layer alone said. Where layers do disagree, the reading is an override by priority, and those guarantees go. A shared identifier gathers the layers' descriptions into a *bundle*, and is not a claim of identity. How each layer's individual relates to the base's is stated, model by model, and the layers that state identity form a subset whose claim can be tested against published axioms. We work the model through an informally dictated recipe of eighteen dishes, built with the open-source Alizarin libraries on records in the Arches format; its ten layers meet the condition for a union, checked under all 1,024 combinations. Agreeing on every value, some layers still disagree about what a thing is: merged into one graph, they contradict the published axioms of PROV-O under 510 of those combinations. Stating two relations other than identity, out of 36, removes every contradiction the check finds. We set the model beside three other uses of it, layered by source, by scope and by owner, and say what remains ungrounded.
 :::
 
-## 1. One thing, many meanings
+## 1. Introduction
 
-Ontologies are usually adopted one at a time. An organization chooses a model for its domain, maps its data into it, and gains a shared vocabulary. What it does not gain is the context held in other domains about the same things: the building material that is also the subject of new research, or the ingredient that is also an allergen. Formal work on this has a long history, from contexts as first-class objects [@mccarthy; @guha] and contextualized ontologies with explicit bridges between them [@cowl; @ddl], to the CIDOC CRM's family of harmonized extensions [@doerr] and the distinction between what a thing *is* and the roles it plays [@ontoclean]. Recent proposals attach contexts to individual statements [@nixon].
+Organizations usually adopt one ontology at a time. They choose a model for their domain, map data into it and gain a shared vocabulary. What they do not gain is what other domains know about the same things: the building material that is also the subject of new research, or the ingredient that is also an allergen.
 
-Our contribution is practical, and deliberately narrow. We keep each ontology whole, as its own layer over shared records, so that what each one says, and on whose authority, stays visible and can be switched off. The records stay in an ordinary, widely deployed format. We do not offer a logic for integrating ontologies. We offer a rule for composing records, the condition under which that rule is a plain union, and tests that the condition holds in a worked example. Section 2 states the model, sections 3 to 5 work it through and check it, section 6 compares three other uses of it, and section 8 says what it does not establish.
+Two routes are common. One is to merge the descriptions into a single graph, so that a resource carries every domain's classes and properties. This is convenient, but it asserts that all the descriptions are of one individual, and the linked-data literature documents what follows when identity is asserted loosely [@sameas; @raad]. The other is to keep each description in its own context and relate the contexts by explicit mappings [@mccarthy; @guha; @ddl; @cowl]. This is sounder, but asks more of publishers and leaves open what a reader should be shown.
 
-The example is small and informal on purpose: a Christmas dinner, as dictated by the family member who cooks it, typed as it was said, with its inconsistencies intact. Small enough to check exhaustively, it is still a real process with real problems: steps on several days, shared equipment, unstated quantities and a sauce that changes name halfway through.
+We describe a practical position between the two. Each ontology contributes a *layer* over shared record identifiers. Layers are composed by a fixed rule, and can be switched on or off by the reader. A shared identifier brings descriptions together without asserting that they describe one individual; where identity is meant, it is stated, and can be tested. The paper contributes:
 
-## 2. The model
+1. a model of layered records, with the condition under which reading a stack of layers is a plain union (section 2);
+2. an account of identity across layers, in which each layer's relation to a common base is stated for each model, and the layers claiming identity form a subset that axioms can refute (section 3);
+3. a worked example, checked exhaustively over every combination of its layers (sections 4 to 6); and
+4. a comparison with three other systems that divide records by source, scope and owner, using the same composition rule (section 7).
 
-### 2.1 Records, groups, entries and layers
+We do not offer a logic for integrating ontologies, and the axioms we test are a small part of what a full reasoner would use. Section 9 sets out these limits.
 
-A *model* describes one kind of thing (a dish, a step) as a tree of *groups* of fields. A group is *single*, holding at most one entry for a record or for a parent entry, or it is a *list*. A *record* is an identifier, derived deterministically from its kind and its key, so that anyone who names the turkey names the same record without consulting anyone else. An *entry* belongs to one record and one group, may hang under a parent entry, and holds values for some of its group's fields. (In Arches' terms these are resource models, nodegroups, resource instances and tiles [@arches].) We call a record, a single group and a parent together a *slot*: a place where at most one entry belongs.
+## 2. Layered records
 
-A *layer* has three parts: a fragment of each model, being the groups and fields it uses and the classes and properties it gives them; a set of entries; and a description of itself, the *Layer record*, which names it, lists the vocabularies it draws on and says what it knows. A layer adds only what its domain knows. The scheduling layer knows how long a step takes and when it starts, in OWL-Time terms [@owltime]; it says nothing about what an ingredient is, which is FoodOn's business [@foodon]. A record exists in a layer only in so far as the layer has an entry for it. Beneath the layers sits a *base* holding each model reduced to its root, an identity and nothing else, and no entries.
+### 2.1 Records, entries and layers
 
-A *stack* is a set of layers with a priority order. The order is part of the data, held in the Layer records, not an accident of loading.
+A *model* describes one kind of thing as a tree of *groups* of fields. A group is *single*, holding at most one entry for a record or for a parent entry, or it is a *list*. A *record* is an identifier, derived deterministically from its model and its key, so that independent parties using the same key arrive at the same identifier. An *entry* belongs to one record and one group, may hang under a parent entry, and holds values for some of its group's fields. (In Arches these are resource models, nodegroups, resource instances and tiles [@arches].) A record, a single group and a parent together make a *slot*, where at most one entry belongs.
+
+A *layer* has three parts: a fragment of each model it uses, with the classes and properties it gives to that fragment; a set of entries; and a *Layer record* that describes the layer itself. A layer adds only what its domain knows. A scheduling layer says how long a step takes, in the terms of OWL-Time [@owltime], and nothing about what an ingredient is, which is the business of FoodOn [@foodon].
+
+Beneath the layers is a *base*. It reduces each model to its root, with a class that says what kind of thing a record of that model stands for, and holds no entries. A *stack* is a base and a set of layers with a declared priority order.
 
 ### 2.2 Reading a stack
 
-The *reading* of a stack is one composed record for each identifier any layer speaks of, under one composed model. It is formed by a fixed rule.
+The *reading* of a stack is one composed record for each identifier that any layer speaks of, under one composed model. It is formed by three rules.
 
-1. **Models.** The model is the union of the layers' fragments. A field that several layers describe is one field, with the description of the highest layer and the classes of all of them.
+1. **Models.** The composed model is the union of the layers' fragments. A field described by several layers is one field, with the description of the highest layer and the classes of all of them.
 2. **Lists.** The entries of a list group are the union of every layer's entries for it.
 3. **Slots.** A slot takes the entry of the highest layer that gives it a value. An entry with no values never displaces one with values.
 
-Two points about the rule matter later. The unit that a higher layer replaces is the whole entry, not the field: a layer that speaks at a slot speaks for all of that slot's fields, and none are filled in from below. And the reading is defined on the whole stack. A reading no longer records which layer said what, so reading a reading together with a further layer gives the same result only under conditions, which section 5 tests.
+The unit of replacement is the entry, not the field: a layer that speaks at a slot speaks for all of that slot's fields. The reading does not itself record which layer said what, so anything that depends on the layers, as section 3 does, must be computed from the stack.
 
-### 2.3 Concordant stacks, and prioritized ones
+### 2.3 Concordant and prioritized stacks
 
-Two layers *disagree* at a slot if both give it values and the values differ. A stack is *concordant* if no two of its layers disagree anywhere.
+Two layers *disagree* at a slot if both give it values and the values differ. A stack is *concordant* if no two of its layers disagree anywhere, and *prioritized* otherwise.
 
 ::: prop
-**Proposition 1 (priority).** In any stack, the reading at a slot is the entry of the highest layer giving it a value, and every list is a union. So the priority order affects the reading only between layers that disagree.
+**Proposition 1 (priority).** In any stack, the reading at a slot is the entry of the highest layer giving it a value, and every list is a union. The priority order therefore affects the values read only where layers disagree.
 :::
 
 ::: prop
-**Proposition 2 (union).** The reading of a concordant stack is the union of its layers' entries, equal entries counted once, and is the same under every priority order.
+**Proposition 2 (union).** The reading of a concordant stack is the union of its layers' entries, equal entries counted once, and has the same values under every priority order.
 :::
 
 ::: prop
-**Proposition 3 (off means off).** If a stack is concordant, so is every subset of it; the reading of a subset is contained in the reading of the whole; and whatever the whole has beyond the subset was said by a layer outside the subset. Switching a layer off removes exactly what that layer alone said, and switching one on only adds.
+**Proposition 3 (removal).** Every subset of a concordant stack is concordant, and its reading is contained in the reading of the whole. Switching a layer off removes exactly what that layer alone said.
 :::
 
-Proposition 1 restates the rule. Proposition 2 follows: at a slot of a concordant stack every layer that gives values gives the same ones, so it does not matter which the rule keeps; and lists are unions already. Proposition 3 follows from Proposition 2, since a union grows with its parts. Under Proposition 2 a set of concordant layers behaves as a grow-only set does in replicated data [@crdt]: layers can be published separately, delivered in any order and installed independently, and two readers with the same layers hold the same records.
+Proposition 1 restates the rule. For Proposition 2, every layer that gives a value at a slot of a concordant stack gives the same one, so it does not matter which is kept, and lists are unions already. Proposition 3 follows, since a union grows with its parts. A set of concordant layers thus behaves like a grow-only replicated set [@crdt]: layers can be published separately and installed in any order, and readers with the same layers hold the same entries.
 
-A stack that is not concordant is *prioritized*. Its reading is an override, as in inheritance with exceptions, and it is not monotone: switching a layer on can hide a value, and switching one off can bring one back. This is often what is wanted, as when a correction should replace what it corrects. It asks more of the publisher, though. The order must be declared. The overrides should be reported, because a reader of the result cannot see them. And since a union cannot take anything away, removal needs a rule of its own: either an explicit empty entry, or a decision that nothing is ever removed.
+A prioritized stack is an override, as in inheritance with exceptions, and is not monotone: switching a layer on can hide a value. That is often wanted, as when a correction replaces what it corrects, but it asks more of the publisher. The order must be declared, overrides should be reported, and removing a value needs a convention of its own, since a union cannot take anything away.
 
-Concordance of values does not extend to names. Where two layers describe the same field, each may give it its own property, and the reading carries the highest layer's. In a concordant stack the values of a shared field are the same under every order, but the term for it is not.
+Concordance concerns values, not terms. Where two layers give one field different properties, the reading carries the higher layer's, even in a concordant stack.
 
-### 2.4 What a shared identifier asserts
+### 2.4 Provenance
 
-It is tempting to read a shared identifier as identity: the layers describe the same thing. That is stronger than we can justify, and the linked-data literature records what follows when identity is asserted loosely [@sameas]. In our own example the base calls a record a dish and the recipe-site layer calls it a schema.org Recipe; the planner's step is a P-Plan Step [@pplan] and the recipe site's a HowToStep. A dish and a recipe do not have the same criteria of identity in OntoClean's sense [@ontoclean]: the same recipe is cooked every year, and each year's dish is eaten once.
+Provenance has two grains. *Which layer said it* follows from the structure, since every entry belongs to a layer that describes itself. *Why the layer says it* is a design choice. In the worked example every value cites a source, in PROV-O's terms [@provo]: a passage of the original document, a later statement with its date, a photograph, an external vocabulary, a rule that computes it, or an interpretation by the modeller, marked as open to confirmation.
 
-We therefore take the weaker reading, that of distributed description logics and C-OWL [@ddl; @cowl]. Each layer describes its own domain in its own terms, and the shared identifier is a *correspondence* between the layers' individuals, one to one, of the kind those logics call a domain relation. A layer's class applies to that layer's individual. A composed record sets descriptions of corresponding things side by side; it does not assert that one thing falls under every layer's class. Three consequences follow.
+## 3. Identity across layers
 
-- **Export.** A contextual export, one named graph [@namedgraphs] for each layer, is faithful to the model. A flat export, with every layer's class on one resource, asserts multiple classification, and is sound only where the classes are compatible. In the worked example they are not, as section 5.3 shows. The composed model the reader sees does list every layer's class for a record: that is a display, and should not be exported as identity unchecked.
-- **Inference.** Nothing is inferred from one layer's axioms about another layer's values. Where the example derives a value across layers, such as a start time from durations and a serving time, it does so by a stated rule, which is recorded as the value's source.
-- **Safety.** A layer adds groups of its own, and under Proposition 3 adding it changes nothing that the other layers' fields hold. That is a structural counterpart to the safe, conservative reuse studied for ontology modules [@modular]. It is a property of the records. We make no claim that the ontologies' axioms extend one another conservatively.
+### 3.1 Why share an identifier?
 
-### 2.5 Provenance
+If layers may describe different individuals, it is fair to ask why they share an identifier at all. Ordinary usage suggests an answer. "The turkey had feathers" and "the turkey has dairy in it" are both easily understood of one Christmas dinner, although the bird and the dish are different things with different properties. One name can carry predicates suited to different but related things, a phenomenon studied in linguistics as *copredication* [@copredication]. People gather what they know under such names, and a record identifier derived from a name inherits the habit. We take this as a reason to gather descriptions under one identifier, and not as evidence that they describe one individual. What the descriptions have to do with one another must then be said.
 
-Provenance comes at two grains. *Which layer said it* is free: every entry is in a layer, and every layer describes itself. *Why the layer says it* is a design choice. In the worked example every value cites its source: a quotation from the original document; something told since, with its date; a photograph; an external vocabulary, read on a given date; a rule that computes it from other values; or a reading of the original by the modeller, stated as such and open to confirmation. The citation travels with the value and names its layer, using PROV-O's terms [@provo].
+### 3.2 Bundles and stated relations
 
-## 3. The worked example
+Let *S* be a stack with base *B*. For a record *r* of model *m*, write *B*(*r*) for the individual that the base's record stands for, and *L*(*r*) for the individual that layer *L* describes under the same identifier, whenever *L* has an entry for *r* or refers to it.
 
-The source is a single document, typed during a conversation over Christmas 2026: 35 headings and paragraphs, 839 words in all, with a few later additions from a step-by-step version of the same recipe, three things told afterwards, and eight photographs. From it we built 130 records: 18 dishes and 3 intermediate products (the ham's juices, for one), 40 steps, 48 ingredients, 8 pieces of equipment, 3 book pages and the 10 Layer records. The ten layers are shown in Table 1, in priority order.
+::: prop
+**Definition 1 (bundle).** The *record bundle* of *r* is *B*(*r*) together with every *L*(*r*). The *model bundle* of *m* is the base's root for *m* together with every layer's fragment of it. Belonging to one bundle asserts nothing about whether its members are identical.
+:::
+
+::: prop
+**Definition 2 (relation map).** A *relation map* for *S* is a partial function ρ that takes a layer and a model to a property. If ρ(*L*, *m*) = *p*, then *L*(*r*) *p* *B*(*r*) holds for every record *r* of *m* that *L* speaks of. If ρ(*L*, *m*) is undefined, the relation is *unstated*, and nothing follows.
+:::
+
+::: prop
+**Definition 3 (identity subset).** The *identity subset* of *S* for *m* is the base and every layer *L* for which ρ(*L*, *m*) is `owl:sameAs`.
+:::
+
+(A bundle here is not PROV-O's *Bundle*, a named set of provenance descriptions, which is closer to our layer.)
+
+Three features of the definitions matter in practice. The map is stated on the model bundle but speaks of individuals: `owl:sameAs` between a layer's dish and the base's gives one individual both classes, and does not make the classes equivalent. Every relation runs to the base, so two layers with relations other than identity are not thereby related to each other, unless the axioms of those properties say so. And the map belongs to the stack, not to the layer, because a layer cannot know how a given base uses its classes: two registers may both use a class for persons, one for people and the other for mentions of people in documents, and a layer that can be identified with the first cannot be identified with the second.
+
+### 3.3 Testing a claim of identity
+
+If the layers of an identity subset describe one individual, their classes all apply to it. For a record *r*, take the class the base gives it, the classes stated by the layers in the subset, those implied by the domains and ranges of the properties they use, and every superclass of these under a fixed set of axioms. The claim of identity is *refuted* at *r* if two of the resulting classes are declared disjoint.
+
+::: prop
+**Proposition 4 (monotonicity of refutation).** If a claim of identity is refuted at *r* for a set of layers, it is refuted at *r* for every larger set. If it is not refuted for a set, it is not refuted for any part of that set.
+:::
+
+Adding a layer can only add classes, and the axioms are fixed, so a disjoint pair once present remains; the second statement is the contrapositive of the first. A reader who switches layers off therefore never introduces a contradiction, and each refutation can be reported by the smallest sets of layers that produce it.
+
+The test is one-sided. It can refute a claim of identity but not establish one, and it is only as strong as the axioms supplied: where the base's class is not related to any published ontology, little can be refuted. Nor can it choose the map. There may be several maximal sets of layers that are not refuted, and which of them holds the base's individual is a matter of what the base means.
+
+### 3.4 Consequences
+
+**Merging and separation are two ends of one scale.** A *flat* merge, with every layer's statements on one resource, is the case where ρ is `owl:sameAs` throughout. One named graph for each layer [@namedgraphs], with no relations between them, is the case where ρ is nowhere defined. The identity subset lies between, chosen for each model.
+
+**Export.** Layers in the identity subset may share one resource. Every other layer's individual needs a resource of its own, linked to the base's by the stated property if there is one. The composed record of section 2.2 is a display of a bundle, and should not be exported as one resource unless the subset covers it.
+
+**Inference.** Axioms may be applied jointly within an identity subset. Outside it, one layer's axioms license no conclusion about another layer's individual except through the stated property.
+
+**Agreement.** Rule 3 of section 2.2 compares values by slot, whatever the relation between the layers. Two layers that describe different individuals and give a slot different values do not contradict each other, and one that gives the same value does not corroborate the other. Slots shared across the boundary of an identity subset should therefore be reported, or kept in separate groups.
+
+## 4. A worked example
+
+The source is a family's recipe for a Christmas dinner of eighteen dishes, dictated informally by the person who cooks it: 839 words, with a few later additions and eight photographs. It is small enough to check exhaustively, and still describes a real process, with steps over several days, shared equipment, unstated quantities and inconsistent names. From it we built 130 records in six models: 18 dishes and 3 intermediate products, 40 steps, 48 ingredients, 8 pieces of equipment, 3 pages and 10 Layer records. Table 1 lists the layers in priority order.
 
 | Layer | What it knows | Main vocabularies | Contributes to |
 |---|---|---|---:|
@@ -96,130 +141,122 @@ The source is a single document, typed during a conversation over Christmas 2026
 
 *Table 1. The ten layers. Each also contributes its own Layer record.*
 
-A reader chooses which layers are on, and the book shows the reading of that stack and nothing else. A field whose only source is a layer that is off is absent, not blank; a record that only an off layer knows of does not exist; and with every layer off there are no records at all. Four features of the example are worth drawing out.
+A reader chooses which layers are on, and the published book shows the reading of that stack and nothing else. With every layer off there are no records.
 
-![The layers of one dish, pigs in blankets, as the reader sees them on the back of its page. Each column is a layer; greyed columns are switched off.](docs/article/05-pigs-in-blankets-layers.png)
+![The layers of one dish, pigs in blankets, as the reader sees them. Each column is a layer; greyed columns are switched off.](docs/article/05-pigs-in-blankets-layers.png)
 
-**The stack is concordant, by construction.** Of its 757 slots, 170 are held by more than one layer. In 154 of those the layers give identical values: a dish's name comes from the original and again from the recipe site. In the other 16 one layer gives the value and the others hold an empty entry, a place to hang their own entries under. In none do two layers give different values. Interpretation is therefore added beside the original and never over it. The original says the ham cooks for "around 2h"; the clock layer holds a duration of two hours, marked approximate, citing those words, in a group of its own.
+**Interpretation is added beside the source.** The original says that the ham cooks for "around 2h". The clock layer holds a duration of two hours, marked approximate and citing those words, in a group of its own. Where the original gives no quantity, none is recorded, and the modeller's 33 interpretations are each marked for confirmation. As a result the stack is concordant. Of its 757 slots, 170 are held by more than one layer: in 154 the layers give identical values, and in 16 one layer gives the value and the others an empty entry.
 
-**Uncertainty is recorded, not resolved.** Where the original gives no quantity, the scales layer holds none. The book is left deliberately as a work in progress, so that a reader can see informal input becoming uncertainty markers and unspecified values rather than invented precision. Where the modeller had to choose (that unheated steps happen on the worktop, for instance), the choice is one of 33 stated readings, each marked for confirmation.
+![The values held for one step, each beside the layer and source it came from.](docs/article/06-melon-slicing-values.png)
 
-**Layers combine to answer questions none answers alone.** Which oven is busiest twenty minutes before serving, and whether the air fryer can take the overflow, needs the clock layer's times, the kitchen layer's equipment and the cook's knowledge of what goes into what. With all three on, the composed records hold enough for an assistant to answer it; with any one off, they do not, and nothing pretends otherwise.
+**Layers combine.** Which equipment is in use shortly before serving can be answered only from the clock layer's times and the kitchen layer's equipment together, and to say for which dish needs the planner's layer as well. Views that depend on several layers, such as the timeline and the shopping list, are themselves records, in a layer of their own.
 
-![The values held for one step, slicing the melon, each beside the layer and source it came from.](docs/article/06-melon-slicing-values.png)
+**The relation map has 36 entries,** one for each layer and model where the layer describes or refers to that model's records. We propose `owl:sameAs` for 34 of them. The other two are:
 
-**The book's own pages are records.** The timeline, the equipment list and the shopping list are not hand-built views but Page records in the pages layer, whose items link to the steps, equipment and ingredients they go through. Switching that layer off removes the pages, and every link to them.
+- **the recipe-site layer, for dishes.** It describes a schema.org Recipe, which can be cooked every year, where the base's record is a dish, eaten once. In OntoClean's terms the two have different criteria of identity [@ontoclean]. We use a placeholder property, not having settled on a published one.
+- **the cook's layer, for steps.** It refers to a step as the activity by which one thing was made from another, where the base's record is a step of a plan. P-Plan's `correspondsToStep` relates an activity to the step it carries out [@pplan].
 
-## 4. Implementation
+## 5. Implementation
 
 ![The process as a map, with the white sauce traced from its ingredients to the plate across the layers that know of it.](docs/article/08-process-map-white-sauce.png)
 
-The records are held in the Arches resource-model format [@arches]: each layer is a set of Arches-format graph fragments and tiles, and each composed record is an ordinary Arches resource. The reading is computed by Alizarin, Flax & Teal's open-source library for Arches-compatible knowledge graphs, written in Rust and bound to JavaScript (through WebAssembly in the browser) and to Python. Its layered graphs implement rule 1 of section 2.2, and its composition of a record across layers implements rules 2 and 3: entries are merged by identifier, then each single group is reduced to its highest entry with a value. Extension types handle the values that plain fields cannot: approximate dates and durations, file lists for pictures, and linked text, in which a step's words carry links to the records they mention.
+The records are held in the Arches resource-model format [@arches]: each layer is a set of Arches graph fragments and tiles, and each composed record is an ordinary Arches resource. Composition is by Alizarin, Flax & Teal's open-source library for Arches-compatible knowledge graphs, written in Rust with bindings for JavaScript and Python. Its layered graphs implement rule 1 of section 2.2, and its composition of resources implements rules 2 and 3.
 
-Two details of the implementation bear on the model. Entries in single groups take identifiers derived from their slot, so the same slot has the same identifier in every layer; lists take identifiers from their own layer, so that they add up. And composition reports an override only when it hides a value without replacing it, or when it looks like an accident. An override that replaces one value with another is silent, because in a prioritized stack that is the intent. Concordance therefore has to be checked for directly, as section 5 does, and cannot be inferred from the absence of warnings.
+Two details bear on the model. Entries in single groups take identifiers derived from their slot, so that a slot has one identifier in every layer, while entries in lists take identifiers from their own layer, so that they accumulate. And composition does not report an override that replaces one value with another, since in a prioritized stack that is intended. Concordance must therefore be checked for directly.
 
-The whole corpus is built into one JSON file of layers, which the published book loads in the browser. It is a single static page: every combination of layers is read on demand from the same data, so the 1,024 combinations need no 1,024 builds. A second build reads the records through Starches, Flax & Teal's static publishing layer for Arches data, and the tests require the two to agree.
+The relation map and the test of section 3.3 are not yet part of Alizarin. They are implemented here as a script over the uncomposed layers, with the map supplied beside the corpus.
 
-The book is published at philtweir.github.io/christmas-dinner, and its source, including the corpus, every layer's build and the checks described next, is public under the AGPL [@book].
+The corpus is built into a single file of layers, and the published book is a static page that composes any combination of them in the browser. The book, the corpus and every check described next are public under the AGPL [@book].
 
-## 5. What was checked
+## 6. Checks
 
-Because the example is small, it can be checked exhaustively. The checks are of three kinds: on the book, on the model's propositions, and on whether the layers' classes are compatible.
+### 6.1 The published book
 
-### 5.1 The book
+The book is published only if all of the following hold.
 
-The book is not published unless all of these hold.
+- **Completeness.** With every layer on, the records hold all 839 words of the original, and every value cites a source.
+- **Composition.** Under each of the 1,024 combinations of layers, every record composes without a warning, and a second publishing tool, Starches, produces the same records.
+- **Removal.** Under each combination, no page shows a layer that is off and no value cites one.
+- **Links.** Across the 22,496 pages drawn under all combinations, none has a missing value, and all 85,696 internal links reach a page that exists under that combination.
 
-- **Nothing is lost.** With every layer on, the records hold all 839 words of the original, and every value in the corpus cites a source.
-- **Every combination reads.** Under each of the 1,024 combinations of the ten layers, every record composes without a warning, and Starches composes exactly the same records.
-- **Off means off, on the page.** Under each combination, no page shows a layer that is off, no value cites one, and no Layer record exists for one; with every layer off there are no records.
-- **Every page draws, and every link lands.** The 1,024 combinations draw 22,496 pages between them, none with an undefined or missing value, and all 85,696 links between them reach a page that exists under that combination.
-- **Derived views follow their layers.** The timeline has exactly the steps that the clock layer places, at the right clock times when serving is moved; the shopping list appears whenever the layers it needs are on; each dish's page has every step of that dish.
+### 6.2 Reading a stack
 
-### 5.2 The model
+A script (*laws.mjs*) tests the propositions of section 2.3 on the corpus. No slot is given different values by two layers. For each record and every subset of the layers that hold it, 3,630 stacks in all, the reading is exactly the union of the subset's entries, and is unchanged when the priority order is reversed. Where layers describe the same field, they agree in everything but its property, which differs for six fields, as section 2.3 allows.
 
-These checks are on the propositions of section 2.3, in a script published with the source (*laws.mjs*).
+On random stacks made to disagree, the reading changed with the priority order in about seven cases in ten, and lists were always unions. The script also found two faults that do not affect the readings of the corpus: two fields that share an identifier, and a case in which the library leaves two entries in one slot when nested entries are not given derived identifiers.
 
-- **Concordance.** No slot is given different values by two layers (the counts are in section 3), and every slot shared between layers has one identifier.
-- **Union, and off means off.** For each of the 130 records, and every subset of the layers that hold it, 3,630 stacks in all, the reading is exactly the union of the subset's entries, and is unchanged when the priority order is reversed. Propositions 2 and 3 hold on this data without exception.
-- **Models.** Of 458 field descriptions, 285 describe a field that another layer also describes. They agree in everything but the property used for the field, which differs for six fields: a dish's name carries schema.org's term when the recipe-site layer is on, and the book's own otherwise, as section 2.3 expects. The check also found one fault: two layers each define a field called *technique*, in different groups, and the two share an identifier. Every reading is still correct, but it breaks the rule that one identifier is one field, and is to be fixed.
-- **Disagreement.** On random stacks of three layers made to disagree, 3,000 in each configuration, the reading changed with the priority order in about seven cases in ten, as Proposition 1 says it must; lists were always the union; and with identifiers derived from slots, reading a reading gave the same result as reading the stack. With identifiers assigned separately in each layer, and a single group nested under another, the implementation left two entries in one slot in 862 of 3,000 stacks. Derived identifiers avoid this; the fault is written up for the library's maintainers.
+### 6.3 Identity
 
-### 5.3 The layers' classes
+A second script (*classes.mjs*) applies the test of section 3.3, with the axioms published for PROV-O, OWL-Time, P-Plan, schema.org, the Basic Formal Ontology (BFO) and the Information Artifact Ontology (IAO). None of these relates to the corpus's local classes. To give the base's kinds some content, we ran the test again with four alignments of our own to BFO and IAO, the most important being that a dish is a material entity and a creative work is information.
 
-Concordance is about values. Two layers can agree on every value and still disagree about what a thing is, and the propositions say nothing about that. So we checked the classes too, with a second script (*classes.mjs*). It gives each record and entry the classes its layers state, adds those implied by the domains and ranges of the properties used and every class above them, and looks for two that are declared disjoint. The axioms are the publishers' own, from PROV-O, OWL-Time, P-Plan, schema.org, the Basic Formal Ontology (BFO) and the Information Artifact Ontology (IAO). We compared two ways of putting the layers together: *flat*, where every layer's statements about an identifier are about one thing, and *one graph each*, the correspondence reading of section 2.4.
-
-| Axioms used | Flat: contradictory things | Flat: combinations affected | One graph each |
+| Relation to the base | Records refuted, published axioms | With our alignments | Combinations of layers affected |
 |---|---:|---:|---:|
-| Published axioms only | 7 steps | 510 of 1,024 | none |
-| With four alignments of ours | 7 steps, 18 dishes | 734 of 1,024 | none |
+| `owl:sameAs` throughout (flat) | 7 steps | 7 steps, 18 dishes | 510; 734 with alignments |
+| The proposed map | none | none | none |
+| Unstated throughout (one graph each) | none | none | none |
 
-*Table 2. Contradictions between layers, by how the layers are put together.*
+*Table 2. Claims of identity refuted, by how the layers are related to the base. Combinations are out of 1,024.*
 
-**The steps.** The cook's layer says that one thing was derived from another by way of a step, using a PROV-O property whose value is an *Activity*, something that happened. Eight other layers, some or all of them for each step, give it a source, using properties that belong to an *Entity*. PROV-O declares the two disjoint. Each layer is consistent alone, and the fault is ours: the recipe's step is a plan, and what happened in the kitchen is another thing that carries it out, a distinction P-Plan makes with a property of its own [@pplan]. We have left the fault in place and report it, since it is what a modeller working layer by layer would not see.
+**Steps.** The cook's layer refers to seven steps through PROV-O's `hadActivity`, which makes them Activities. Other layers give the same steps a source, using properties that make them Entities, and PROV-O declares the two classes disjoint. Each layer is consistent alone. There are two maximal sets of layers that are not refuted: every layer but the cook's, and the cook's with the pages layer, which only links to steps. The axioms do not say which set describes the base's step; the map does.
 
-**The dishes.** The base calls a record a dish and the recipe-site layer calls it a Recipe, as section 2.4 discusses. No published axiom relates our local classes to schema.org's, so nothing contradicts until some are supplied. With four alignments to BFO and IAO, chiefly that a dish is a material thing and a creative work is information, all eighteen dishes are contradictory in the flat reading. The alignments are ours and no domain expert has reviewed them. They show what the check would do with reviewed ones, not that schema.org is wrong about recipes.
+**Dishes.** With the alignments, identifying the recipe-site layer's Recipe with the base's dish is refuted for all eighteen dishes. The other five layers form the only maximal set that is not. Without the alignments nothing is refuted, although the identification is no better founded. This is the practical weight of the condition in section 3.3: a base whose kinds are undefined makes every claim of identity look safe.
 
-The check covers one kind of contradiction and is not a full reasoner: it uses named classes, domains, ranges and declared disjointness only, so finding nothing would not prove the layers compatible. Even so, it shows that the choice in section 2.4 has consequences. Mending the steps would remove the first contradiction, but a flat graph would have hidden it among the layers' other statements, where the check names the layers, the record and the axiom.
+**Shared slots.** The recipe-site layer and the layers it is not identified with share one slot for each of the eighteen dishes, its name. The values are equal, so the stack is concordant, but the name of a dish and the name of its recipe have been merged. The check of values alone does not show this.
 
-### 5.4 What the checks show
+### 6.4 What the checks establish
 
-These are properties of one example and of one implementation, not proofs about the approach. They do show that the model's claims can be made strict enough to test: that a layer can be switched off without disturbing the rest is checked, not assumed.
+The results concern one corpus and one implementation. They show that the model's claims are precise enough to test, that concordance of values does not imply compatibility of classes, and that for this corpus a small number of stated relations accounts for every incompatibility the test can find. They do not show that the 34 claims of identity are true.
 
-## 6. The same model, layered otherwise
+## 7. Other divisions of a record
 
-The Christmas dinner divides its records by *domain*. Three other projects of ours divide records by *source*, by *scope* and by *owner*, on the same model and the same Alizarin rules. They show both regimes of section 2.3, and together they suggest that a layer is a general unit of authority over shared records, not something peculiar to ontologies.
+The worked example divides its records by domain. Three other systems of ours divide records by source, scope and owner, using Alizarin's composition rule. None of them yet states a relation map, so we compare them only on the terms of section 2.
 
-**By source: Gréasán.** Gréasán [@greasan] is an offline dictionary of Irish and Scottish Gaelic, on models aligned with OntoLex-Lemon. Each openly licensed source is a layer: a dictionary, an etymological dictionary, place names, morphology, example sentences. A reader installs the layers they want, and a record is one record across them: a concept takes its label from the dictionary layer and its etymology and cognates from the etymological one, without either source being edited. The design is the Christmas dinner's, in that each layer is meant to bring only the groups it fills, and the app reads the union of the models of the layers that hold a record. As built at the time of writing, most layers ship the whole shared model, so the union does no work for them. The exception shows the intent: one layer adds a group for a noun's forms, and a function that computes them on the device from the noun's grammatical class. The stack is prioritized. A later layer's entry replaces an earlier one's, lists add up, and a layer that retracts something must say so with an empty entry. Each layer carries a Layer record, and the catalogue of layers that can be installed is itself a layer, which an installed layer's own record overrides. Gréasán's layers have been composed in this way since July 2026; its composition is under a review of its own as we write, and we describe it here only in outline.
+**By source.** Gréasán [@greasan] is an offline dictionary of Irish and Scottish Gaelic, in which each openly licensed source is a layer: a dictionary, an etymological dictionary, place names, morphology and examples. A concept takes its label from one layer and its etymology from another, without either source being edited. Its stack is prioritized, and a layer retracts a value with an explicit empty entry.
 
-**By scope: cairn-world.** cairn-world [@cairnworld] keeps a tabletop role-playing world as plain CSV files and publishes it as a static site, on a small subset of the CIDOC CRM, with the site's sections taken from the CRM class hierarchy. Its layers have been composed with Alizarin since October 2026. A General layer holds the game's rules, adapted from *Cairn* [@cairn]; a universe sits on General, an era on its universe, and a campaign on the universes or eras it is set in. The stack is prioritized on purpose, since a campaign must be able to say that a town has burned. An upper layer replaces single values and adds to lists, and nothing is ever removed: to end an alliance, a campaign records an event. The demands of section 2.3 are met in the build. The order comes from the data, links may only point down the stack, every layer carries its own rights statement, and the build reports what each layer changes in each entry. A closed view adds who may see what, and from when: grants to people and groups against a clock of play sessions, which only ever widen. An author's edits in the browser are a further layer, read by the same rule and merged into the view's layer later.
+**By scope.** cairn-world [@cairnworld] publishes a role-playing game's setting, with rules adapted from *Cairn* [@cairn], in general, universe, era and campaign layers. A narrower layer may override a broader one, so the stack is prioritized by design. The build reports what each layer changes, and nothing is removed: a change of circumstance is recorded as an event.
 
-**By owner: BRACE.** BRACE is a proof of concept for a city's resilience graph, built on cairn-world's engine with synthetic sample data for a demonstration city, in English and Irish. Each organization publishes its own layer (an asset register, a relief network's keyholders, a hazard office's flood footprints, an insurer's policies), and the owners' layers are peers: an incident view, such as a flood drill, composes those it names. A building is then one record holding the council's fields and the relief network's keyholders. Peers have no order that could settle a disagreement, so BRACE makes concordance a rule: a slot may be written by only one layer, a group of fields given to one owner may be written by no other, and a breach fails the build. Proposition 2 then applies, and a test confirms it: the built files are byte-identical whatever the order in which the owners are taken. Access is enforced by absence. Each owner publishes an open layer and a closed one, sharing agreements between organizations become grants, a closed layer's data is written only into the outputs of those granted it, and that is checked by searching the built files themselves.
+**By owner.** BRACE is a proof of concept for a city's resilience graph, with synthetic data. Each organization publishes its own layer, and a view for an incident composes the layers it names. Owners are peers, with no order that could settle a disagreement, so concordance is enforced: only one layer may write to a slot, and a breach fails the build. The built files are identical whatever the order in which owners are taken, as Proposition 2 requires.
 
-| | Christmas dinner | Gréasán | cairn-world | BRACE |
+| | Worked example | Gréasán | cairn-world | BRACE |
 |---|---|---|---|---|
 | Layers divide records by | domain | source | scope | owner |
-| Regime | concordant, checked | prioritized | prioritized, audited | concordant, by rule |
-| Layers relate as | one ordered stack | a base, then what is installed | a stack for each view | peers, named by each incident |
-| A layer brings to the model | groups and fields of its own | its own groups, by design; so far one layer's, computed | which models a text may link to | nothing: shared models |
-| To remove a value | never needed | an explicit empty entry | never: record an event | never |
-| The layer itself | a Layer record | a Layer record, in a layered catalogue | the universe, era or campaign entry | a dataset entry, with a lifecycle state |
-| A layer is off when | the reader switches it off | not installed, or hidden | the view does not stand on it | no grant covers it |
-| Access over time | none | none | grants against a clock of sessions | grants as slices, absent from others' files |
-| Provenance | per value | per source | rights per layer; an audit of changes | rights per layer |
-| A reader's own additions | things told since, dated | a layer on the device | edits, a layer in the browser | as cairn-world |
-| Delivered as | one static page | an offline app; layers downloaded | a static site | a static site per group |
-| Checked by | every combination and subset | under review | identical rebuilds | order and absence tests |
+| Regime | concordant, checked | prioritized | prioritized, audited | concordant, enforced |
+| Layers relate as | one ordered stack | a base and what is installed | a stack for each view | peers, named by each view |
+| To remove a value | not needed | explicit empty entry | not done: record an event | not done |
+| A layer is absent when | the reader switches it off | not installed, or hidden | the view does not use it | no grant covers it |
+| Provenance | each value | each source | rights for each layer; audit of changes | rights for each layer |
 
-*Table 3. Four uses of the model, and what each exercises.*
+*Table 3. Four uses of the composition rule.*
 
-Read across, the table separates what is common from what each setting adds. All four rest on the same three things: a shared identifier for a record across layers, one reading rule, and a layer that is itself described. Two are concordant, one by construction and one by rule, and have the guarantees of Propositions 2 and 3. Two are prioritized, and have instead to manage order, audit and removal. What the Christmas dinner adds is layers that bring their own fields, each in the terms of its own vocabularies; provenance at the level of the single value; and a reader free to switch any combination of layers, with every combination checked.
+All four rest on a shared identifier, one reading rule and layers that are themselves described. The two concordant systems have the guarantees of Propositions 2 and 3. The two prioritized ones have instead to manage order, audit and removal. The worked example is the one in which layers bring vocabularies of their own, and so the one in which section 3 is most needed.
 
-## 7. Related work
+## 8. Related work
 
-**Contexts and distributed logics.** That a statement holds *in a context* is an old idea. McCarthy proposed contexts as formal objects [@mccarthy], and Guha's microtheories gave Cyc a working form of them [@guha]. Distributed description logics [@ddl] and C-OWL [@cowl] keep each ontology local, with its own domain, and relate the domains by explicit bridge rules and correspondences between individuals. Our shared identifier is the simplest such correspondence, one to one and declared by construction. We use no bridge rules between classes, and so draw no inferences across layers. Contextualized Knowledge Repositories go much further: they reason within and across contexts, and allow a local context a justified exception to a shared axiom [@ckr]. The check of section 5.3 is elementary beside them, and they are where a fuller treatment of disagreement should start. Ribière and Dieng-Kuntz's viewpoint model let several experts build one ontology while keeping their viewpoints distinct [@ribiere]; our layers are viewpoints over records, not over the ontology.
+**Identity in linked data.** Halpin et al. showed that `owl:sameAs` is widely used for weaker relations [@sameas], and Raad et al. survey the responses [@raad]. Several make identity relative to a context. Beek et al. define it by a chosen set of properties [@beek]. Scientific lenses switch sets of equivalences on or off according to a user's purpose [@lenses]. Lenticular Lenses [@lenticular], the closest work to section 3 that we know of, record links with their method, evidence and acceptance, and combine sets of them by union, intersection, difference and composition. These approaches chiefly find or select links between records of the same sort of thing in different datasets. Ours starts from identifiers that are already shared, states the relation once for each layer and model, admits relations other than equivalence, and tests claims of identity against class axioms. Each element has precedents. We have not found the combination elsewhere, though our search was not systematic.
 
-**Modules and extensions.** The CIDOC CRM handles breadth with a family of harmonized extensions (CRMsci, CRMinf, CRMdig, CRMarchaeo and others) over a common core [@doerr]. That is layering at the level of the ontology; we apply it at the level of the record, so that each record can be read with or without each extension. Work on modular reuse asks when one ontology can import another's terms without changing their meaning [@modular]. Proposition 3 is the analogous guarantee for data, and a much weaker one. Where separately made ontologies are aligned, work on alignment repair detects and removes mappings with unwanted consequences [@conservativity], and SSSOM gives mappings a shared format that records where they came from [@sssom]. Our four alignments are a toy case of what both address.
+**Contexts and distributed logics.** McCarthy proposed contexts as formal objects [@mccarthy], and Guha developed them for Cyc [@guha]. Distributed description logics [@ddl] and C-OWL [@cowl] keep each ontology and its domain local, and relate individuals across them by domain relations. Definition 2 can be read as a domain relation from each layer to the base, labelled with a published property and uniform over a model. We have no bridge rules between classes. Contextualized Knowledge Repositories reason within and across contexts, with justified exceptions [@ckr], and are where a fuller treatment should start. Ribière and Dieng-Kuntz let several experts keep distinct viewpoints within one ontology [@ribiere]; our layers are viewpoints on records.
 
-**Identity.** OntoClean separates rigid types from the roles a thing plays [@ontoclean]. Many of our layers describe roles (an ingredient, a scheduled step, a menu item), which is why they sit together easily; where a layer's class is not a role of the base's thing, as with a dish and a recipe, the correspondence reading of section 2.4 is needed. The analysis of *owl:sameAs* in linked data [@sameas] is the standing warning against the stronger reading.
+**Ontological analysis.** OntoClean's criteria of identity [@ontoclean] are the natural guide to choosing an entry of the relation map. Where a layer describes a role that the base's thing plays, as with an ingredient, identity is usually right; where the criteria differ, as with a dish and its recipe, it is not. Arapinis and Vieu argue that ontologies should admit complex categories for things that language treats as having several aspects [@arapinis]. We leave the members of a bundle distinct, and do not posit a further entity that they compose.
 
-**Graphs, statements and provenance.** Named graphs [@namedgraphs] and RDF 1.2's statements about statements give the Semantic Web provenance by graph and by triple. A layer corresponds to a named graph, and the reading of a concordant stack to the merge of its graphs. Units between the triple and the graph are not new either: RDF molecules [@molecules], proposed for tracing provenance, and minimum self-contained graphs [@msg], proposed for signing, are the smallest parts into which a graph can be split without losing what its blank nodes hold together. An entry is a unit of about that size, but its bounds come from the model and not from the shape of the data, and it belongs to a group with a cardinality. That is what lets a stack tell two values from a disagreement, which a merge of graphs alone cannot. Nixon, Presutti, Ringwald and Schimmenti propose multidimensional knowledge graphs for cultural heritage metadata, attaching contexts to individual statements and selecting among them with constraint operators [@nixon]; Minster, Zhitomirsky-Geffet and Kizhner build multi-viewpoint knowledge graphs for minority cultural heritage [@minster]. We share their aim of keeping each source's view intact. We differ in granularity, since our unit is a whole layer, not a statement's context, and in medium: we compose records in the Arches format rather than querying RDF, and the switching is in front of the reader.
+**Modules, extensions and alignment.** The CIDOC CRM achieves breadth through harmonized extensions of a common core [@doerr], which is layering of the ontology where ours is of the record. Modular reuse asks when one ontology can import another's terms without changing their meaning [@modular]; Proposition 3 is a much weaker guarantee, about data only. Work on alignment repair removes mappings with unwanted consequences [@conservativity], and SSSOM records mappings with their provenance [@sssom], a form that a relation map could take.
 
-**Layers elsewhere.** The nearest working relative we know of is OpenUSD, the scene description used in film and 3D design [@usd]. A scene is composed from an ordered stack of layers. Each attribute takes its value from the strongest layer that gives one, lists are combined by edits, a layer can block a weaker layer's value or be muted, and one object can have several schemas applied to it. That is our prioritized regime in a mature form, with a finer unit of override: the attribute, not the entry. Neither ordered layers nor switching them off is new with us, then. Our records differ in three ways. One unit, the entry, carries cardinality, provenance and override together; the layers' terms come from published ontologies, so that what they say a thing is can be compared, as in section 5.3; and we state and test a condition under which the order of the layers does not matter.
+**Graphs and multiple views.** A layer corresponds to a named graph [@namedgraphs], and the reading of a concordant stack to a merge of such graphs. The additional element is the entry, with a cardinality given by its model, which lets a stack tell a second value from a disagreement. Units between the triple and the graph have been proposed before, for provenance [@molecules] and for signing [@msg]. In cultural heritage, Nixon et al. attach contexts to individual statements [@nixon], and Minster et al. build knowledge graphs with multiple viewpoints [@minster]. We share the aim of keeping views intact, at the coarser grain of a layer and with the switching in front of the reader.
 
-Superimposed information, in the database literature, is a layer of new information placed over existing sources and referring into them [@superimposed]. Replicated data types explain why a union of independently published parts converges, and why an override needs an order [@crdt]. Product knowledge graphs for everyday activities, such as ProductKG [@productkg], point at what a fuller version of our example would need: links from ingredients to the products actually bought.
+**Layered composition elsewhere.** Ordered, switchable layers are established in other fields. OpenUSD composes three-dimensional scenes from layers in which the strongest opinion on an attribute wins [@usd], and superimposed information places new information over existing sources [@superimposed]. Our prioritized regime is of this kind. The differences lie in the use of published ontologies for the layers' terms, and in a tested condition under which order does not matter.
 
-## 8. Limitations and next steps
+## 9. Limitations and future work
 
-**The correspondences are asserted, not checked.** One modeller decided, record by record, that each layer's individual corresponds to the base's. Section 5.3 tests what follows if a correspondence is taken for identity, and only for one kind of contradiction. Nothing tests whether the correspondences are right, and no full reasoner has been run over the layers.
+**The relation map is a proposal.** It was written for this check, and no domain expert has reviewed it or the four alignments. One of its properties is a placeholder. The map also says nothing about two layers that describe the same thing as each other but not as the base, or about records of different models that concern one thing.
 
-**Concordance was arranged.** The example's layers were written by one hand, to fit together. Independent sources will disagree, and then the choice is BRACE's, to forbid the overlap, or cairn-world's, to order and audit it. We have not shown how a reader should be shown a real disagreement between authorities, beyond one value winning.
+**The test is partial.** It covers named classes, domains, ranges and declared disjointness. It does not check that a property other than `owl:sameAs` suits the classes it relates, and no full reasoner has been run. The absence of a refutation is not evidence of identity.
 
-**The prioritized regime is less settled than the concordant one.** The unit of override is the whole entry, which suits a correction and not a partial amendment. A second reader for layers of this kind, which stacks them at query time instead of composing them beforehand, applied a coarser rule by default, replacing a whole list where composition adds to it; the two agree only for some shapes of layer, a layer must now declare which rule it follows, and that reader's own design notes call the arrangement provisional. Until one rule is settled, layers that are to be stacked by more than one reader should be concordant, or composed before they are published.
+**Concordance was arranged.** One modeller wrote the example's layers to fit together. Independent sources will disagree, and the choice is then to forbid overlap or to order and audit it, as section 7 illustrates. We have not studied how readers should be shown a disagreement between authorities.
 
-**The example and its implementation have known faults.** The identifier shared by two fields, the nested single group under separately assigned identifiers, and the steps that are both plan and event are described in section 5. The local vocabularies used for the plan and the kitchen sit under placeholder namespaces, and the mappings to external vocabularies have been checked by hand, not by an expert in each domain. The book loads the whole corpus and composition engine in the browser; that suits a static page, but a larger collection would compose on a server.
+**The prioritized regime is less settled.** Replacing a whole entry suits a correction better than a partial amendment, and other readers of layered data may apply other rules. Layers intended for more than one reader should be concordant, or composed before publication.
 
-Next, we intend to apply the same structure where it matters more than at Christmas: in urban resilience, bringing domain layers to BRACE's owner layers, so that an owner's record of an asset can be read with or without external evidence about its materials or hazards; and in cultural heritage, where a record's interpretive layers have different authorities. Both need the two things this paper lacks: a check of the correspondences themselves, and a settled rule for disagreement. A smaller step comes first. The check of section 5.3 is quick enough to run as a reader switches layers, so the book could say, when two layers disagree about what a thing is, which they are and why; and a set of alignments could itself be a layer, with an author and a reason, to be switched on or off like any other.
+**Scale and scope.** The corpus is small, some of its vocabularies are local and under placeholder namespaces, and the book composes everything in the browser. A larger collection would compose on a server.
+
+The immediate next step is to add the relation map to Alizarin's layered graphs, with the test as an extension, so that a publisher can declare a map and a reader can be told which layers claim to describe the same thing. We then intend to apply it where layers have independent authorities: in urban resilience, joining an owner's record of an asset to external evidence about its materials and hazards, and in cultural heritage, where interpretations of a record differ in authority and may differ in what they take the record to be about.
 
 ## Acknowledgements
 
@@ -255,5 +292,10 @@ Thanks above all to the cook, who knew all of this before we started, and who ag
 - @usd: OpenUSD: terms and concepts. openusd.org/release/glossary.html. See also Alliance for OpenUSD, *OpenUSD Core Specification* 1.0, December 2025.
 - @molecules: L. Ding, T. Finin, Y. Peng, P. Pinheiro da Silva and D. L. McGuinness. Tracking RDF graph provenance using RDF molecules. Technical report TR-CS-05-06, University of Maryland, Baltimore County, 2005.
 - @msg: G. Tummarello, C. Morbidoni, P. Puliti and F. Piazza. Signing individual fragments of an RDF graph. *WWW 2005*, special interest tracks and posters, 1020–1021.
-- @productkg: M. Kümpel and M. Beetz. ProductKG: a product knowledge graph for user assistance in daily activities. *JOWO 2023*, Sherbrooke, Québec.
+- @raad: J. Raad, N. Pernelle, F. Saïs, W. Beek and F. van Harmelen. The sameAs problem: a survey on identity management in the Web of Data. arXiv:1907.10528, 2019.
+- @beek: W. Beek, S. Schlobach and F. van Harmelen. A contextualised semantics for owl:sameAs. *ESWC 2016*, LNCS 9678, 405–419.
+- @lenses: C. Batchelor et al. Scientific lenses to support multiple views over linked chemistry data. *ISWC 2014*, LNCS 8796, 98–113.
+- @lenticular: A. K. Idrissou, R. Hoekstra, F. van Harmelen, A. Khalili and P. van den Besselaar. Is my:sameAs the same as your:sameAs? Lenticular Lenses for context-specific identity. *K-CAP 2017*, 1–8.
+- @copredication: D. Liebesman and O. Magidor. Copredication and property inheritance. *Philosophical Issues* 27(1), 2017, 131–166.
+- @arapinis: A. Arapinis and L. Vieu. A plea for complex categories in ontologies. *Applied Ontology* 10(3–4), 2015, 285–296.
 :::
