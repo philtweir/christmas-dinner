@@ -1,6 +1,6 @@
 # Layered Records: the white paper
 
-`whitepaper.md` is the text; `build.mjs` and `paper.css` make the PDF. It is a draft, and has no DOI yet.
+`whitepaper.md` is the text; `build.mjs` and `paper.css` make the PDF. It is a draft; its DOI is [10.5281/zenodo.25826952](https://doi.org/10.5281/zenodo.25826952).
 
 From the repository root:
 

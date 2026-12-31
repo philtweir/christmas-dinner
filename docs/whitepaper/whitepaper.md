@@ -5,7 +5,7 @@ author: Phil Weir
 org: Flax & Teal Limited
 date: December 2026
 version: Version 0.2 (draft)
-doi: DOI to be assigned
+doi: doi.org/10.5281/zenodo.25826952
 licence: CC BY 4.0
 ---
 
